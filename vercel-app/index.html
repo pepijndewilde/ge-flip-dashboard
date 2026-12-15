@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d1812">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GE flips">
+<title>GE flip-dashboard</title>
+<meta name="claude:search" content="Live flip-scanner voor de Grand Exchange van Old School RuneScape. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="band">
+  <div class="top">
+    <div>
+      <h1>GE flip-dashboard</h1>
+      <p class="sub">Live marges van de Grand Exchange, na 2% belasting. Prijzen van de OSRS Wiki, elke minuut ververst.</p>
+    </div>
+    <div class="status">
+      <span class="dot" id="dot"></span><span id="stat">Laden…</span>
+      <button id="refresh" type="button">Ververs nu</button>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Onderdeel">
+    <button type="button" role="tab" data-tab="flips">GE-flips</button>
+    <button type="button" role="tab" data-tab="skills">Skills</button>
+  </nav>
+
+  <div id="tab-flips">
+  <section class="panel plan" aria-labelledby="pt">
+    <h2 id="pt">Nu kopen</h2>
+    <p class="sub" id="psub">Koopplan voor je bank en GE-slots.</p>
+    <div class="cards" id="cards"><div class="empty">Prijzen ophalen…</div></div>
+    <div class="sum" id="psum"></div>
+    <ol class="steps">
+      <li>Zet een <b>koopbod</b> op de gele prijs voor het aangegeven aantal.</li>
+      <li>Zodra het (deels) gekocht is: zet direct een <b>verkoopbod</b> op de groene prijs.</li>
+      <li>Na 10 à 15 minuten nog niet gevuld? Verhoog je bod met 1 gp, of ververs en kies opnieuw.</li>
+      <li>Koop nooit met een hoog bod om het meteen binnen te hebben: dan betaal je de verkoopprijs en is je winst weg.</li>
+      <li>"Kopen duurt" is een schatting: we gaan ervan uit dat jij een kwart van de handel per uur binnenhaalt. Wil je sneller? Koop een kleiner aantal.</li>
+      <li>De inkooplimiet geldt per 4 uur. Daarna kun je hetzelfde item weer kopen.</li>
+    </ol>
+  </section>
+
+  <div class="grid">
+    <form class="panel" id="filters" autocomplete="off">
+      <h2>Filters</h2>
+      <div class="seg" role="group" aria-label="Itemsoort">
+        <button type="button" data-m="f2p">F2P</button>
+        <button type="button" data-m="mem">Members</button>
+        <button type="button" data-m="all">Alles</button>
+      </div>
+      <label class="f">Je bank<input id="bank" placeholder="bijv. 13,5m of 500k" value="5m"><span class="hint" id="bankTxt"></span></label>
+      <div class="chips" id="chips"><button type="button" data-v="1m">1M</button><button type="button" data-v="5m">5M</button><button type="button" data-v="10m">10M</button><button type="button" data-v="25m">25M</button><button type="button" data-v="50m">50M</button><button type="button" data-v="100m">100M</button></div>
+      <div class="row2">
+        <label class="f">Min. volume/uur<input id="minVol" value="200" placeholder="bijv. 1k"></label>
+        <label class="f">Min. winst/stuk<input id="minWin" value="2"></label>
+        <label class="f">Min. ROI %<input id="minRoi" inputmode="decimal" value="0"></label>
+        <label class="f">Max. leeftijd prijs<select id="maxAge"><option value="10">10 min</option><option value="30" selected>30 min</option><option value="120">2 uur</option><option value="0">Geen grens</option></select></label>
+      </div>
+      <label class="f">Marge berekenen met<select id="basis"><option value="latest">Laatste insta-buy/sell</option><option value="avg">Gemiddelde afgelopen uur</option></select></label>
+      <label class="chk"><input type="checkbox" id="auto" checked> Elke 60 s verversen</label>
+      <button type="button" id="reset" style="margin-top:8px;width:100%">Standaardwaarden</button>
+    </form>
+
+    <section class="panel pic" aria-labelledby="tt">
+      <h2 id="tt">Beste flips: geschatte winst per 4 uur</h2>
+      <div class="kpis" id="kpis"></div>
+      <div class="bars" id="bars"><div class="empty">Prijzen ophalen…</div></div>
+      <p class="note">Schatting: winst per stuk × het kleinste van inkooplimiet, 4 × uurvolume en wat je bank kan betalen. Klik op een item voor de Wiki-prijspagina.</p>
+    </section>
+  </div>
+
+  <div class="tbar">
+    <h2 style="margin:0" id="cnt">Alle items</h2>
+    <input type="search" id="q" placeholder="Zoek item…" aria-label="Zoek item">
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr id="head"></tr></thead>
+      <tbody id="body"></tbody>
+    </table>
+  </div>
+  <p class="note">Bied = lage prijs + 1 gp, verkoop voor = hoge prijs − 1 gp. Lage en hoge prijs: de voorzichtigste van de laatste trade en het uurgemiddelde, bij een marge van 4 gp of meer (anders precies die prijzen). Volume telt alleen de traagste kant: kopers of verkopers. Zo sta je net vóór andere flippers in de rij. Belasting: 2% naar beneden afgerond, max 5M, niets onder 50 gp. Data: prices.runescape.wiki.</p>
+  </div>
+
+  <div id="tab-skills" hidden>
+    <section class="panel plan" aria-labelledby="st">
+      <h2 id="st">Smithing: je route</h2>
+      <p class="sub" id="ssub">Route op basis van live GE-prijzen.</p>
+      <div class="cards" id="route"><div class="empty">Prijzen ophalen…</div></div>
+      <div class="sum" id="ssum"></div>
+    </section>
+
+    <div class="grid">
+      <form class="panel" id="sform" autocomplete="off">
+        <h2>Instellingen</h2>
+        <label class="f">Skill<select id="skill"><option value="smithing">Smithing</option></select></label>
+        <div class="seg two" role="group" aria-label="Account">
+          <button type="button" data-sm="f2p">F2P</button>
+          <button type="button" data-sm="mem">Members</button>
+        </div>
+        <div class="row2">
+          <label class="f">Van level<input id="sFrom" inputmode="numeric" value="70"></label>
+          <label class="f">Naar level<input id="sTo" inputmode="numeric" value="99"></label>
+        </div>
+        <label class="f">Doel<select id="sGoal"><option value="cheap">Goedkoopst: meeste winst per xp</option><option value="fast">Snelst: meeste xp per uur</option></select></label>
+        <label class="f">Prijzen<select id="sPrice"><option value="fast">Snel: direct kopen en verkopen</option><option value="patient">Geduldig: bieden en wachten</option></select></label>
+        <label class="chk"><input type="checkbox" id="sAlch"> High alchen als dat meer oplevert</label>
+        <label class="chk"><input type="checkbox" id="sSmelt"> Ook smelten (erts naar bar)</label>
+        <label class="chk"><input type="checkbox" id="sVol" checked> Alleen items die genoeg verhandeld worden</label>
+        <p class="note">Meer skills volgen.</p>
+      </form>
+
+      <section class="panel pic" aria-labelledby="mt">
+        <h2 id="mt">Alle methodes</h2>
+        <div class="kpis" id="skpis"></div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Methode</th><th>Level</th><th>XP/actie</th><th>Kost</th><th>Opbrengst</th><th>Winst/actie</th><th>gp/xp</th><th>XP/uur*</th></tr></thead>
+            <tbody id="sbody"></tbody>
+          </table>
+        </div>
+        <p class="note">Kost = de bars (of erts en coal) die je koopt. Opbrengst = verkopen na 2% belasting, of high alch min de prijs van een nature rune. Negatieve winst = wat je per actie betaalt voor de xp.</p>
+        <p class="note">* XP/uur is een schatting voor een aambeeld vlak bij een bank: 3 s per item plus ongeveer 12 s per bankrondje. Bij smelten hangt het te veel af van je methode, dus daar staat geen schatting. Blast Furnace: de coffer (ongeveer 72K gp per uur) is niet meegerekend. Alchen vraagt Magic 55 en kost extra tijd.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="flips.js"></script>
+<script src="skills.js"></script>
+</body>
+</html>
