@@ -1,12 +1,12 @@
 const API = "https://prices.runescape.wiki/api/v1/osrs";
-const DEF = {mode:"f2p", bank:"5m", minVol:"200", minWin:"2", minRoi:"0", maxAge:"30", basis:"latest", auto:true, sort:"pot", dir:-1};
+const DEF = {mode:"mem", bank:"5m", minVol:"200", minWin:"2", minRoi:"0", maxAge:"30", basis:"latest", auto:true, sort:"pot", dir:-1};
 const TAX_FREE = new Set([13190]); // Old school bond
 const COLS = [
   ["naam","Item"],["inkoop","Bied"],["verkoop","Verkoop voor"],["tax","Belasting"],["winst","Winst/st"],
   ["roi","ROI %"],["vol","Vol/1u traagste kant"],["limiet","Limiet"],["pot","Pot. 4u"],["age","Leeftijd"]
 ];
 let S = {...DEF};
-try { Object.assign(S, JSON.parse(localStorage.getItem("geflip") || "{}")); } catch (e) {}
+try { Object.assign(S, JSON.parse(localStorage.getItem("geflip2") || "{}")); } catch (e) {}
 let mapping = null, latest = {}, hour = {}, rows = [], timer = null, fetchedAt = 0;
 
 const $ = id => document.getElementById(id);
@@ -32,7 +32,7 @@ const ago = s => s < 60 ? s + " s" : s < 3600 ? Math.round(s/60) + " min" : Math
 const icon = it => "https://oldschool.runescape.wiki/images/" + encodeURIComponent(it.icon.replace(/ /g, "_"));
 const wiki = id => "https://prices.runescape.wiki/osrs/item/" + id;
 const tax = (id, p) => TAX_FREE.has(id) || p < 50 ? 0 : Math.min(Math.floor(p * 0.02), 5e6);
-const save = () => { try { localStorage.setItem("geflip", JSON.stringify(S)); } catch (e) {} };
+const save = () => { try { localStorage.setItem("geflip2", JSON.stringify(S)); } catch (e) {} };
 
 async function get(path) {
   const r = await fetch(API + path);

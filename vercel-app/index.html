@@ -110,8 +110,8 @@
           <button type="button" data-sm="mem">Members</button>
         </div>
         <div class="row2">
-          <label class="f">Van level<input id="sFrom" inputmode="numeric" value="70"></label>
-          <label class="f">Naar level<input id="sTo" inputmode="numeric" value="99"></label>
+          <label class="f">Je level<input id="sFrom" inputmode="numeric" value="70"></label>
+          <label class="f">Doel-level<input id="sTo" inputmode="numeric" value="99"></label>
         </div>
         <label class="f">Doel<select id="sGoal"><option value="cheap">Goedkoopst: meeste winst per xp</option><option value="fast">Snelst: meeste xp per uur</option></select></label>
         <label class="f">Prijzen<select id="sPrice"><option value="fast">Snel: direct kopen en verkopen</option><option value="patient">Geduldig: bieden en wachten</option></select></label>
@@ -122,15 +122,15 @@
       </form>
 
       <section class="panel pic" aria-labelledby="mt">
-        <h2 id="mt">Alle methodes</h2>
+        <h2 id="mt">Wat je kunt maken</h2>
         <div class="kpis" id="skpis"></div>
         <div class="scroll">
           <table>
-            <thead><tr><th>Methode</th><th>Level</th><th>XP/actie</th><th>Kost</th><th>Opbrengst</th><th>Winst/actie</th><th>gp/xp</th><th>XP/uur*</th></tr></thead>
+            <thead><tr><th>Methode</th><th>Level</th><th>XP/actie</th><th>Kost</th><th>Opbrengst</th><th>Winst/actie</th><th>gp/xp</th><th>XP/uur*</th><th>Handig tot</th></tr></thead>
             <tbody id="sbody"></tbody>
           </table>
         </div>
-        <p class="note">Kost = de bars (of erts en coal) die je koopt. Opbrengst = verkopen na 2% belasting, of high alch min de prijs van een nature rune. Negatieve winst = wat je per actie betaalt voor de xp.</p>
+        <p class="note">Kost = de bars (of erts en coal) die je koopt. Opbrengst = verkopen na 2% belasting, of high alch min de prijs van een nature rune. Negatieve winst = wat je per actie betaalt voor de xp. "Handig tot" = het level waarop iets beters vrijkomt (volgens je doel).</p>
         <p class="note">* XP/uur is een schatting voor een aambeeld vlak bij een bank: 3 s per item plus ongeveer 12 s per bankrondje. Bij smelten hangt het te veel af van je methode, dus daar staat geen schatting. Blast Furnace: de coffer (ongeveer 72K gp per uur) is niet meegerekend. Alchen vraagt Magic 55 en kost extra tijd.</p>
       </section>
     </div>

@@ -1,8 +1,8 @@
 /* ---------- Skills: Smithing ---------- */
-const K_DEF = {sm:"f2p", from:"70", to:"99", goal:"cheap", price:"fast", alch:false, smelt:false, vol:true};
+const K_DEF = {sm:"mem", from:"70", to:"99", goal:"cheap", price:"fast", alch:false, smelt:false, vol:true};
 let K = {...K_DEF};
-try { Object.assign(K, JSON.parse(localStorage.getItem("geskills") || "{}")); } catch (e) {}
-const saveK = () => { try { localStorage.setItem("geskills", JSON.stringify(K)); } catch (e) {} };
+try { Object.assign(K, JSON.parse(localStorage.getItem("geskills2") || "{}")); } catch (e) {}
+const saveK = () => { try { localStorage.setItem("geskills2", JSON.stringify(K)); } catch (e) {} };
 let nameIdx = null;
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const find = n => {
@@ -153,19 +153,24 @@ function skills() {
   }).join("") || `<div class="empty">Geen route gevonden.</div>`;
   $("ssum").innerHTML = segs.length ? `<span>Totaal: ${signed(tWin)}</span><span>Gemiddeld: ${tXp ? (tWin / tXp).toFixed(2).replace(".", ",") : 0} gp per xp</span><span>Tijd: ${hrsKnown ? uur(tHrs) : "deels onbekend"}</span>` : "";
 
-  const list = all.filter(m => m.lvl <= to).sort(better);
+  // Alleen wat je NU kunt maken, met tot welk level het de moeite waard is
+  const list = all.filter(m => m.lvl <= from).sort(better);
+  for (const m of list) {
+    const up = all.filter(n => n.lvl > from && n.lvl < to && better(n, m) < 0).sort((a, b) => a.lvl - b.lvl || better(a, b))[0];
+    m.until = up ? up.lvl : to; m.next = up || null;
+  }
   const top = list[0];
   $("skpis").innerHTML = [
-    [list.length, "methodes tot level " + to],
-    [top ? (top.gpxp >= 0 ? "+" : "") + top.gpxp.toFixed(2).replace(".", ",") : "–", top ? "gp/xp: " + esc(top.label) : "beste"],
-    [short(tXp), "xp nodig"]
+    [list.length, "methodes op level " + from],
+    [top ? (top.gpxp >= 0 ? "+" : "") + top.gpxp.toFixed(2).replace(".", ",") : "–", top ? "beste gp/xp nu: " + esc(top.label) : "beste"],
+    [top ? top.until : "–", top && top.next ? "handig tot level " + top.until + ", daarna: " + esc(top.next.label) : "handig tot je doel (level " + to + ")"]
   ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
-  $("mt").textContent = `Alle methodes tot level ${to}`;
+  $("mt").textContent = `Wat je kunt maken: level ${from} → ${to}`;
   $("sbody").innerHTML = list.map(m => `<tr>
     <td><img src="${icon(m.it)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><a href="${wiki(m.it.id)}" target="_blank" rel="noopener">${esc(m.label)}</a>${m.it.members ? ' <span class="mem">M</span>' : ""}</td>
     <td>${m.lvl}</td><td>${gp(m.xpA)}</td><td>${gp(m.cost)}</td><td>${gp(m.rev)}${m.via === "Alch" ? " (alch)" : ""}</td>
     <td class="${m.profit >= 0 ? "win" : "loss"}">${gp(m.profit)}</td><td class="${m.gpxp >= 0 ? "win" : "loss"}">${m.gpxp.toFixed(2).replace(".", ",")}</td>
-    <td>${m.xph ? short(m.xph) : "–"}</td></tr>`).join("") || `<tr><td colspan="8" class="empty" style="display:table-cell">Geen methodes.</td></tr>`;
+    <td>${m.xph ? short(m.xph) : "–"}</td><td title="${m.next ? "Dan beter: " + esc(m.next.label) : "Niets beters voor je doel"}">${m.next ? "level " + m.until : "tot je doel"}</td></tr>`).join("") || `<tr><td colspan="9" class="empty" style="display:table-cell">Op dit level is er nog niets met prijsdata. Smithing-methodes in dit overzicht beginnen bij level 30 (steel, alleen met smelten aan) en 50 (mithril).</td></tr>`;
 }
 
 function syncK() {
