@@ -44,7 +44,10 @@ const SMELT = [
 // Koop- en verkoopprijs, snel (insta) of geduldig (bieden)
 const px = (it, side) => {
   const p = latest[it.id] || {}, v = hour[it.id] || {};
-  const lo = p.low || v.avgLowPrice, hi = p.high || v.avgHighPrice;
+  // Bescherming tegen troll-trades: de laatste trade telt alleen als die binnen 25% van het uurgemiddelde ligt
+  const near = (x, avg) => x && (!avg || Math.abs(x - avg) / avg <= 0.25);
+  const lo = near(p.low, v.avgLowPrice) ? p.low : (v.avgLowPrice || null);
+  const hi = near(p.high, v.avgHighPrice) ? p.high : (v.avgHighPrice || null);
   if (!lo || !hi) return null;
   if (K.price === "fast") return side === "buy" ? hi : lo;
   return side === "buy" ? Math.min(lo + 1, hi) : Math.max(hi - 1, lo);
