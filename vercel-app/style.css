@@ -117,4 +117,11 @@ tr.lock td{opacity:.5}
 #tbody img,#frbody img,#fbody img{vertical-align:middle}
 .maplink{margin-left:auto;flex:none;align-self:center;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;font-weight:700;color:var(--gold);text-decoration:none;background:var(--pan)}
 .maplink:hover{border-color:var(--gold)}
-.maplink::after{content:" ↗"}
+.maplink::after{content:" ▾"}
+.maplink[aria-expanded=true]::after{content:" ▴"}
+.mapwrap{grid-column:1/-1}
+.mapwrap .note{margin:6px 0 4px}
+.minimap{position:relative;height:240px;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#000}
+.minimap img{position:absolute;width:256px;height:256px;image-rendering:pixelated;max-width:none}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#3ad16b;border:3px solid #fff;box-shadow:0 0 0 3px #0b3d1c,0 0 14px 4px rgba(58,209,107,.8);animation:pinpulse 1.4s ease-in-out infinite}
+@keyframes pinpulse{50%{box-shadow:0 0 0 3px #0b3d1c,0 0 22px 10px rgba(58,209,107,.45)}}

@@ -173,3 +173,47 @@ for (const c of routeBoxes) {
   c.addEventListener("change", () => { TR[c.dataset.tr] = c.checked; try { localStorage.setItem("getreeroute", JSON.stringify(TR)); } catch (e) {} });
 }
 $("treset").addEventListener("click", () => { TR = {}; for (const c of routeBoxes) c.checked = false; try { localStorage.removeItem("getreeroute"); } catch (e) {} });
+
+/* ---------- Kaartje met groene stip (tegels van de OSRS Wiki-kaart) ---------- */
+let MAPVER = "2026-11-25_b", mapVerChecked = false;
+const MAPZ = 2, TILE = 256;
+async function checkMapVersion() {
+  if (mapVerChecked) return; mapVerChecked = true;
+  try {
+    const r = await fetch("https://oldschool.runescape.wiki/api.php?action=parse&text=%7B%7BMap%7C3193,3231%7D%7D&prop=text&contentmodel=wikitext&format=json&origin=*");
+    const m = JSON.stringify(await r.json()).match(/versions\/([^/]+)\/tiles/);
+    if (m && m[1] !== MAPVER) { MAPVER = m[1]; for (const el of document.querySelectorAll(".minimap")) drawMap(el); }
+  } catch (e) {}
+}
+function drawMap(box) {
+  const x = +box.dataset.x, y = +box.dataset.y, s = 2 ** MAPZ;
+  const W = box.clientWidth || 320, H = box.clientHeight || 240;
+  // Pixelpositie op de wereldkaart (noord = boven); midden van het vakje
+  const px = (x + 0.5) * s, py = -(y + 0.5) * s;
+  const left = px - W / 2, top = py - H / 2;
+  const tx0 = Math.floor(left / TILE), tx1 = Math.floor((left + W) / TILE);
+  const ty0 = Math.floor(top / TILE), ty1 = Math.floor((top + H) / TILE);
+  let html = "";
+  for (let tx = tx0; tx <= tx1; tx++) for (let ty = ty0; ty <= ty1; ty++) {
+    const src = `https://maps.runescape.wiki/osrs/versions/${MAPVER}/tiles/rendered/0/${MAPZ}/0_${tx}_${-ty - 1}.png`;
+    html += `<img src="${src}" alt="" style="left:${tx * TILE - left}px;top:${ty * TILE - top}px" onerror="this.style.visibility='hidden'">`;
+  }
+  box.innerHTML = html + `<span class="pin" style="left:${W / 2}px;top:${H / 2}px"></span>`;
+}
+for (const a of document.querySelectorAll(".maplink")) {
+  const m = a.getAttribute("href").match(/#\d+\/\d+\/\d+\/(\d+)\/(\d+)/);
+  if (!m) continue;
+  a.removeAttribute("target"); a.setAttribute("role", "button"); a.setAttribute("aria-expanded", "false");
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    const label = a.closest(".pk"), open = label.nextElementSibling?.classList.contains("mapwrap");
+    for (const w of document.querySelectorAll(".mapwrap")) { w.previousElementSibling.querySelector(".maplink").setAttribute("aria-expanded", "false"); w.remove(); }
+    if (open) return;
+    const wrap = document.createElement("div");
+    wrap.className = "mapwrap";
+    wrap.innerHTML = `<div class="minimap" data-x="${m[1]}" data-y="${m[2]}"></div><p class="note">De groene stip is de patch. Kaart: OSRS Wiki.</p>`;
+    label.after(wrap); a.setAttribute("aria-expanded", "true");
+    drawMap(wrap.firstChild); checkMapVersion();
+    wrap.scrollIntoView({block: "nearest", behavior: "smooth"});
+  });
+}
