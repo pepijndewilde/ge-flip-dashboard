@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="OSRS">
 <title>OSRS dashboard</title>
-<meta name="claude:search" content="OSRS dashboard: live flip-scanner voor de Grand Exchange van Old School RuneScape, met een Skills-tab voor goedkope Smithing-routes. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
+<meta name="claude:search" content="OSRS dashboard: live flip-scanner voor de Grand Exchange van Old School RuneScape, met een Skills-tab voor goedkope Smithing-routes en een Hespori-tab met wat je nodig hebt en de live dropwaarde. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48">
 <link rel="icon" href="icon-192.png" sizes="192x192">
@@ -33,6 +33,7 @@
   <nav class="tabs" role="tablist" aria-label="Onderdeel">
     <button type="button" role="tab" data-tab="flips">GE-flips</button>
     <button type="button" role="tab" data-tab="skills">Skills</button>
+    <button type="button" role="tab" data-tab="hespori">Hespori</button>
   </nav>
 
   <div id="tab-flips">
@@ -135,9 +136,63 @@
       </section>
     </div>
   </div>
+
+  <div id="tab-hespori" hidden>
+    <section class="panel plan" aria-labelledby="ht">
+      <h2 id="ht">Hespori: wat levert een kill op?</h2>
+      <p class="sub">Farming-baas in de Farming Guild. Per kill krijg je 12.600 Farming-xp, altijd 1–2 anima-seeds en één worp op de droptabel hieronder.</p>
+      <div class="kpis" id="hkpis"><div class="empty">Prijzen ophalen…</div></div>
+      <p class="note">De anima-seeds (attas, iasor of kronos) en de spirit seed zijn niet op de GE te koop en tellen niet mee in de waarde.</p>
+    </section>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Wat je nodig hebt</h2>
+        <ul class="steps">
+          <li><b>65 Farming</b> om de grot in de westvleugel van de Farming Guild in te mogen (boosten mag). Voor de guild zelf is 45 Farming genoeg.</li>
+          <li>Een <b>Hespori seed</b>. Niet te koop: je krijgt hem van <b>farming contracts</b> of soms bij de laatste oogst. Giant seaweed geeft er 1 op 15.</li>
+          <li><b>Rake</b>, <b>seed dibber</b> (niet nodig na Barbarian Training) en een <b>spade</b> om hem wakker te maken.</li>
+          <li>Na het planten duurt het <b>22 tot 32 uur</b> voor hij volgroeid is. De bloem bij de ingang bloeit als hij klaar is.</li>
+        </ul>
+        <label class="f" style="margin-top:14px">Jouw Farming-level (voor de pet-kans)<input id="hfarm" inputmode="numeric" value="70"></label>
+
+        <h2 style="margin-top:18px">Uitrusting</h2>
+        <ul class="steps">
+          <li><b>Slash-wapen</b>: Hespori heeft lage slash-defence. Een abyssal whip of dragon scimitar werkt prima.</li>
+          <li><b>Ranged-wapen voor de bloemen</b>: blowpipe of darts. Elke knop gaat in één klap dood.</li>
+          <li>Optioneel een <b>special-wapen</b>, zoals een dragon dagger.</li>
+          <li><b>Anti-poison</b> (hij vergiftigt), eten, eventueel een super combat en één prayer potion.</li>
+          <li>Een ring of recoil werkt niet, en een cannon ook niet.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2>Het gevecht</h2>
+        <ol class="steps">
+          <li>Drink je potions, zet je gebed aan: <b>Protect from Magic</b> in ranged-armour, anders <b>Protect from Missiles</b>. Zet ook Piety aan als je dat hebt.</li>
+          <li>Graaf met je spade in de patch: Hespori wordt wakker.</li>
+          <li><b>4 bloemknoppen</b> houden hem onkwetsbaar. Schiet ze kapot met je ranged-wapen. Dat gebeurt aan het begin, op 66% en op 33% leven.</li>
+          <li>Tussen de bloemen door sla je Hespori met je slash-wapen. Hij heeft 300 levenspunten.</li>
+          <li>Zie je <b>"Hespori entangles you in some vines!"</b>: klik meteen een paar keer op een ander vakje of op Hespori, tot je los bent. Anders krijg je 40+ schade.</li>
+          <li>Hespori dood? Graaf de patch om voor je beloning en de xp. Plant daarna meteen een nieuwe seed als je er een hebt.</li>
+        </ol>
+        <p class="note">Weinig melee? Fire-spells doen dubbele schade, want Hespori is extra zwak tegen vuur.</p>
+      </div>
+    </div>
+
+    <div class="tbar"><h2 style="margin:0">Droptabel met live prijzen</h2></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Drop</th><th>Aantal</th><th>Kans</th><th>Prijs per stuk</th><th>Gem. per kill</th></tr></thead>
+        <tbody id="hbody"></tbody>
+      </table>
+    </div>
+    <p class="note">Prijs per stuk = wat je krijgt als je direct verkoopt, na 2% belasting. "Gem. per kill" = kans × gemiddeld aantal × prijs. Bron: OSRS Wiki (droptabel) en prices.runescape.wiki (prijzen).</p>
+  </div>
 </main>
 
 <script src="flips.js"></script>
 <script src="skills.js"></script>
+<script src="hespori.js"></script>
 </body>
 </html>

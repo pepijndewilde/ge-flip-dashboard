@@ -49,6 +49,7 @@ async function load() {
     nameIdx = null;
     compute();
     skills();
+    if (typeof hespori === "function") hespori();
   } catch (e) {
     $("dot").className = "dot err";
     $("stat").textContent = e.http

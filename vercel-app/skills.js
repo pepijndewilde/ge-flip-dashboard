@@ -188,11 +188,11 @@ $("sform").addEventListener("submit", e => e.preventDefault());
 
 const showTab = t => {
   for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", b.dataset.tab === t);
-  $("tab-flips").hidden = t !== "flips"; $("tab-skills").hidden = t !== "skills";
+  for (const id of ["flips", "skills", "hespori"]) $("tab-" + id).hidden = t !== id;
   if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
 };
 for (const b of document.querySelectorAll("[data-tab]")) b.addEventListener("click", () => showTab(b.dataset.tab));
-showTab(location.hash === "#skills" ? "skills" : "flips");
+showTab(["#skills", "#hespori"].includes(location.hash) ? location.hash.slice(1) : "flips");
 
 syncForm(); syncK(); setAuto(); load();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
