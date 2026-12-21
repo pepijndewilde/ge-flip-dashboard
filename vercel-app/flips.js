@@ -50,6 +50,7 @@ async function load() {
     compute();
     skills();
     if (typeof hespori === "function") hespori();
+    if (typeof farming === "function") farming();
   } catch (e) {
     $("dot").className = "dot err";
     $("stat").textContent = e.http

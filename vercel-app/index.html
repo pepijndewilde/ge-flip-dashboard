@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="OSRS">
 <title>OSRS dashboard</title>
-<meta name="claude:search" content="OSRS dashboard: live flip-scanner voor de Grand Exchange van Old School RuneScape, met een Skills-tab voor goedkope Smithing-routes en een Bosses-tab (Hespori) met wat je nodig hebt en de live dropwaarde. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
+<meta name="claude:search" content="OSRS dashboard: live flip-scanner voor de Grand Exchange van Old School RuneScape, met een Skills-tab voor goedkope Smithing-routes en Farming (herb runs, avantoe-contract) en een Bosses-tab (Hespori) met wat je nodig hebt en de live dropwaarde. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48">
 <link rel="icon" href="icon-192.png" sizes="192x192">
@@ -95,6 +95,11 @@
   </div>
 
   <div id="tab-skills" hidden>
+    <div class="seg two skpick" role="group" aria-label="Kies een skill">
+      <button type="button" data-sk="smithing">Smithing</button>
+      <button type="button" data-sk="farming">Farming</button>
+    </div>
+    <div id="sk-smithing">
     <section class="panel plan" aria-labelledby="st">
       <h2 id="st">Smithing: je route</h2>
       <p class="sub" id="ssub">Route op basis van live GE-prijzen.</p>
@@ -105,7 +110,6 @@
     <div class="grid">
       <form class="panel" id="sform" autocomplete="off">
         <h2>Instellingen</h2>
-        <label class="f">Skill<select id="skill"><option value="smithing">Smithing</option></select></label>
         <div class="seg two" role="group" aria-label="Account">
           <button type="button" data-sm="f2p">F2P</button>
           <button type="button" data-sm="mem">Members</button>
@@ -119,7 +123,6 @@
         <label class="chk"><input type="checkbox" id="sAlch"> High alchen als dat meer oplevert</label>
         <label class="chk"><input type="checkbox" id="sSmelt"> Ook smelten (erts naar bar)</label>
         <label class="chk"><input type="checkbox" id="sVol" checked> Alleen items die genoeg verhandeld worden</label>
-        <p class="note">Meer skills volgen.</p>
       </form>
 
       <section class="panel pic" aria-labelledby="mt">
@@ -134,6 +137,60 @@
         <p class="note">Kost = de bars (of erts en coal) die je koopt. Opbrengst = verkopen na 2% belasting, of high alch min de prijs van een nature rune. Negatieve winst = wat je per actie betaalt voor de xp. "Handig tot" = het level waarop iets beters vrijkomt (volgens je doel).</p>
         <p class="note">* XP/uur is een schatting voor een aambeeld vlak bij een bank: 3 s per item plus ongeveer 12 s per bankrondje. Bij smelten hangt het te veel af van je methode, dus daar staat geen schatting. Blast Furnace: de coffer (ongeveer 72K gp per uur) is niet meegerekend. Alchen vraagt Magic 55 en kost extra tijd.</p>
       </section>
+    </div>
+    </div>
+
+    <div id="sk-farming" hidden>
+      <section class="panel plan" aria-labelledby="fat">
+        <h2 id="fat">Farming-contract: avantoe</h2>
+        <p class="sub">Medium contract van Guildmaster Jane (65 Farming). Het telt alleen in de <b>herb-patch in de westvleugel</b> van de Farming Guild, dezelfde vleugel als de Hespori-grot.</p>
+        <div class="kpis" id="fav"><div class="empty">Prijzen ophalen…</div></div>
+      </section>
+
+      <div class="grid">
+        <div class="panel">
+          <h2>Meenemen</h2>
+          <ul class="steps">
+            <li><b>Avantoe seed</b>: staat bovenaan in de seed vault als je het contract hebt. Eén seed is genoeg.</li>
+            <li><b>Seed dibber</b> en <b>rake</b>, of laat ze bij de tool leprechaun naast de patch.</li>
+            <li><b>Ultracompost</b> (of supercompost): meer herbs per oogst.</li>
+            <li><b>Magic secateurs</b> als je ze hebt: 10% meer herbs.</li>
+            <li>Optioneel een <b>plant cure</b>: herbs kunnen ziek worden.</li>
+          </ul>
+          <h2 style="margin-top:18px">Zo doe je het</h2>
+          <ol class="steps">
+            <li>Praat met <b>Guildmaster Jane</b> in de hal van de guild en neem het contract aan.</li>
+            <li>Loop naar de <b>westvleugel</b> (vanaf 65 Farming). Hark de herb-patch leeg.</li>
+            <li>Gooi de compost erop en plant de avantoe seed.</li>
+            <li>Wacht <b>80 minuten</b> (4 fases van 20 min). Ziek? Geef een plant cure.</li>
+            <li><b>Oogst de patch helemaal leeg</b>: pas dan telt het contract.</li>
+            <li>Terug naar Jane voor je <b>seed pack</b>. Daar zitten soms Hespori seeds in.</li>
+          </ol>
+          <p class="note">Tip: plant alvast de andere guild-patches vol (boom, fruitboom, bush, cactus) en oogst ze niet. Krijg je daarna zo'n contract, dan is het meteen klaar.</p>
+        </div>
+
+        <form class="panel" id="fform" autocomplete="off">
+          <h2>Jouw instellingen</h2>
+          <div class="row2">
+            <label class="f">Farming-level<input id="fLvl" inputmode="numeric" value="70"></label>
+            <label class="f">Patches per run<input id="fPatches" inputmode="numeric" value="1"></label>
+          </div>
+          <label class="f">Compost<select id="fCompost"><option value="0">Geen compost</option><option value="1">Compost</option><option value="2">Supercompost</option><option value="3">Ultracompost</option></select></label>
+          <label class="chk"><input type="checkbox" id="fSec"> Ik heb magic secateurs</label>
+          <label class="chk"><input type="checkbox" id="fAttas"> Er staat een attas-plant (vanaf 76 Farming)</label>
+          <p class="note" id="fcost"></p>
+        </form>
+      </div>
+
+      <div class="tbar"><h2 style="margin:0">Herb run: wat levert het op?</h2></div>
+      <p class="sub" id="fbest" style="margin:-4px 0 12px"></p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Herb</th><th>Level</th><th>Seed kopen</th><th>Grimy verkopen</th><th>Herbs/patch</th><th>Winst/patch</th><th>XP/patch</th></tr></thead>
+          <tbody id="fbody"></tbody>
+        </table>
+      </div>
+      <p class="note">Herbs/patch is het gemiddelde volgens de formule van de OSRS Wiki, met jouw level, compost en secateurs. Winst/patch = herbs × verkoopprijs (na 2% belasting) min de seed en de compost. Ziekte is niet meegerekend: met ultracompost gaat soms nog een patch dood. Huasca ontbreekt, want daarvan is de opbrengst niet bekend.</p>
     </div>
   </div>
 
@@ -212,5 +269,6 @@
 <script src="flips.js"></script>
 <script src="skills.js"></script>
 <script src="hespori.js"></script>
+<script src="farming.js"></script>
 </body>
 </html>

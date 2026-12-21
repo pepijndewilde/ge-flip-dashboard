@@ -189,10 +189,10 @@ $("sform").addEventListener("submit", e => e.preventDefault());
 const showTab = t => {
   for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", b.dataset.tab === t);
   for (const id of ["flips", "skills", "bosses"]) $("tab-" + id).hidden = t !== id;
-  if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
+  if (location.hash !== "#" + t && !(t === "skills" && ["#farming", "#smithing"].includes(location.hash))) history.replaceState(null, "", "#" + t);
 };
 for (const b of document.querySelectorAll("[data-tab]")) b.addEventListener("click", () => showTab(b.dataset.tab));
-const tabFromHash = () => location.hash === "#skills" ? "skills" : ["#bosses", "#hespori"].includes(location.hash) ? "bosses" : "flips";
+const tabFromHash = () => ["#skills", "#farming", "#smithing"].includes(location.hash) ? "skills" : ["#bosses", "#hespori"].includes(location.hash) ? "bosses" : "flips";
 showTab(tabFromHash());
 addEventListener("hashchange", () => showTab(tabFromHash()));
 
