@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="OSRS">
 <title>OSRS dashboard</title>
-<meta name="claude:search" content="OSRS dashboard: live flip-scanner voor de Grand Exchange van Old School RuneScape, met een Skills-tab voor goedkope Smithing-routes en Farming (herb runs, avantoe-contract) en een Bosses-tab (Hespori) met wat je nodig hebt en de live dropwaarde. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
+<meta name="claude:search" content="OSRS dashboard: live flip-scanner voor de Grand Exchange van Old School RuneScape, met een Skills-tab voor goedkope Smithing-routes en Farming (herb runs, avantoe-contract) en Slayer (bloodvelds) en een Bosses-tab (Hespori) met wat je nodig hebt en de live dropwaarde. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48">
 <link rel="icon" href="icon-192.png" sizes="192x192">
@@ -95,9 +95,10 @@
   </div>
 
   <div id="tab-skills" hidden>
-    <div class="seg two skpick" role="group" aria-label="Kies een skill">
+    <div class="seg skpick" role="group" aria-label="Kies een skill">
       <button type="button" data-sk="smithing">Smithing</button>
       <button type="button" data-sk="farming">Farming</button>
+      <button type="button" data-sk="slayer">Slayer</button>
     </div>
     <div id="sk-smithing">
     <section class="panel plan" aria-labelledby="st">
@@ -256,6 +257,67 @@
         </table>
       </div>
       <p class="note">XP per boom = planten plus check-health. Fruit plukken geeft nog een beetje extra. Sapling/seed = wat het goedkoopst is om direct te kopen. gp/xp = kosten per boom (met betalen als dat aanstaat) gedeeld door de xp. Bron: OSRS Wiki en live GE-prijzen.</p>
+    </div>
+
+    <div id="sk-slayer" hidden>
+      <section class="panel plan" aria-labelledby="slt">
+        <div class="bosshead" style="margin-bottom:8px">
+          <img src="https://oldschool.runescape.wiki/images/Mutated_Bloodveld.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
+          <div><h2 id="slt">Slayer-taak: bloodvelds</h2><span>Van Duradel · 130 tot 200 kills · 50 Slayer</span></div>
+        </div>
+        <p class="sub">Doe ze als <b>mutated bloodvelds in de Catacombs of Kourend</b>: meer xp en betere drops dan gewone bloodvelds, en je krijgt prayer terug als je bones begraaft.</p>
+        <div class="kpis">
+          <div class="kpi"><b>170 xp</b><span>Slayer-xp per mutated bloodveld (gewone: 120)</span></div>
+          <div class="kpi"><b>Max 12</b><span>hun hoogste hit, 0 met Protect from Melee</span></div>
+          <div class="kpi"><b>1 op 200</b><span>kans op een insatiable (superior), want je hebt Bigger and Badder</span></div>
+          <div class="kpi"><b id="slpp">–</b><span>prayer potion (4) op de GE, nu</span></div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <div class="panel">
+          <h2>Zo kom je er</h2>
+          <ol class="steps">
+            <li><b>Snelst:</b> Xeric's talisman → <b>"Xeric's Heart"</b>. Je staat dan direct bij het standbeeld.</li>
+            <li>Of de spell <b>Kourend Castle Teleport</b> (na de quest Client of Kourend), of een portal in je huis naar Kourend Castle.</li>
+            <li>Of fairy ring <b>DJR</b> en naar het oosten lopen, of <b>CIS</b> en vanaf de Arceuus Library naar het zuiden.</li>
+            <li>Nog nooit in Kourend geweest? Neem de boot van <b>Veos</b> in Port Sarim naar Port Piscarilius of Land's End.</li>
+            <li>Op het plein van Kourend Castle: klik op het <b>standbeeld van King Rada I</b>. Dan ga je de Catacombs in.</li>
+            <li>Loop naar de groep in het <b>noordoosten</b> (zie de kaartjes hiernaast).</li>
+          </ol>
+          <h2 style="margin-top:18px">Tijdens de taak</h2>
+          <ol class="steps">
+            <li>Zet <b>Protect from Melee</b> en Piety aan. Hun "melee" telt tegen je magic defence, daarom d'hide.</li>
+            <li>Sla met je <b>bludgeon</b>. Gebruik de AGS-special voor een grote klap aan het begin van een kill.</li>
+            <li>Weinig prayer over? Dan doet de special van de bludgeon (Penance) juist <b>meer schade</b>.</li>
+            <li>Begraaf bones die je vindt: in de Catacombs krijg je daar prayer van terug.</li>
+            <li>Komt er een <b>insatiable mutated bloodveld</b>? Altijd doden: veel extra xp, en hier dropt hij altijd een stuk van de dark totem.</li>
+          </ol>
+          <p class="note">Ancient shards en dark totem-stukken bewaren: met een dark totem kun je Skotizo bevechten, en shards gebruik je bij het altaar in de Catacombs om te teleporteren.</p>
+        </div>
+
+        <div class="panel">
+          <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" id="slreset">Vinkjes wissen</button></div>
+          <div class="pack" style="margin-top:12px">
+          <label class="pk"><input type="checkbox" data-sl="blud"><img src="https://oldschool.runescape.wiki/images/Abyssal_bludgeon.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Abyssal bludgeon</b><span class="tag req">nodig</span><small>hoofdwapen: ze hebben 0 defence, dus hard slaan wint</small></span></label>
+          <label class="pk"><input type="checkbox" data-sl="ags"><img src="https://oldschool.runescape.wiki/images/Armadyl_godsword.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Armadyl godsword</b><span class="tag opt">optioneel</span><small>in je inventory voor de special (50%)</small></span></label>
+          <label class="pk"><input type="checkbox" data-sl="body"><img src="https://oldschool.runescape.wiki/images/Armadyl_d%27hide_body.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Armadyl d'hide body</b><span class="tag req">nodig</span><small>magic defence: hun tong raakt tegen magic</small></span></label>
+          <label class="pk"><input type="checkbox" data-sl="chaps"><img src="https://oldschool.runescape.wiki/images/Armadyl_chaps.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Armadyl chaps</b><span class="tag req">nodig</span><small>ook magic defence</small></span></label>
+          <label class="pk"><input type="checkbox" data-sl="ppot"><img src="https://oldschool.runescape.wiki/images/Prayer_potion%284%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Prayer potions</b><span class="tag req">nodig</span><small>voor Protect from Melee en Piety</small></span></label>
+          <label class="pk"><input type="checkbox" data-sl="food"><img src="https://oldschool.runescape.wiki/images/Shark.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Eten</b><span class="tag req">nodig</span><small>een paar stuks is genoeg met prayer aan</small></span></label>
+          <label class="pk"><input type="checkbox" data-sl="xeric"><img src="https://oldschool.runescape.wiki/images/Xeric%27s_talisman.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Xeric's talisman</b><span class="tag opt">optioneel</span><small>teleport "Xeric's Heart" naar de ingang</small></span></label>
+          <label class="pk"><input type="checkbox" data-sl="ash"><img src="https://oldschool.runescape.wiki/images/Ash_sanctifier.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Ash sanctifier</b><span class="tag opt">optioneel</span><small>gratis Prayer-xp van hun ashes</small></span></label>
+          </div>
+          <h2 style="margin-top:18px">Waar ze zitten</h2>
+          <p class="note" style="margin-top:0">Tik op <b>Kaart</b>: de groene stip laat de plek zien.</p>
+          <div class="pack">
+          <label class="pk"><span><b>Ingang: standbeeld van King Rada I</b><small>Op het plein van Kourend Castle. Klik op het standbeeld.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/0/0/1639/3674" aria-label="Kaart">Kaart</a></label>
+          <label class="pk"><span><b>Noordoost: 7 mutated bloodvelds</b><small>De grootste groep. Mijn advies.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/32/0/1678/10074" aria-label="Kaart">Kaart</a></label>
+          <label class="pk"><span><b>Zuidoost: 5 mutated bloodvelds</b><small>Rustig alternatief.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/32/0/1691/10016" aria-label="Kaart">Kaart</a></label>
+          <label class="pk"><span><b>Zuidwest: 6 mutated bloodvelds</b><small>Er lopen possessed pickaxes rond. Wel een safespot op het pad naar de hill giants.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/32/0/1630/10031" aria-label="Kaart">Kaart</a></label>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 

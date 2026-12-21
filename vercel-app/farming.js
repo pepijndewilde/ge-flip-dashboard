@@ -90,13 +90,13 @@ syncF();
 // Keuze Smithing / Farming binnen de Skills-tab
 const showSkill = s => {
   for (const b of document.querySelectorAll("[data-sk]")) b.setAttribute("aria-pressed", b.dataset.sk === s);
-  $("sk-smithing").hidden = s !== "smithing"; $("sk-farming").hidden = s !== "farming";
+  for (const k of ["smithing", "farming", "slayer"]) $("sk-" + k).hidden = s !== k;
   try { localStorage.setItem("geskillpick", s); } catch (e) {}
   if (!$("tab-skills").hidden && location.hash !== "#" + s) history.replaceState(null, "", "#" + s);
 };
 for (const b of document.querySelectorAll("[data-sk]")) b.addEventListener("click", () => showSkill(b.dataset.sk));
-showSkill(location.hash === "#farming" ? "farming" : location.hash === "#smithing" ? "smithing" : (localStorage.getItem("geskillpick") || "smithing"));
-addEventListener("hashchange", () => { if (["#farming", "#smithing"].includes(location.hash)) showSkill(location.hash.slice(1)); });
+showSkill(["#farming", "#smithing", "#slayer"].includes(location.hash) ? location.hash.slice(1) : (localStorage.getItem("geskillpick") || "smithing"));
+addEventListener("hashchange", () => { if (["#farming", "#smithing", "#slayer"].includes(location.hash)) showSkill(location.hash.slice(1)); });
 
 /* ---------- Tree run ---------- */
 // Bron: OSRS Wiki. [naam, seed, sapling, level, plant-xp, check-xp, groeitijd, betaling (aantal, item, tekst)]
@@ -186,7 +186,7 @@ async function checkMapVersion() {
   } catch (e) {}
 }
 function drawMap(box) {
-  const x = +box.dataset.x, y = +box.dataset.y, s = 2 ** MAPZ;
+  const x = +box.dataset.x, y = +box.dataset.y, mid = +(box.dataset.m || 0), s = 2 ** MAPZ;
   const W = box.clientWidth || 320, H = box.clientHeight || 240;
   // Pixelpositie op de wereldkaart (noord = boven); midden van het vakje
   const px = (x + 0.5) * s, py = -(y + 0.5) * s;
@@ -195,13 +195,13 @@ function drawMap(box) {
   const ty0 = Math.floor(top / TILE), ty1 = Math.floor((top + H) / TILE);
   let html = "";
   for (let tx = tx0; tx <= tx1; tx++) for (let ty = ty0; ty <= ty1; ty++) {
-    const src = `https://maps.runescape.wiki/osrs/versions/${MAPVER}/tiles/rendered/0/${MAPZ}/0_${tx}_${-ty - 1}.png`;
+    const src = `https://maps.runescape.wiki/osrs/versions/${MAPVER}/tiles/rendered/${mid}/${MAPZ}/0_${tx}_${-ty - 1}.png`;
     html += `<img src="${src}" alt="" style="left:${tx * TILE - left}px;top:${ty * TILE - top}px" onerror="this.style.visibility='hidden'">`;
   }
   box.innerHTML = html + `<span class="pin" style="left:${W / 2}px;top:${H / 2}px"></span>`;
 }
 for (const a of document.querySelectorAll(".maplink")) {
-  const m = a.getAttribute("href").match(/#\d+\/\d+\/\d+\/(\d+)\/(\d+)/);
+  const m = a.getAttribute("href").match(/#\d+\/(\d+)\/\d+\/(\d+)\/(\d+)/);
   if (!m) continue;
   a.removeAttribute("target"); a.setAttribute("role", "button"); a.setAttribute("aria-expanded", "false");
   a.addEventListener("click", e => {
@@ -211,9 +211,24 @@ for (const a of document.querySelectorAll(".maplink")) {
     if (open) return;
     const wrap = document.createElement("div");
     wrap.className = "mapwrap";
-    wrap.innerHTML = `<div class="minimap" data-x="${m[1]}" data-y="${m[2]}"></div><p class="note">De groene stip is de patch. Kaart: OSRS Wiki.</p>`;
+    wrap.innerHTML = `<div class="minimap" data-m="${m[1]}" data-x="${m[2]}" data-y="${m[3]}"></div><p class="note">De groene stip is de plek. Kaart: OSRS Wiki.</p>`;
     label.after(wrap); a.setAttribute("aria-expanded", "true");
     drawMap(wrap.firstChild); checkMapVersion();
     wrap.scrollIntoView({block: "nearest", behavior: "smooth"});
   });
+}
+
+/* ---------- Slayer: bloodvelds ---------- */
+let SLP = {};
+try { SLP = JSON.parse(localStorage.getItem("geslayerpack") || "{}"); } catch (e) {}
+const slBoxes = [...document.querySelectorAll("[data-sl]")];
+for (const c of slBoxes) {
+  c.checked = !!SLP[c.dataset.sl];
+  c.addEventListener("change", () => { SLP[c.dataset.sl] = c.checked; try { localStorage.setItem("geslayerpack", JSON.stringify(SLP)); } catch (e) {} });
+}
+$("slreset").addEventListener("click", () => { SLP = {}; for (const c of slBoxes) c.checked = false; try { localStorage.removeItem("geslayerpack"); } catch (e) {} });
+function slayer() {
+  if (!mapping) return;
+  const p = fBuy(fFind("Prayer potion(4)"));
+  $("slpp").textContent = p ? gp(p) + " gp" : "–";
 }

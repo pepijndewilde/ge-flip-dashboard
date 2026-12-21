@@ -52,6 +52,7 @@ async function load() {
     if (typeof hespori === "function") hespori();
     if (typeof farming === "function") farming();
     if (typeof treeRun === "function") treeRun();
+    if (typeof slayer === "function") slayer();
   } catch (e) {
     $("dot").className = "dot err";
     $("stat").textContent = e.http
