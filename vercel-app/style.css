@@ -115,3 +115,6 @@ tbody tr:hover{background:var(--pan2)}
 tr.lock td{opacity:.5}
 .rt{font-size:15px;color:var(--dim);margin:14px 0 8px}
 #tbody img,#frbody img,#fbody img{vertical-align:middle}
+.maplink{margin-left:auto;flex:none;align-self:center;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;font-weight:700;color:var(--gold);text-decoration:none;background:var(--pan)}
+.maplink:hover{border-color:var(--gold)}
+.maplink::after{content:" ↗"}
