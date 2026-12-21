@@ -107,3 +107,7 @@ tbody tr:hover{background:var(--pan2)}
 .tag.opt{border:1px solid var(--line);color:var(--dim)}
 .pk:has(input:checked){opacity:.55}
 .pk:has(input:checked) b{text-decoration:line-through}
+.bosshead{display:flex;gap:12px;align-items:center;margin:0 0 16px}
+.bosshead img{width:40px;height:40px;object-fit:contain;flex:none}
+.bosshead h2{font-size:26px;margin:0}
+.bosshead span{color:var(--dim);font-size:14px}

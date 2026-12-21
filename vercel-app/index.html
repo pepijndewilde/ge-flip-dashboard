@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="OSRS">
 <title>OSRS dashboard</title>
-<meta name="claude:search" content="OSRS dashboard: live flip-scanner voor de Grand Exchange van Old School RuneScape, met een Skills-tab voor goedkope Smithing-routes en een Hespori-tab met wat je nodig hebt en de live dropwaarde. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
+<meta name="claude:search" content="OSRS dashboard: live flip-scanner voor de Grand Exchange van Old School RuneScape, met een Skills-tab voor goedkope Smithing-routes en een Bosses-tab (Hespori) met wat je nodig hebt en de live dropwaarde. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48">
 <link rel="icon" href="icon-192.png" sizes="192x192">
@@ -33,7 +33,7 @@
   <nav class="tabs" role="tablist" aria-label="Onderdeel">
     <button type="button" role="tab" data-tab="flips">GE-flips</button>
     <button type="button" role="tab" data-tab="skills">Skills</button>
-    <button type="button" role="tab" data-tab="hespori">Hespori</button>
+    <button type="button" role="tab" data-tab="bosses">Bosses</button>
   </nav>
 
   <div id="tab-flips">
@@ -137,7 +137,11 @@
     </div>
   </div>
 
-  <div id="tab-hespori" hidden>
+  <div id="tab-bosses" hidden>
+    <div class="bosshead" id="boss-hespori">
+      <img src="https://oldschool.runescape.wiki/images/Hespori_icon.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
+      <div><h2>Hespori</h2><span>Farming-boss in de Farming Guild · combat 284 · 300 levenspunten</span></div>
+    </div>
     <section class="panel pack-panel" aria-labelledby="hm">
       <div class="pack-top"><h2 id="hm" style="margin:0">Meenemen naar Hespori</h2><button type="button" id="hreset">Vinkjes wissen</button></div>
       <p class="pray">Gebed: <b>Protect from Magic</b> in ranged-armour, anders <b>Protect from Missiles</b>. Ring of recoil en cannon werken niet.</p>

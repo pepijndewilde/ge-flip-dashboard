@@ -188,11 +188,13 @@ $("sform").addEventListener("submit", e => e.preventDefault());
 
 const showTab = t => {
   for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", b.dataset.tab === t);
-  for (const id of ["flips", "skills", "hespori"]) $("tab-" + id).hidden = t !== id;
+  for (const id of ["flips", "skills", "bosses"]) $("tab-" + id).hidden = t !== id;
   if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t);
 };
 for (const b of document.querySelectorAll("[data-tab]")) b.addEventListener("click", () => showTab(b.dataset.tab));
-showTab(["#skills", "#hespori"].includes(location.hash) ? location.hash.slice(1) : "flips");
+const tabFromHash = () => location.hash === "#skills" ? "skills" : ["#bosses", "#hespori"].includes(location.hash) ? "bosses" : "flips";
+showTab(tabFromHash());
+addEventListener("hashchange", () => showTab(tabFromHash()));
 
 syncForm(); syncK(); setAuto(); load();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
