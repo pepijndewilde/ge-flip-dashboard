@@ -191,6 +191,71 @@
         </table>
       </div>
       <p class="note">Herbs/patch is het gemiddelde volgens de formule van de OSRS Wiki, met jouw level, compost en secateurs. Winst/patch = herbs × verkoopprijs (na 2% belasting) min de seed en de compost. Ziekte is niet meegerekend: met ultracompost gaat soms nog een patch dood. Huasca ontbreekt, want daarvan is de opbrengst niet bekend.</p>
+
+      <section class="panel plan" aria-labelledby="trt" style="margin-top:28px">
+        <h2 id="trt">Tree run: de meeste Farming-xp</h2>
+        <p class="sub">Eén keer per dag langs al je boompatches. Bij een volgroeide boom krijg je de grote xp door <b>Check-health</b> te doen; daarna laat je de boer hem omhakken en plant je een nieuwe.</p>
+        <div class="kpis" id="tkpis"><div class="empty">Prijzen ophalen…</div></div>
+      </section>
+
+      <div class="grid">
+        <form class="panel" id="tform" autocomplete="off">
+          <h2>Jouw run</h2>
+          <div class="row2">
+            <label class="f">Boompatches<input id="tTrees" inputmode="numeric" value="6"></label>
+            <label class="f">Fruitboompatches<input id="tFruits" inputmode="numeric" value="4"></label>
+          </div>
+          <label class="chk"><input type="checkbox" id="tPay" checked> Boer betalen (dan gaat je boom nooit dood)</label>
+          <p class="note">Je Farming-level vul je hierboven in, bij de herb run.</p>
+          <h2 style="margin-top:18px">Meenemen</h2>
+          <ul class="steps">
+            <li>Je <b>saplings</b>: plant een seed in een plant pot met aarde (gardening trowel) en geef hem water, of koop ze op de GE.</li>
+            <li>De <b>betaling voor de boer</b> (zie de tabel), dan beschermt hij je boom.</li>
+            <li><b>Spade</b> en <b>rake</b>, plus wat coins: de boer hakt je oude boom om voor 200 gp.</li>
+            <li>Teleports: spirit tree, skills necklace, Varrock-, Falador- en Lumbridge-teleport.</li>
+          </ul>
+        </form>
+
+        <div class="panel">
+          <div class="pack-top"><h2 style="margin:0">Route</h2><button type="button" id="treset">Vinkjes wissen</button></div>
+          <h3 class="rt">Bomen</h3>
+          <div class="pack">
+          <label class="pk"><input type="checkbox" data-tr="t-lum"><span><b>Lumbridge</b><small>Lumbridge Teleport, patch ten westen van het kasteel</small></span></label>
+          <label class="pk"><input type="checkbox" data-tr="t-var"><span><b>Varrock</b><small>Varrock Teleport, binnenplaats van het kasteel</small></span></label>
+          <label class="pk"><input type="checkbox" data-tr="t-fal"><span><b>Falador</b><small>Falador Teleport, in het park</small></span></label>
+          <label class="pk"><input type="checkbox" data-tr="t-tav"><span><b>Taverley</b><small>Falador Teleport en lopen, of games necklace naar Burthorpe</small></span></label>
+          <label class="pk"><input type="checkbox" data-tr="t-gno"><span><b>Gnome Stronghold</b><small>Spirit tree naar de Stronghold</small></span></label>
+          <label class="pk"><input type="checkbox" data-tr="t-gui"><span><b>Farming Guild</b><small>Skills necklace naar de Farming Guild, westvleugel (65)</small></span></label>
+          <label class="pk"><input type="checkbox" data-tr="t-nem"><span><b>Nemus Retreat</b><small>In Varlamore</small><small>Alleen als je Varlamore hebt vrijgespeeld</small></span></label>
+          </div>
+          <h3 class="rt">Fruitbomen</h3>
+          <div class="pack">
+          <label class="pk"><input type="checkbox" data-tr="f-gno"><span><b>Gnome Stronghold</b><small>Spirit tree, patch naast de boom van de Stronghold</small></span></label>
+          <label class="pk"><input type="checkbox" data-tr="f-vil"><span><b>Tree Gnome Village</b><small>Spirit tree naar het dorp en Elkoy volgen, of fairy ring CIQ</small></span></label>
+          <label class="pk"><input type="checkbox" data-tr="f-cat"><span><b>Catherby</b><small>Catherby- of Camelot Teleport, oostkant van Catherby</small></span></label>
+          <label class="pk"><input type="checkbox" data-tr="f-bri"><span><b>Brimhaven</b><small>Huis in Brimhaven, of Ardougne Teleport en de boot</small></span></label>
+          <label class="pk"><input type="checkbox" data-tr="f-lle"><span><b>Lletya</b><small>Teleport crystal</small><small>Alleen na Mourning's End Part I</small></span></label>
+          <label class="pk"><input type="checkbox" data-tr="f-kas"><span><b>Kastori</b><small>In Varlamore</small><small>Alleen als je Varlamore hebt vrijgespeeld</small></span></label>
+          <label class="pk"><input type="checkbox" data-tr="f-gui"><span><b>Farming Guild</b><small>Noordvleugel</small><small>Pas vanaf 85 Farming</small></span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="tbar"><h2 style="margin:0">Bomen</h2></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Boom</th><th>Level</th><th>XP per boom</th><th>Sapling/seed</th><th>Boer betalen</th><th>gp/xp</th><th>Groeit</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="tbar"><h2 style="margin:0">Fruitbomen</h2></div>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Fruitboom</th><th>Level</th><th>XP per boom</th><th>Sapling/seed</th><th>Boer betalen</th><th>gp/xp</th><th>Groeit</th></tr></thead>
+          <tbody id="frbody"></tbody>
+        </table>
+      </div>
+      <p class="note">XP per boom = planten plus check-health. Fruit plukken geeft nog een beetje extra. Sapling/seed = wat het goedkoopst is om direct te kopen. gp/xp = kosten per boom (met betalen als dat aanstaat) gedeeld door de xp. Bron: OSRS Wiki en live GE-prijzen.</p>
     </div>
   </div>
 

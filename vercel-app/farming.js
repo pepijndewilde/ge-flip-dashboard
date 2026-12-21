@@ -97,3 +97,79 @@ const showSkill = s => {
 for (const b of document.querySelectorAll("[data-sk]")) b.addEventListener("click", () => showSkill(b.dataset.sk));
 showSkill(location.hash === "#farming" ? "farming" : location.hash === "#smithing" ? "smithing" : (localStorage.getItem("geskillpick") || "smithing"));
 addEventListener("hashchange", () => { if (["#farming", "#smithing"].includes(location.hash)) showSkill(location.hash.slice(1)); });
+
+/* ---------- Tree run ---------- */
+// Bron: OSRS Wiki. [naam, seed, sapling, level, plant-xp, check-xp, groeitijd, betaling (aantal, item, tekst)]
+const TREES = [
+  ["Oak", "Acorn", "Oak sapling", 15, 14, 467.3, "2 u 40 min", [1, "Tomatoes(5)", "1 mand tomaten"]],
+  ["Willow", "Willow seed", "Willow sapling", 30, 25, 1456.5, "4 u", [1, "Apples(5)", "1 mand appels"]],
+  ["Maple", "Maple seed", "Maple sapling", 45, 45, 3403.4, "5 u 20 min", [1, "Oranges(5)", "1 mand sinaasappels"]],
+  ["Yew", "Yew seed", "Yew sapling", 60, 81, 7069.9, "6 u", [10, "Cactus spine", "10 cactus spines"]],
+  ["Magic", "Magic seed", "Magic sapling", 75, 145.5, 13768.3, "8 u", [25, "Coconut", "25 coconuts"]]
+];
+const FRUITS = [
+  ["Apple", "Apple tree seed", "Apple sapling", 27, 22, 1199.5, "16 u", [9, "Sweetcorn", "9 sweetcorn"]],
+  ["Banana", "Banana tree seed", "Banana sapling", 33, 28, 1750.5, "16 u", [4, "Apples(5)", "4 manden appels"]],
+  ["Orange", "Orange tree seed", "Orange sapling", 39, 35.5, 2470.2, "16 u", [3, "Strawberries(5)", "3 manden aardbeien"]],
+  ["Curry", "Curry tree seed", "Curry sapling", 42, 40, 2906.9, "16 u", [5, "Bananas(5)", "5 manden bananen"]],
+  ["Pineapple", "Pineapple seed", "Pineapple sapling", 51, 57, 4605, "16 u", [10, "Watermelon", "10 watermelons"]],
+  ["Papaya", "Papaya tree seed", "Papaya sapling", 57, 72, 6146.6, "16 u", [10, "Pineapple", "10 pineapples"]],
+  ["Palm", "Palm tree seed", "Palm sapling", 68, 110.5, 10150.1, "16 u", [15, "Papaya fruit", "15 papaya fruit"]],
+  ["Dragonfruit", "Dragonfruit tree seed", "Dragonfruit sapling", 81, 140, 17335, "16 u", [15, "Coconut", "15 coconuts"]]
+];
+const T_DEF = {trees: "6", fruits: "4", pay: true};
+let T = {...T_DEF};
+try { Object.assign(T, JSON.parse(localStorage.getItem("getreerun") || "{}")); } catch (e) {}
+const saveT = () => { try { localStorage.setItem("getreerun", JSON.stringify(T)); } catch (e) {} };
+
+function treeRows(list, lvl) {
+  return list.map(([name, seed, sap, req, pxp, cxp, time, [pn, pItem, pTxt]]) => {
+    const sP = fBuy(fFind(seed)), spP = fBuy(fFind(sap));
+    const buy = [sP, spP].filter(v => v != null);
+    const plant = buy.length ? Math.min(...buy) : null;
+    const pay = fBuy(fFind(pItem)), payCost = pay != null ? pay * pn : null;
+    const cost = plant == null ? null : plant + (T.pay ? (payCost || 0) : 0);
+    const xp = pxp + cxp;
+    return {name, it: fFind(sap), req, ok: req <= lvl, plant, payCost, pTxt, cost, xp, time, gpxp: cost != null ? cost / xp : null,
+      via: spP != null && plant === spP ? "sapling" : "seed"};
+  });
+}
+
+function treeRun() {
+  if (!mapping) return;
+  const lvl = Math.max(1, Math.min(99, Math.round(num(F.lvl)) || 70));
+  const nT = Math.max(0, Math.min(7, Math.round(num(T.trees)))), nF = Math.max(0, Math.min(7, Math.round(num(T.fruits))));
+  const tr = treeRows(TREES, lvl), fr = treeRows(FRUITS, lvl);
+  // Beste = hoogste level dat je kunt planten (meeste xp per boom)
+  const pick = rows => rows.filter(r => r.ok && r.cost != null).sort((a, b) => b.xp - a.xp)[0] || null;
+  const bt = pick(tr), bf = pick(fr);
+  const runXp = (bt ? bt.xp * nT : 0) + (bf ? bf.xp * nF : 0), runCost = (bt ? bt.cost * nT : 0) + (bf ? bf.cost * nF : 0);
+  $("tkpis").innerHTML = [
+    [bt ? esc(bt.name) : "–", bt ? `beste boom op ${lvl} (${gp(bt.xp)} xp per stuk)` : "geen boom op dit level"],
+    [bf ? esc(bf.name) : "–", bf ? `beste fruitboom (${gp(bf.xp)} xp per stuk)` : "geen fruitboom op dit level"],
+    [short(runXp) + " xp", `per run (${nT} bomen + ${nF} fruitbomen)`],
+    [short(runCost) + " gp", `kosten per run${T.pay ? ", met betalen aan de boer" : ""}`]
+  ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+  const body = (rows, best) => rows.slice().reverse().map(r => `<tr class="${r.ok ? "" : "lock"}">
+    <td>${r.it ? `<img src="${icon(r.it)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><a href="${wiki(r.it.id)}" target="_blank" rel="noopener">${esc(r.name)}</a>` : esc(r.name)}${r === best ? ' <span class="tag req">beste</span>' : ""}</td>
+    <td>${r.req}${r.ok ? "" : " 🔒"}</td><td>${gp(r.xp)}</td><td>${r.plant != null ? gp(r.plant) + (r.via === "sapling" ? " (sapling)" : "") : "–"}</td>
+    <td>${esc(r.pTxt)}${r.payCost != null ? ` (${short(r.payCost)})` : ""}</td><td>${r.gpxp != null ? r.gpxp.toFixed(1).replace(".", ",") : "–"}</td><td>${r.time}</td></tr>`).join("");
+  $("tbody").innerHTML = body(tr, bt);
+  $("frbody").innerHTML = body(fr, bf);
+}
+
+const syncT = () => { $("tTrees").value = T.trees; $("tFruits").value = T.fruits; $("tPay").checked = T.pay; };
+for (const [id, k] of [["tTrees", "trees"], ["tFruits", "fruits"]]) $(id).addEventListener("input", () => { T[k] = $(id).value; saveT(); treeRun(); });
+$("tPay").addEventListener("change", () => { T.pay = $("tPay").checked; saveT(); treeRun(); });
+$("fLvl").addEventListener("input", () => treeRun());
+syncT();
+
+// Route: vinkjes onthouden
+let TR = {};
+try { TR = JSON.parse(localStorage.getItem("getreeroute") || "{}"); } catch (e) {}
+const routeBoxes = [...document.querySelectorAll("[data-tr]")];
+for (const c of routeBoxes) {
+  c.checked = !!TR[c.dataset.tr];
+  c.addEventListener("change", () => { TR[c.dataset.tr] = c.checked; try { localStorage.setItem("getreeroute", JSON.stringify(TR)); } catch (e) {} });
+}
+$("treset").addEventListener("click", () => { TR = {}; for (const c of routeBoxes) c.checked = false; try { localStorage.removeItem("getreeroute"); } catch (e) {} });
