@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="OSRS">
 <title>OSRS dashboard</title>
-<meta name="claude:search" content="OSRS dashboard: live flip-scanner voor de Grand Exchange van Old School RuneScape, met een Skills-tab voor goedkope Smithing-routes en Farming (herb runs, avantoe-contract) en Slayer (bloodvelds) en een Bosses-tab (Hespori) met wat je nodig hebt en de live dropwaarde. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
+<meta name="claude:search" content="OSRS dashboard: live flip-scanner voor de Grand Exchange van Old School RuneScape, met een Skills-tab voor goedkope Smithing-routes en Farming (herb runs, avantoe-contract) en Slayer (alle taken, monsters en masters) en een Bosses-tab (Hespori) met wat je nodig hebt en de live dropwaarde. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48">
 <link rel="icon" href="icon-192.png" sizes="192x192">
@@ -294,7 +294,14 @@
       </div>
 
       <div data-panel="slayer-monsters" hidden>
-      <p class="sub">Tik op een monster voor de route, wat je meeneemt en waar hij zit.</p>
+      <p class="sub">Alle taken die een slayer master kan geven. Tik op een monster voor de details.</p>
+      <div class="slfilter">
+        <label class="f">Zoek monster<input id="slq" type="search" placeholder="bijv. hellhound" autocomplete="off"></label>
+        <label class="f">Jouw Slayer-level<input id="sllvl" inputmode="numeric" placeholder="alles"></label>
+        <label class="f">Slayer master<select id="slmaster"><option value="">Alle masters</option></select></label>
+      </div>
+      <p class="note" id="slcount" aria-live="polite"></p>
+      <div id="slmonsters"></div>
       <details class="mon" id="mon-bloodveld">
         <summary>
           <img src="https://oldschool.runescape.wiki/images/Mutated_Bloodveld.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
@@ -446,5 +453,7 @@
 <script src="skills.js"></script>
 <script src="hespori.js"></script>
 <script src="farming.js"></script>
+<script src="slayer-data.js"></script>
+<script src="slayer.js"></script>
 </body>
 </html>
