@@ -295,7 +295,70 @@
       </div>
 
       <div data-panel="slayer-monsters" hidden>
-      <p class="sub">Tik op een monster voor de route, wat je meeneemt en waar hij zit.</p>
+      <div class="monsearch">
+        <label class="f" for="mq">Zoek je monster</label>
+        <input id="mq" type="search" placeholder="bijv. nechryaels" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="note" id="mcount" aria-live="polite"></p>
+      </div>
+      <div id="monlist">
+      <details class="mon" id="mon-nechryael">
+        <summary>
+          <img src="https://oldschool.runescape.wiki/images/Greater_Nechryael.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
+          <span><b>Nechryaels</b><small>80 Slayer · Catacombs of Kourend · Duradel geeft er 130 tot 200</small></span>
+        </summary>
+        <div class="monbody">
+          <p class="sub">Doe <b>greater nechryaels in de Catacombs of Kourend</b>: meer xp en betere drops dan gewone. Er staan er 14, in twee kamers van 7.</p>
+          <div class="kpis">
+            <div class="kpi"><b>210 xp</b><span>Slayer-xp per greater nechryael (gewone: 105)</span></div>
+            <div class="kpi"><b>Max 21</b><span>hun hoogste hit, 0 met Protect from Melee</span></div>
+            <div class="kpi"><b id="iceb">–</b><span>runes per Ice Burst, nu</span></div>
+            <div class="kpi"><b class="slpp">–</b><span>prayer potion (4) op de GE, nu</span></div>
+          </div>
+          <div class="grid">
+          <div class="panel">
+            <h2>Kies je manier</h2>
+            <ol class="steps">
+              <li><b>Snelst: Ice Burst.</b> Je hebt 93 Magic (70 nodig) en raakt tot 9 monsters tegelijk. Je hebt wel Desert Treasure I nodig voor Ancient Magicks.</li>
+              <li><b>Melee: bludgeon</b>, of whip met een defender. In de Catacombs komen vaak spelers met burst-spells die je plek overnemen. Is het druk, ga dan naar de <b>kelder van de Slayer Tower</b>.</li>
+            </ol>
+            <h2 style="margin-top:18px">Zo kom je er</h2>
+            <ol class="steps">
+              <li>Xeric's talisman → <b>"Xeric's Heart"</b>.</li>
+              <li>Klik op het <b>standbeeld van King Rada I</b>. Dan ben je in de Catacombs.</li>
+              <li>Loop naar het <b>noordoosten</b>, voorbij de bloodvelds (zie de kaartjes).</li>
+            </ol>
+            <h2 style="margin-top:18px">Tijdens de taak</h2>
+            <ol class="steps">
+              <li>Zet <b>Protect from Melee</b> aan. Met melee ook Piety.</li>
+              <li>Ze roepen kleine <b>death spawns</b> op. Die slaan door je prayer heen, maar maximaal 2. Negeer ze en eet af en toe.</li>
+              <li>Met Ice Burst: ze vallen je niet vanzelf aan. Raak ze één voor één met <b>darts</b> of gebruik een goading potion. Zet ze dan op een hoopje en cast.</li>
+              <li>Komt er een <b>nechryarch</b> (superior, level 300)? Dood hem voor 3.280 xp. Hij slaat tot 27, dus houd Protect from Melee aan.</li>
+              <li>Raap <b>herbs, seeds en rune-items</b> op, daar zit de winst.</li>
+            </ol>
+          </div>
+          <div class="panel">
+            <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" class="slreset">Vinkjes wissen</button></div>
+            <div class="pack" style="margin-top:12px">
+            <label class="pk"><input type="checkbox" data-sl="n-ppot"><img src="https://oldschool.runescape.wiki/images/Prayer_potion%284%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Prayer potions</b><span class="tag req">nodig</span><small>Protect from Melee moet de hele tijd aan</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-food"><img src="https://oldschool.runescape.wiki/images/Shark.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Eten</b><span class="tag req">nodig</span><small>tegen de death spawns</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-helm"><img src="https://oldschool.runescape.wiki/images/Slayer_helmet.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Slayer helmet</b><span class="tag opt">optioneel</span><small>meer schade op je taak; voor magic heb je de (i) nodig</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-blud"><img src="https://oldschool.runescape.wiki/images/Abyssal_bludgeon.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Abyssal bludgeon</b><span class="tag opt">optioneel</span><small>als je melee doet</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-burst"><img src="https://oldschool.runescape.wiki/images/Ice_Burst.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Runes voor Ice Burst</b><span class="tag opt">optioneel</span><small>per keer 4 water, 2 chaos en 2 death</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-dart"><img src="https://oldschool.runescape.wiki/images/Adamant_dart.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Adamant darts</b><span class="tag opt">optioneel</span><small>om ze naar je toe te lokken</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-xeric"><img src="https://oldschool.runescape.wiki/images/Xeric%27s_talisman.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Xeric's talisman</b><span class="tag opt">optioneel</span><small>teleport naar de ingang</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-sack"><img src="https://oldschool.runescape.wiki/images/Herb_sack.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Herb sack</b><span class="tag opt">optioneel</span><small>ze laten veel herbs vallen (58 Herblore nodig)</small></span></label>
+            </div>
+            <h2 style="margin-top:18px">Waar ze zitten</h2>
+            <div class="pack">
+            <div class="pk"><span><b>Catacombs: westkamer</b><small>7 greater nechryaels. Mijn advies.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/32/0/1694/10082" aria-label="Kaart">Kaart</a></div>
+            <div class="pk"><span><b>Catacombs: oostkamer</b><small>7 greater nechryaels, als de andere kamer bezet is.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/32/0/1707/10081" aria-label="Kaart">Kaart</a></div>
+            <div class="pk"><span><b>Slayer Tower: kelder</b><small>12 gewone. Alleen op een taak, dus rustig voor melee.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/14/0/3411/9961" aria-label="Kaart">Kaart</a></div>
+            <div class="pk"><span><b>Iorwerth Dungeon</b><small>16 greater. Beste plek voor melee, maar pas na Song of the Elves.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/34/0/3223/12421" aria-label="Kaart">Kaart</a></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </details>
       <details class="mon" id="mon-bloodveld">
         <summary>
           <img src="https://oldschool.runescape.wiki/images/Mutated_Bloodveld.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
@@ -307,7 +370,7 @@
           <div class="kpi"><b>170 xp</b><span>Slayer-xp per mutated bloodveld (gewone: 120)</span></div>
           <div class="kpi"><b>Max 12</b><span>hun hoogste hit, 0 met Protect from Melee</span></div>
           <div class="kpi"><b>1 op 200</b><span>kans op een insatiable (superior), want je hebt Bigger and Badder</span></div>
-          <div class="kpi"><b id="slpp">–</b><span>prayer potion (4) op de GE, nu</span></div>
+          <div class="kpi"><b class="slpp">–</b><span>prayer potion (4) op de GE, nu</span></div>
         </div>
       <div class="grid">
         <div class="panel">
@@ -332,7 +395,7 @@
         </div>
 
         <div class="panel">
-          <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" id="slreset">Vinkjes wissen</button></div>
+          <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" class="slreset">Vinkjes wissen</button></div>
           <div class="pack" style="margin-top:12px">
           <label class="pk"><input type="checkbox" data-sl="blud"><img src="https://oldschool.runescape.wiki/images/Abyssal_bludgeon.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Abyssal bludgeon</b><span class="tag req">nodig</span><small>hoofdwapen: hun defence is laag (level 30), dus hard slaan wint</small></span></label>
           <label class="pk"><input type="checkbox" data-sl="ags"><img src="https://oldschool.runescape.wiki/images/Armadyl_godsword.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Armadyl godsword</b><span class="tag opt">optioneel</span><small>in je inventory voor de special (50%)</small></span></label>
@@ -355,6 +418,7 @@
       </div>
         </div>
       </details>
+      </div>
       </div>
 
       <div data-panel="slayer-masters" hidden>
@@ -541,5 +605,6 @@
 <script src="skills.js"></script>
 <script src="hespori.js"></script>
 <script src="farming.js"></script>
+<script src="monsters.js"></script>
 </body>
 </html>

@@ -212,14 +212,14 @@ function drawMap(box) {
   const ty0 = Math.floor(top / TILE), ty1 = Math.floor((top + H) / TILE);
   let html = "";
   for (let tx = tx0; tx <= tx1; tx++) for (let ty = ty0; ty <= ty1; ty++) {
-    const src = `https://maps.runescape.wiki/osrs/versions/${MAPVER}/tiles/rendered/${mid}/${MAPZ}/0_${tx}_${-ty - 1}.png`;
+    const src = `https://maps.runescape.wiki/osrs/versions/${MAPVER}/tiles/rendered/${mid}/${MAPZ}/${+(box.dataset.p || 0)}_${tx}_${-ty - 1}.png`;
     html += `<img src="${src}" alt="" style="left:${tx * TILE - left}px;top:${ty * TILE - top}px" onerror="this.style.visibility='hidden'">`;
   }
   box.innerHTML = html + `<span class="pin" style="left:${W / 2}px;top:${H / 2}px"></span>`;
 }
-for (const a of document.querySelectorAll(".maplink")) {
-  const m = a.getAttribute("href").match(/#\d+\/(\d+)\/\d+\/(\d+)\/(\d+)/);
-  if (!m) continue;
+function bindMap(a) {
+  const m = a.getAttribute("href").match(/#\d+\/(-?\d+)\/(\d+)\/(\d+)\/(\d+)/);
+  if (!m) return;
   a.removeAttribute("target"); a.setAttribute("role", "button"); a.setAttribute("aria-expanded", "false");
   a.addEventListener("click", e => {
     e.preventDefault();
@@ -228,12 +228,13 @@ for (const a of document.querySelectorAll(".maplink")) {
     if (open) return;
     const wrap = document.createElement("div");
     wrap.className = "mapwrap";
-    wrap.innerHTML = `<div class="minimap" data-m="${m[1]}" data-x="${m[2]}" data-y="${m[3]}"></div><p class="note">De groene stip is de plek. Kaart: OSRS Wiki.</p>`;
+    wrap.innerHTML = `<div class="minimap" data-m="${m[1]}" data-p="${m[2]}" data-x="${m[3]}" data-y="${m[4]}"></div><p class="note">De groene stip is de plek. Kaart: OSRS Wiki.</p>`;
     label.after(wrap); a.setAttribute("aria-expanded", "true");
     drawMap(wrap.firstChild); checkMapVersion();
     wrap.scrollIntoView({block: "nearest", behavior: "smooth"});
   });
 }
+for (const a of document.querySelectorAll(".maplink")) bindMap(a);
 
 /* ---------- Slayer: bloodvelds ---------- */
 let SLP = {};
@@ -243,11 +244,17 @@ for (const c of slBoxes) {
   c.checked = !!SLP[c.dataset.sl];
   c.addEventListener("change", () => { SLP[c.dataset.sl] = c.checked; try { localStorage.setItem("geslayerpack", JSON.stringify(SLP)); } catch (e) {} });
 }
-$("slreset").addEventListener("click", () => { SLP = {}; for (const c of slBoxes) c.checked = false; try { localStorage.removeItem("geslayerpack"); } catch (e) {} });
+for (const b of document.querySelectorAll(".slreset")) b.addEventListener("click", () => {
+  for (const c of b.closest(".mon").querySelectorAll("[data-sl]")) { c.checked = false; delete SLP[c.dataset.sl]; }
+  try { localStorage.setItem("geslayerpack", JSON.stringify(SLP)); } catch (e) {}
+});
 function slayer() {
   if (!mapping) return;
   const p = fBuy(fFind("Prayer potion(4)"));
-  $("slpp").textContent = p ? gp(p) + " gp" : "–";
+  for (const e of document.querySelectorAll(".slpp")) e.textContent = p ? gp(p) + " gp" : "–";
+  // Ice Burst: 4 water, 2 chaos en 2 death runes per keer
+  const r = ["Water rune", "Chaos rune", "Death rune"].map(n => fBuy(fFind(n)));
+  $("iceb").textContent = r.every(Boolean) ? gp(4 * r[0] + 2 * r[1] + 2 * r[2]) + " gp" : "–";
 }
 
 // Taken op rij: welke taak ben je en wanneer komt de volgende bonus

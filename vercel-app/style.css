@@ -154,3 +154,15 @@ tr.lock td{opacity:.5}
 .rw td:last-child,.rw th:last-child{text-align:left;width:50%}
 .rw tr:last-child td{border-bottom:0}
 @media(max-width:600px){.subnav button{padding:0 8px;font-size:15px}}
+.monsearch{margin:0 0 14px}
+.monsearch label{display:block;margin-bottom:6px}
+.monsearch input{width:min(420px,100%);min-height:48px;padding:0 14px;font-size:17px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.monsearch .note{margin:6px 0 0}
+.mon[hidden]{display:none}
+.mon.cur{border:2px solid var(--gold)}
+.mon.cur summary b::after{content:"jouw taak";margin-left:8px;font-size:12px;font-weight:700;background:var(--gold);color:#1d1812;border-radius:3px;padding:1px 6px;vertical-align:middle}
+.mytask{min-height:36px;font-size:14px;margin:0 0 10px}
+.mytask[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.must{margin:0 0 10px;padding:8px 12px;border-left:4px solid var(--gold);background:var(--bg);border-radius:4px}
+.pack.one{grid-template-columns:minmax(0,28em)}
+div.pk{cursor:default}
