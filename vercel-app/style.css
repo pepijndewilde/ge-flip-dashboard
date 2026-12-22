@@ -166,3 +166,6 @@ tr.lock td{opacity:.5}
 .must{margin:0 0 10px;padding:8px 12px;border-left:4px solid var(--gold);background:var(--bg);border-radius:4px}
 .pack.one{grid-template-columns:minmax(0,28em)}
 div.pk{cursor:default}
+.outfit{margin-bottom:16px}
+.tag.own{border:1px solid var(--win);color:var(--win)}
+.pk small span{display:inline}

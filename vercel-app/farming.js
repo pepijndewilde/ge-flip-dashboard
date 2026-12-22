@@ -255,6 +255,17 @@ function slayer() {
   // Ice Burst: 4 water, 4 chaos en 2 death runes per keer
   const r = ["Water rune", "Chaos rune", "Death rune"].map(n => fBuy(fFind(n)));
   $("iceb").textContent = r.every(Boolean) ? gp(4 * r[0] + 4 * r[1] + 2 * r[2]) + " gp" : "–";
+  // Ice Barrage: 6 water, 4 death en 2 blood runes per keer
+  const bl = fBuy(fFind("Blood rune"));
+  $("ibar").textContent = r[0] && r[2] && bl ? gp(6 * r[0] + 4 * r[2] + 2 * bl) + " gp" : "–";
+  // Outfit: prijs per deel en samen
+  let sum = 0, all = true;
+  for (const e of document.querySelectorAll("[data-gp]")) {
+    const v = fBuy(fFind(e.dataset.gp));
+    e.textContent = v ? gp(v) + " gp" : "–";
+    if (v) sum += v; else all = false;
+  }
+  $("fitsum").textContent = all ? gp(sum) + " gp" : "–";
 }
 
 // Taken op rij: welke taak ben je en wanneer komt de volgende bonus
