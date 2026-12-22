@@ -149,3 +149,8 @@ tr.lock td{opacity:.5}
 .monbody .sub{margin:4px 0 16px}
 .monbody .tbar{margin-top:16px}
 [data-panel=slayer-monsters]>.sub{margin:0 0 14px}
+.rw td,.rw th{vertical-align:top;white-space:normal;position:static;cursor:default}
+.rw td:first-child{display:table-cell;font-weight:600}
+.rw td:last-child,.rw th:last-child{text-align:left;width:50%}
+.rw tr:last-child td{border-bottom:0}
+@media(max-width:600px){.subnav button{padding:0 8px;font-size:15px}}
