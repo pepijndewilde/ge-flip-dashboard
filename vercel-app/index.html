@@ -135,56 +135,33 @@
             <tbody id="sbody"></tbody>
           </table>
         </div>
-        <p class="note">Kost = de bars (of erts en coal) die je koopt. Opbrengst = verkopen na 2% belasting, of high alch min de prijs van een nature rune. Negatieve winst = wat je per actie betaalt voor de xp. "Handig tot" = het level waarop iets beters vrijkomt (volgens je doel).</p>
+        <p class="note">Kost = de bars (of erts en coal) die je koopt. Opbrengst = verkopen na 2% belasting, of high alch min de prijs van een nature rune. Negatieve winst = wat je per actie betaalt voor de xp. "Handig tot" = het level waarop iets beters vrijkomt (volgens je doel). Voor dart tips heb je een groot deel van The Tourist Trap nodig, voor claws Death Plateau.</p>
         <p class="note">* XP/uur is een schatting voor een aambeeld vlak bij een bank: 3 s per item plus ongeveer 12 s per bankrondje. Bij smelten hangt het te veel af van je methode, dus daar staat geen schatting. Blast Furnace: de coffer (ongeveer 72K gp per uur) is niet meegerekend. Alchen vraagt Magic 55 en kost extra tijd.</p>
       </section>
     </div>
     </div>
 
     <div id="sk-farming" hidden>
-      <section class="panel plan" aria-labelledby="fat">
-        <h2 id="fat">Farming-contract: avantoe</h2>
-        <p class="sub">Medium contract van Guildmaster Jane (65 Farming). Het telt alleen in de <b>herb-patch in de westvleugel</b> van de Farming Guild, dezelfde vleugel als de Hespori-grot.</p>
-        <div class="kpis" id="fav"><div class="empty">Prijzen ophalen…</div></div>
+      <label class="f lvlbar">Jouw Farming-level<input id="fLvl" inputmode="numeric" value="70"></label>
+      <div class="subnav" role="group" aria-label="Onderdeel van Farming" data-subnav="farming">
+        <button type="button" data-sub="herbs">Herb run</button>
+        <button type="button" data-sub="trees">Tree run</button>
+        <button type="button" data-sub="contract">Contract</button>
+      </div>
+
+      <div data-panel="farming-herbs" hidden>
+      <section class="panel plan" aria-labelledby="hrt">
+        <h2 id="hrt">Herb run: wat levert het op?</h2>
+        <p class="sub" id="fbest" style="margin:0"></p>
       </section>
-
-      <div class="grid">
-        <div class="panel">
-          <h2>Meenemen</h2>
-          <ul class="steps">
-            <li><b>Avantoe seed</b>: staat bovenaan in de seed vault als je het contract hebt. Eén seed is genoeg.</li>
-            <li><b>Seed dibber</b> en <b>rake</b>, of laat ze bij de tool leprechaun naast de patch.</li>
-            <li><b>Ultracompost</b> (of supercompost): meer herbs per oogst.</li>
-            <li><b>Magic secateurs</b> als je ze hebt: 10% meer herbs.</li>
-            <li>Optioneel een <b>plant cure</b>: herbs kunnen ziek worden.</li>
-          </ul>
-          <h2 style="margin-top:18px">Zo doe je het</h2>
-          <ol class="steps">
-            <li>Praat met <b>Guildmaster Jane</b> in de hal van de guild en neem het contract aan.</li>
-            <li>Loop naar de <b>westvleugel</b> (vanaf 65 Farming). Hark de herb-patch leeg.</li>
-            <li>Gooi de compost erop en plant de avantoe seed.</li>
-            <li>Wacht <b>80 minuten</b> (4 fases van 20 min). Ziek? Geef een plant cure.</li>
-            <li><b>Oogst de patch helemaal leeg</b>: pas dan telt het contract.</li>
-            <li>Terug naar Jane voor je <b>seed pack</b>. Daar zitten soms Hespori seeds in.</li>
-          </ol>
-          <p class="note">Tip: plant alvast de andere guild-patches vol (boom, fruitboom, bush, cactus) en oogst ze niet. Krijg je daarna zo'n contract, dan is het meteen klaar.</p>
-        </div>
-
-        <form class="panel" id="fform" autocomplete="off">
+        <form class="panel" id="fform" style="margin-bottom:20px" autocomplete="off">
           <h2>Jouw instellingen</h2>
-          <div class="row2">
-            <label class="f">Farming-level<input id="fLvl" inputmode="numeric" value="70"></label>
-            <label class="f">Patches per run<input id="fPatches" inputmode="numeric" value="1"></label>
-          </div>
+                      <label class="f">Patches per run<input id="fPatches" inputmode="numeric" value="1"></label>
           <label class="f">Compost<select id="fCompost"><option value="0">Geen compost</option><option value="1">Compost</option><option value="2">Supercompost</option><option value="3">Ultracompost</option></select></label>
           <label class="chk"><input type="checkbox" id="fSec"> Ik heb magic secateurs</label>
           <label class="chk"><input type="checkbox" id="fAttas"> Er staat een attas-plant (vanaf 76 Farming)</label>
           <p class="note" id="fcost"></p>
         </form>
-      </div>
-
-      <div class="tbar"><h2 style="margin:0">Herb run: wat levert het op?</h2></div>
-      <p class="sub" id="fbest" style="margin:-4px 0 12px"></p>
       <div class="scroll">
         <table>
           <thead><tr><th>Herb</th><th>Level</th><th>Seed kopen</th><th>Grimy verkopen</th><th>Herbs/patch</th><th>Winst/patch</th><th>XP/patch</th></tr></thead>
@@ -192,8 +169,10 @@
         </table>
       </div>
       <p class="note">Herbs/patch is het gemiddelde volgens de formule van de OSRS Wiki, met jouw level, compost en secateurs. Winst/patch = herbs × verkoopprijs (na 2% belasting) min de seed en de compost. Ziekte is niet meegerekend: met ultracompost gaat soms nog een patch dood. Huasca ontbreekt, want daarvan is de opbrengst niet bekend.</p>
+      </div>
 
-      <section class="panel plan" aria-labelledby="trt" style="margin-top:28px">
+      <div data-panel="farming-trees" hidden>
+      <section class="panel plan" aria-labelledby="trt">
         <h2 id="trt">Tree run: de meeste Farming-xp</h2>
         <p class="sub">Eén keer per dag langs al je boompatches. Bij een volgroeide boom krijg je de grote xp door <b>Check-health</b> te doen; daarna laat je de boer hem omhakken en plant je een nieuwe.</p>
         <div class="kpis" id="tkpis"><div class="empty">Prijzen ophalen…</div></div>
@@ -207,7 +186,6 @@
             <label class="f">Fruitboompatches<input id="tFruits" inputmode="numeric" value="4"></label>
           </div>
           <label class="chk"><input type="checkbox" id="tPay" checked> Boer betalen (dan gaat je boom nooit dood)</label>
-          <p class="note">Je Farming-level vul je hierboven in, bij de herb run.</p>
           <h2 style="margin-top:18px">Meenemen</h2>
           <ul class="steps">
             <li>Je <b>saplings</b>: plant een seed in een plant pot met aarde (gardening trowel) en geef hem water, of koop ze op de GE.</li>
@@ -232,7 +210,7 @@
           <h3 class="rt">Fruitbomen</h3>
           <div class="pack">
           <label class="pk"><input type="checkbox" data-tr="f-gno"><span><b>Gnome Stronghold</b><small>Spirit tree, patch naast de boom van de Stronghold</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/0/0/2476/3446" target="_blank" rel="noopener" aria-label="Kaart">Kaart</a></label>
-          <label class="pk"><input type="checkbox" data-tr="f-vil"><span><b>Tree Gnome Village</b><small>Spirit tree naar het dorp en Elkoy volgen, of fairy ring CIQ</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/0/0/2490/3180" target="_blank" rel="noopener" aria-label="Kaart">Kaart</a></label>
+          <label class="pk"><input type="checkbox" data-tr="f-vil"><span><b>Tree Gnome Village</b><small>Spirit tree naar het dorp en Elkoy volgen (met fairy rings: CIQ)</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/0/0/2490/3180" target="_blank" rel="noopener" aria-label="Kaart">Kaart</a></label>
           <label class="pk"><input type="checkbox" data-tr="f-cat"><span><b>Catherby</b><small>Catherby- of Camelot Teleport, oostkant van Catherby</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/0/0/2861/3434" target="_blank" rel="noopener" aria-label="Kaart">Kaart</a></label>
           <label class="pk"><input type="checkbox" data-tr="f-bri"><span><b>Brimhaven</b><small>Huis in Brimhaven, of Ardougne Teleport en de boot</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/0/0/2765/3213" target="_blank" rel="noopener" aria-label="Kaart">Kaart</a></label>
           <label class="pk"><input type="checkbox" data-tr="f-lle"><span><b>Lletya</b><small>Teleport crystal</small><small>Alleen na Mourning's End Part I</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/0/0/2347/3162" target="_blank" rel="noopener" aria-label="Kaart">Kaart</a></label>
@@ -242,6 +220,9 @@
         </div>
       </div>
 
+      <details class="mon" style="margin-top:20px">
+        <summary><span><b>Alle bomen vergelijken</b><small>XP, kosten, betaling en groeitijd per boom en fruitboom</small></span></summary>
+        <div class="monbody">
       <div class="tbar"><h2 style="margin:0">Bomen</h2></div>
       <div class="scroll">
         <table>
@@ -257,9 +238,47 @@
         </table>
       </div>
       <p class="note">XP per boom = planten plus check-health. Fruit plukken geeft nog een beetje extra. Sapling/seed = wat het goedkoopst is om direct te kopen. gp/xp = kosten per boom (met betalen als dat aanstaat) gedeeld door de xp. Bron: OSRS Wiki en live GE-prijzen.</p>
+        </div>
+      </details>
+      </div>
+
+      <div data-panel="farming-contract" hidden>
+      <section class="panel plan" aria-labelledby="fat">
+        <h2 id="fat">Farming-contract: avantoe</h2>
+        <p class="sub">Medium contract van Guildmaster Jane (65 Farming). Het telt alleen in de <b>herb-patch in de westvleugel</b> van de Farming Guild, dezelfde vleugel als de Hespori-grot.</p>
+        <div class="kpis" id="fav"><div class="empty">Prijzen ophalen…</div></div>
+      </section>
+        <div class="panel">
+          <h2>Meenemen</h2>
+          <ul class="steps">
+            <li><b>Avantoe seed</b>: staat bovenaan in de seed vault als je het contract hebt. Eén seed is genoeg.</li>
+            <li><b>Seed dibber</b> en <b>rake</b>, of laat ze bij de tool leprechaun naast de patch.</li>
+            <li><b>Ultracompost</b> (of supercompost): meer herbs per oogst.</li>
+            <li><b>Magic secateurs</b> als je ze hebt: 10% meer herbs.</li>
+            <li>Optioneel een <b>plant cure</b>: herbs kunnen ziek worden.</li>
+          </ul>
+          <h2 style="margin-top:18px">Zo doe je het</h2>
+          <ol class="steps">
+            <li>Praat met <b>Guildmaster Jane</b> in de hal van de guild en neem het contract aan.</li>
+            <li>Loop naar de <b>westvleugel</b> (vanaf 65 Farming). Hark de herb-patch leeg.</li>
+            <li>Gooi de compost erop en plant de avantoe seed.</li>
+            <li>Wacht <b>80 minuten</b> (4 fases van 20 min). Ziek? Geef een plant cure.</li>
+            <li><b>Oogst de patch helemaal leeg</b>: pas dan telt het contract.</li>
+            <li>Terug naar Jane voor je <b>seed pack</b>. Daar zitten soms Hespori seeds in.</li>
+          </ol>
+          <p class="note">Tip: plant alvast de andere guild-patches vol (boom, fruitboom, bush, cactus) en oogst ze niet. Krijg je daarna zo'n contract, dan is het meteen klaar.</p>
+        </div>
+      </div>
     </div>
 
     <div id="sk-slayer" hidden>
+      <div class="subnav" role="group" aria-label="Onderdeel van Slayer" data-subnav="slayer">
+        <button type="button" data-sub="teller">Taakteller</button>
+        <button type="button" data-sub="monsters">Monsters</button>
+        <button type="button" data-sub="masters">Masters</button>
+      </div>
+
+      <div data-panel="slayer-teller" hidden>
       <section class="panel plan" aria-labelledby="strt">
         <h2 id="strt">Welke taak ben ik?</h2>
         <p class="sub">Klik in de game op je <b>enchanted gem</b> of <b>slayer helmet</b> en kies <b>"Check"</b>. Daar staat hoeveel taken je op rij hebt gedaan. Vul dat getal hier in.</p>
@@ -272,38 +291,40 @@
         <p class="note"><b>Waarom elke 10e taak?</b> Bij elke 10e taak op rij krijg je <b>5 keer</b> zoveel punten. Hoeveel dat is, hangt af van de master die je die taak gaf: Duradel 75, Konar 90. Bij de 50e is het 15 keer, bij de 100e 25 keer, bij de 250e 35 keer en bij de 1.000e 50 keer. Wisselen van master mag, je reeks loopt gewoon door.</p>
         <p class="note"><b>Let op:</b> laat Turael nooit een taak voor je vervangen, want dan begint je reeks weer op 0. Krystilia (Wilderness) heeft een aparte reeks.</p>
       </section>
+      </div>
 
-      <section class="panel plan" aria-labelledby="slt">
-        <div class="bosshead" style="margin-bottom:8px">
+      <div data-panel="slayer-monsters" hidden>
+      <p class="sub">Tik op een monster voor de route, wat je meeneemt en waar hij zit.</p>
+      <details class="mon" id="mon-bloodveld">
+        <summary>
           <img src="https://oldschool.runescape.wiki/images/Mutated_Bloodveld.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
-          <div><h2 id="slt">Slayer-taak: bloodvelds</h2><span>Van Duradel · 130 tot 200 kills · 50 Slayer</span></div>
-        </div>
-        <p class="sub">Doe ze als <b>mutated bloodvelds in de Catacombs of Kourend</b>: meer xp en betere drops dan gewone bloodvelds, en je krijgt prayer terug als je bones begraaft.</p>
+          <span><b>Bloodvelds</b><small>50 Slayer · Catacombs of Kourend · Duradel geeft er 130 tot 200</small></span>
+        </summary>
+        <div class="monbody">
+        <p class="sub">Doe ze als <b>mutated bloodvelds in de Catacombs of Kourend</b>: meer xp en betere drops dan gewone bloodvelds.</p>
         <div class="kpis">
           <div class="kpi"><b>170 xp</b><span>Slayer-xp per mutated bloodveld (gewone: 120)</span></div>
           <div class="kpi"><b>Max 12</b><span>hun hoogste hit, 0 met Protect from Melee</span></div>
           <div class="kpi"><b>1 op 200</b><span>kans op een insatiable (superior), want je hebt Bigger and Badder</span></div>
           <div class="kpi"><b id="slpp">–</b><span>prayer potion (4) op de GE, nu</span></div>
         </div>
-      </section>
-
       <div class="grid">
         <div class="panel">
           <h2>Zo kom je er</h2>
           <ol class="steps">
             <li><b>Snelst:</b> Xeric's talisman → <b>"Xeric's Heart"</b>. Je staat dan direct bij het standbeeld.</li>
             <li>Of de spell <b>Kourend Castle Teleport</b> (na de quest Client of Kourend), of een portal in je huis naar Kourend Castle.</li>
-            <li>Of fairy ring <b>DJR</b> en naar het oosten lopen, of <b>CIS</b> en vanaf de Arceuus Library naar het zuiden.</li>
             <li>Nog nooit in Kourend geweest? Neem de boot van <b>Veos</b> in Port Sarim naar Port Piscarilius of Land's End.</li>
+            <li>Later, als je fairy rings hebt: <b>DJR</b> en naar het oosten lopen.</li>
             <li>Op het plein van Kourend Castle: klik op het <b>standbeeld van King Rada I</b>. Dan ga je de Catacombs in.</li>
-            <li>Loop naar de groep in het <b>noordoosten</b> (zie de kaartjes hiernaast).</li>
+            <li>Loop naar de groep in het <b>noordoosten</b> (zie de kaartjes bij "Waar ze zitten").</li>
           </ol>
           <h2 style="margin-top:18px">Tijdens de taak</h2>
           <ol class="steps">
             <li>Zet <b>Protect from Melee</b> en Piety aan. Hun "melee" telt tegen je magic defence, daarom d'hide.</li>
             <li>Sla met je <b>bludgeon</b>. Gebruik de AGS-special voor een grote klap aan het begin van een kill.</li>
             <li>Weinig prayer over? Dan doet de special van de bludgeon (Penance) juist <b>meer schade</b>.</li>
-            <li>Begraaf bones die je vindt: in de Catacombs krijg je daar prayer van terug.</li>
+            <li>Ze laten <b>vile ashes</b> vallen, geen bones. Uitstrooien geeft 25 Prayer-xp, maar <b>geen prayer terug</b>. Neem dus genoeg prayer potions mee.</li>
             <li>Komt er een <b>insatiable mutated bloodveld</b>? Altijd doden: veel extra xp, en hier dropt hij altijd een stuk van de dark totem.</li>
           </ol>
           <p class="note">Ancient shards en dark totem-stukken bewaren: met een dark totem kun je Skotizo bevechten, en shards gebruik je bij het altaar in de Catacombs om te teleporteren.</p>
@@ -312,14 +333,14 @@
         <div class="panel">
           <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" id="slreset">Vinkjes wissen</button></div>
           <div class="pack" style="margin-top:12px">
-          <label class="pk"><input type="checkbox" data-sl="blud"><img src="https://oldschool.runescape.wiki/images/Abyssal_bludgeon.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Abyssal bludgeon</b><span class="tag req">nodig</span><small>hoofdwapen: ze hebben 0 defence, dus hard slaan wint</small></span></label>
+          <label class="pk"><input type="checkbox" data-sl="blud"><img src="https://oldschool.runescape.wiki/images/Abyssal_bludgeon.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Abyssal bludgeon</b><span class="tag req">nodig</span><small>hoofdwapen: hun defence is laag (level 30), dus hard slaan wint</small></span></label>
           <label class="pk"><input type="checkbox" data-sl="ags"><img src="https://oldschool.runescape.wiki/images/Armadyl_godsword.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Armadyl godsword</b><span class="tag opt">optioneel</span><small>in je inventory voor de special (50%)</small></span></label>
           <label class="pk"><input type="checkbox" data-sl="body"><img src="https://oldschool.runescape.wiki/images/Armadyl_d%27hide_body.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Armadyl d'hide body</b><span class="tag req">nodig</span><small>magic defence: hun tong raakt tegen magic</small></span></label>
           <label class="pk"><input type="checkbox" data-sl="chaps"><img src="https://oldschool.runescape.wiki/images/Armadyl_chaps.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Armadyl chaps</b><span class="tag req">nodig</span><small>ook magic defence</small></span></label>
           <label class="pk"><input type="checkbox" data-sl="ppot"><img src="https://oldschool.runescape.wiki/images/Prayer_potion%284%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Prayer potions</b><span class="tag req">nodig</span><small>voor Protect from Melee en Piety</small></span></label>
           <label class="pk"><input type="checkbox" data-sl="food"><img src="https://oldschool.runescape.wiki/images/Shark.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Eten</b><span class="tag req">nodig</span><small>een paar stuks is genoeg met prayer aan</small></span></label>
           <label class="pk"><input type="checkbox" data-sl="xeric"><img src="https://oldschool.runescape.wiki/images/Xeric%27s_talisman.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Xeric's talisman</b><span class="tag opt">optioneel</span><small>teleport "Xeric's Heart" naar de ingang</small></span></label>
-          <label class="pk"><input type="checkbox" data-sl="ash"><img src="https://oldschool.runescape.wiki/images/Ash_sanctifier.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Ash sanctifier</b><span class="tag opt">optioneel</span><small>gratis Prayer-xp van hun ashes (na de Hard Kourend &amp; Kebos Diary)</small></span></label>
+          <label class="pk"><input type="checkbox" data-sl="ash"><img src="https://oldschool.runescape.wiki/images/Ash_sanctifier.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Ash sanctifier</b><span class="tag opt">optioneel</span><small>automatisch de helft van de Prayer-xp van hun ashes. Kost death runes, en je hebt de Hard Kourend &amp; Kebos Diary nodig</small></span></label>
           </div>
           <h2 style="margin-top:18px">Waar ze zitten</h2>
           <p class="note" style="margin-top:0">Tik op <b>Kaart</b>: de groene stip laat de plek zien.</p>
@@ -331,8 +352,12 @@
           </div>
         </div>
       </div>
+        </div>
+      </details>
+      </div>
 
-      <section class="panel" aria-labelledby="mst" style="margin-top:20px">
+      <div data-panel="slayer-masters" hidden>
+      <section class="panel" aria-labelledby="mst">
         <h2 id="mst">Slayer masters</h2>
         <div class="pack">
           <label class="pk"><span><b>Duradel</b><span class="tag req">jouw master</span><small>Shilo Village, op de verdieping. Klim de ladder op in de viswinkel, net ten zuiden van de rivier, en loop boven naar het noorden. De stip is waar hij staat. 15 punten per taak. Karamja gloves 4 brengen je direct naast hem, of neem de kar vanuit Brimhaven (200 gp).</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/0/0/2869/2982" aria-label="Kaart">Kaart</a></label>
@@ -341,6 +366,7 @@
           <label class="pk"><span><b>Mortimer</b><small>Wyrmscraig Cavern, alleen per boot (Sailing) en na een deel van Fallen From Grace. 100 combat en 70 Slayer. Alle taken kunnen een superior geven, maar standaard krijg je geen punten.</small></span></label>
         </div>
       </section>
+      </div>
     </div>
   </div>
 

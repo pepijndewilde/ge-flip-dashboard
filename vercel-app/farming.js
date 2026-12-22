@@ -95,6 +95,23 @@ const showSkill = s => {
   if (!$("tab-skills").hidden && location.hash !== "#" + s) history.replaceState(null, "", "#" + s);
 };
 for (const b of document.querySelectorAll("[data-sk]")) b.addEventListener("click", () => showSkill(b.dataset.sk));
+// Onderdelen binnen een skill (bijv. Slayer: teller, monsters, masters); de laatste keuze blijft bewaard
+let SUB = {};
+try { SUB = JSON.parse(localStorage.getItem("gesub") || "{}") || {}; } catch (e) {}
+for (const nav of document.querySelectorAll("[data-subnav]")) {
+  const skill = nav.dataset.subnav, btns = [...nav.querySelectorAll("[data-sub]")];
+  const show = k => {
+    for (const b of btns) {
+      b.setAttribute("aria-pressed", b.dataset.sub === k);
+      document.querySelector(`[data-panel="${skill}-${b.dataset.sub}"]`).hidden = b.dataset.sub !== k;
+    }
+  };
+  for (const b of btns) b.addEventListener("click", () => {
+    show(b.dataset.sub); SUB[skill] = b.dataset.sub;
+    try { localStorage.setItem("gesub", JSON.stringify(SUB)); } catch (e) {}
+  });
+  show(btns.some(b => b.dataset.sub === SUB[skill]) ? SUB[skill] : btns[0].dataset.sub);
+}
 showSkill(["#farming", "#smithing", "#slayer"].includes(location.hash) ? location.hash.slice(1) : (localStorage.getItem("geskillpick") || "smithing"));
 addEventListener("hashchange", () => { if (["#farming", "#smithing", "#slayer"].includes(location.hash)) showSkill(location.hash.slice(1)); });
 
@@ -104,7 +121,7 @@ const TREES = [
   ["Oak", "Acorn", "Oak sapling", 15, 14, 467.3, "2 u 40 min", [1, "Tomatoes(5)", "1 mand tomaten"]],
   ["Willow", "Willow seed", "Willow sapling", 30, 25, 1456.5, "4 u", [1, "Apples(5)", "1 mand appels"]],
   ["Maple", "Maple seed", "Maple sapling", 45, 45, 3403.4, "5 u 20 min", [1, "Oranges(5)", "1 mand sinaasappels"]],
-  ["Yew", "Yew seed", "Yew sapling", 60, 81, 7069.9, "6 u", [10, "Cactus spine", "10 cactus spines"]],
+  ["Yew", "Yew seed", "Yew sapling", 60, 81, 7069.9, "6 u 5 min", [10, "Cactus spine", "10 cactus spines"]],
   ["Magic", "Magic seed", "Magic sapling", 75, 145.5, 13768.3, "8 u", [25, "Coconut", "25 coconuts"]]
 ];
 const FRUITS = [

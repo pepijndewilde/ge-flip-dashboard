@@ -98,6 +98,7 @@ function methods() {
   return out;
 }
 
+const questFor = m => /dart tip/i.test(m.it.name) ? "een groot deel van The Tourist Trap" : / claws$/i.test(m.it.name) ? "Death Plateau" : "";
 const better = (a, b) => K.goal === "fast"
   ? ((b.xph || 0) - (a.xph || 0)) || (b.gpxp - a.gpxp)
   : (b.gpxp - a.gpxp) || ((b.xph || 0) - (a.xph || 0));
@@ -151,6 +152,7 @@ function skills() {
         <dt>Duur</dt><dd>${s.hrs != null ? uur(s.hrs) : "–"}</dd>
         <dt>Totaal</dt><dd><b>${signed(s.win)}</b></dd>
       </dl>
+      ${questFor(m) ? `<p class="tip">Quest nodig: ${questFor(m)}.</p>` : ""}
       ${m.via === "GE" && m.kind === "smith" && s.acts * m.qty > ((hour[m.it.id] || {}).highPriceVolume || 0) * 24 ? `<p class="tip warn">Je maakt meer dan er per dag via insta-kopen verhandeld wordt. Verkopen kan dagen duren of de prijs drukken.</p>` : ""}
     </article>`;
   }).join("") || `<div class="empty">Geen route gevonden.</div>`;
