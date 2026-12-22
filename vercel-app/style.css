@@ -149,3 +149,14 @@ tr.lock td{opacity:.5}
 .monbody .sub{margin:4px 0 16px}
 .monbody .tbar{margin-top:16px}
 [data-panel=slayer-monsters]>.sub{margin:0 0 14px}
+.slfilter{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:0 12px}
+@media (max-width:600px){.slfilter{grid-template-columns:1fr 1fr}.slfilter label:first-child{grid-column:1/-1}}
+.mon[hidden]{display:none}
+.montab{overflow-x:auto}
+.montab th,.montab td{text-align:left}
+.montab th{cursor:default}
+.montab .r{text-align:right}
+.monbody h2{margin:18px 0 8px}
+.monbody .pack-top h2,.monbody .panel>h2:first-child{margin-top:0}
+.monbody .tag.wild{background:#b3382c;color:#fff}
+.monbody .montab table{margin-bottom:4px}

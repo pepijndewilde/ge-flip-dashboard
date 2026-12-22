@@ -203,7 +203,7 @@ async function checkMapVersion() {
   } catch (e) {}
 }
 function drawMap(box) {
-  const x = +box.dataset.x, y = +box.dataset.y, mid = +(box.dataset.m || 0), s = 2 ** MAPZ;
+  const x = +box.dataset.x, y = +box.dataset.y, mid = +(box.dataset.m || 0), pl = +(box.dataset.p || 0), s = 2 ** MAPZ;
   const W = box.clientWidth || 320, H = box.clientHeight || 240;
   // Pixelpositie op de wereldkaart (noord = boven); midden van het vakje
   const px = (x + 0.5) * s, py = -(y + 0.5) * s;
@@ -212,14 +212,14 @@ function drawMap(box) {
   const ty0 = Math.floor(top / TILE), ty1 = Math.floor((top + H) / TILE);
   let html = "";
   for (let tx = tx0; tx <= tx1; tx++) for (let ty = ty0; ty <= ty1; ty++) {
-    const src = `https://maps.runescape.wiki/osrs/versions/${MAPVER}/tiles/rendered/${mid}/${MAPZ}/0_${tx}_${-ty - 1}.png`;
+    const src = `https://maps.runescape.wiki/osrs/versions/${MAPVER}/tiles/rendered/${mid}/${MAPZ}/${pl}_${tx}_${-ty - 1}.png`;
     html += `<img src="${src}" alt="" style="left:${tx * TILE - left}px;top:${ty * TILE - top}px" onerror="this.style.visibility='hidden'">`;
   }
   box.innerHTML = html + `<span class="pin" style="left:${W / 2}px;top:${H / 2}px"></span>`;
 }
-for (const a of document.querySelectorAll(".maplink")) {
-  const m = a.getAttribute("href").match(/#\d+\/(\d+)\/\d+\/(\d+)\/(\d+)/);
-  if (!m) continue;
+function wireMap(a) {
+  const m = a.getAttribute("href").match(/#\d+\/(-?\d+)\/(\d+)\/(\d+)\/(\d+)/);
+  if (!m) return;
   a.removeAttribute("target"); a.setAttribute("role", "button"); a.setAttribute("aria-expanded", "false");
   a.addEventListener("click", e => {
     e.preventDefault();
@@ -228,12 +228,13 @@ for (const a of document.querySelectorAll(".maplink")) {
     if (open) return;
     const wrap = document.createElement("div");
     wrap.className = "mapwrap";
-    wrap.innerHTML = `<div class="minimap" data-m="${m[1]}" data-x="${m[2]}" data-y="${m[3]}"></div><p class="note">De groene stip is de plek. Kaart: OSRS Wiki.</p>`;
+    wrap.innerHTML = `<div class="minimap" data-m="${m[1]}" data-p="${m[2]}" data-x="${m[3]}" data-y="${m[4]}"></div><p class="note">De groene stip is de plek. Kaart: OSRS Wiki.</p>`;
     label.after(wrap); a.setAttribute("aria-expanded", "true");
     drawMap(wrap.firstChild); checkMapVersion();
     wrap.scrollIntoView({block: "nearest", behavior: "smooth"});
   });
 }
+for (const a of document.querySelectorAll(".maplink")) wireMap(a);
 
 /* ---------- Slayer: bloodvelds ---------- */
 let SLP = {};
