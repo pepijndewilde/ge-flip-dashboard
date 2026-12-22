@@ -232,3 +232,27 @@ function slayer() {
   const p = fBuy(fFind("Prayer potion(4)"));
   $("slpp").textContent = p ? gp(p) + " gp" : "–";
 }
+
+// Taken op rij: welke taak ben je en wanneer komt de volgende bonus
+const S_MULT = [[1000, 50], [250, 35], [100, 25], [50, 15], [10, 5]];
+const taskMult = n => (S_MULT.find(([k]) => n % k === 0) || [0, 1])[1];
+function streak() {
+  const raw = $("strk").value.trim(), msg = $("strkmsg"), done = parseInt(raw.replace(/\./g, ""), 10);
+  if (!/^[\d.]+$/.test(raw) || !(done >= 0)) {
+    msg.className = "streakmsg"; msg.textContent = raw ? "Vul een heel getal in, bijvoorbeeld 37." : "Vul je aantal in, dan zie je bij welke taak je Konar moet hebben.";
+    $("strkkpis").innerHTML = ""; return;
+  }
+  const cur = done + 1, next = Math.ceil(cur / 10) * 10, mult = taskMult(next), left = next - cur;
+  const du = 15 * mult, ko = 18 * mult;
+  msg.className = "streakmsg" + (left === 0 ? " now" : "");
+  msg.innerHTML = left === 0
+    ? `Taak <b>${gp(cur)}</b> is je <b>bonustaak</b>. Haal deze bij <b>Konar</b>. Heb je hem al van een andere master, maak hem dan gewoon af.`
+    : `Je bent bij taak <b>${gp(cur)}</b>. Doe eerst nog <b>${left} ${left === 1 ? "taak" : "taken"}</b> bij <b>Duradel</b> en haal taak <b>${gp(next)}</b> bij <b>Konar</b>.`;
+  $("strkkpis").innerHTML = [["Taak " + gp(next), "je volgende bonustaak"], [gp(ko) + " punten", "als je die taak van Konar krijgt"], [gp(du) + " punten", "als je die taak van Duradel krijgt"]]
+    .map(([b, t]) => `<div class="kpi"><b>${b}</b><span>${t}</span></div>`).join("");
+}
+const saveStreak = () => { try { localStorage.setItem("gestreak", $("strk").value); } catch (e) {} streak(); };
+try { $("strk").value = localStorage.getItem("gestreak") || ""; } catch (e) {}
+$("strk").addEventListener("input", saveStreak);
+$("strkplus").addEventListener("click", () => { $("strk").value = (parseInt($("strk").value.replace(/\./g, ""), 10) || 0) + 1; saveStreak(); });
+streak();
