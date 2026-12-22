@@ -26,7 +26,7 @@ function monBody(t, mas) {
     ...t.unlock.map(u => `<p class="note"><b>Eerst vrijspelen met slayer-punten:</b> ${u}.</p>`)
   ].filter(Boolean).join("");
   const table = rows && `<div class="montab"><table><thead><tr><th>Monster</th><th class="r">Slayer</th><th class="r">Combat</th><th class="r">HP</th><th class="r">Slayer-xp</th><th class="r">Max hit</th><th>Valt aan met</th><th>Zwak voor spell</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  const places = t.where.map(([naam, van, n, map, pl, x, y, wild]) => `<label class="pk"><span><b>${naam}</b>${wild ? '<span class="tag wild">Wilderness</span>' : ""}<small>${n} ${n === 1 ? "monster" : "monsters"}${van.length ? ": " + van.join(", ") : ""}</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/${map}/${pl}/${x}/${y}" aria-label="Kaart van ${naam}">Kaart</a></label>`).join("");
+  const places = t.where.map(([naam, van, n, map, pl, x, y, wild]) => `<label class="pk"><span><b>${naam}</b>${wild ? '<span class="tag wild">Wilderness</span>' : ""}<small>${n} ${n === 1 ? "monster" : "monsters"}${van.length ? ": " + van.join(", ") : ""}</small></span>${map === null ? "" : `<a class="maplink" href="https://maps.runescape.wiki/osrs/#2/${map}/${pl}/${x}/${y}" aria-label="Kaart van ${naam}">Kaart</a>`}</label>`).join("");
   const masters = mas.map(([m, a]) => `<tr><td>${m}</td><td>${a[0] === a[1] ? a[0] : a[0] + " tot " + a[1]}</td><td>${a[2] ? a[2] + " tot " + a[3] : "–"}</td><td class="r">${a[4] || "–"}</td></tr>`).join("");
   return facts + (table || "")
     + (places ? `<h2>Waar ze zitten</h2><div class="pack">${places}</div>${t.more ? `<p class="note">En nog ${t.more} andere ${t.more === 1 ? "plek" : "plekken"}, zie de Wiki.</p>` : ""}` : "")
