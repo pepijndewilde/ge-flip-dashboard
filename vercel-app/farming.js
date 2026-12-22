@@ -252,9 +252,9 @@ function slayer() {
   if (!mapping) return;
   const p = fBuy(fFind("Prayer potion(4)"));
   for (const e of document.querySelectorAll(".slpp")) e.textContent = p ? gp(p) + " gp" : "–";
-  // Ice Burst: 4 water, 2 chaos en 2 death runes per keer
+  // Ice Burst: 4 water, 4 chaos en 2 death runes per keer
   const r = ["Water rune", "Chaos rune", "Death rune"].map(n => fBuy(fFind(n)));
-  $("iceb").textContent = r.every(Boolean) ? gp(4 * r[0] + 2 * r[1] + 2 * r[2]) + " gp" : "–";
+  $("iceb").textContent = r.every(Boolean) ? gp(4 * r[0] + 4 * r[1] + 2 * r[2]) + " gp" : "–";
 }
 
 // Taken op rij: welke taak ben je en wanneer komt de volgende bonus
