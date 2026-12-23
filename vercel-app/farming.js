@@ -238,36 +238,24 @@ function bindMap(a) {
 for (const a of document.querySelectorAll(".maplink")) bindMap(a);
 
 /* ---------- Slayer: bloodvelds ---------- */
-// Mijn outfit: staat één keer hier en komt in elke kaart met data-outfit. [vinkje, plaatje, naam, label, soort, uitleg, GE-prijs tonen]
-const OUTFIT = [
-  ["n-helm", "Slayer_helmet_%28i%29", "Slayer helmet (i)", "hoofd", "opt", "15% meer magic damage op je taak, alleen met de (i)"],
-  ["n-occ", "Occult_necklace", "Occult necklace", "heb je", "own", "nek, +5% damage"],
-  ["n-dtop", "Dagon%27hai_robe_top", "Dagon'hai robe top", "heb je", "own", "+1% damage, +2 prayer"],
-  ["n-dbot", "Dagon%27hai_robe_bottom", "Dagon'hai robe bottom", "heb je", "own", "+1% damage, +2 prayer"],
-  ["n-spear", "Blue_Moon_spear", "Blue Moon spear", "heb je", "own", "tweehandig, +5% damage"],
-  ["n-cape", "Saradomin_cape", "Saradomin cape", "heb je", "own", "later imbued via Mage Arena II: +2% damage"],
-  ["n-boot", "Mystic_boots", "Mystic boots", "kopen", "req", "dure boots geven hier geen hogere hit", 1],
-  ["n-mglov", "Mystic_gloves", "Mystic gloves", "voor nu", "req", "tot je Barrows gloves hebt", 1],
-  ["n-ring", "Seers_ring", "Seers ring", "heb je", "own", "ring"],
-  ["n-glov", "Barrows_gloves", "Barrows gloves", "later halen", "opt", "quest Recipe for Disaster afmaken: 175 quest points en 70 Cooking"]
-];
-for (const box of document.querySelectorAll("[data-outfit]")) box.innerHTML = `<h2 style="margin:0">Mijn magic-outfit</h2>
-  <p class="sub" style="margin:6px 0 12px">Voor Ice Burst en Ice Barrage. Je hebt er Desert Treasure I voor nodig.</p>
-  <div class="pack">${OUTFIT.map(([k, img, n, tag, cls, d, ge]) => `<label class="pk"><input type="checkbox" data-sl="${k}"><img src="https://oldschool.runescape.wiki/images/${img}.png" alt="" width="32" height="32" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>${esc(n)}</b><span class="tag ${cls}">${tag}</span><small>${ge ? `<span data-gp="${esc(n)}">–</span> · ` : ""}${esc(d)}</small></span></label>`).join("")}</div>
-  <p class="note"><b>Zo zet je het aan:</b> wissel naar Ancient Magicks, doe je spear aan, open je aanvalsstijl, kies <b>Autocast</b> en dan je spell.</p>`;
+// Vinkjes: elk vakje met data-sl. Hetzelfde vakje in meerdere kaarten gaat samen aan en uit.
 let SLP = {};
 try { SLP = JSON.parse(localStorage.getItem("geslayerpack") || "{}"); } catch (e) {}
-const slBoxes = [...document.querySelectorAll("[data-sl]")];
-const syncSl = () => { for (const c of slBoxes) c.checked = !!SLP[c.dataset.sl]; };
-for (const c of slBoxes) {
-  c.checked = !!SLP[c.dataset.sl];
-  c.addEventListener("change", () => { SLP[c.dataset.sl] = c.checked; syncSl(); try { localStorage.setItem("geslayerpack", JSON.stringify(SLP)); } catch (e) {} });
-}
-for (const b of document.querySelectorAll(".slreset")) b.addEventListener("click", () => {
-  for (const c of b.closest(".mon").querySelectorAll("[data-sl]")) delete SLP[c.dataset.sl];
-  syncSl();
-  try { localStorage.setItem("geslayerpack", JSON.stringify(SLP)); } catch (e) {}
+const syncSl = () => { for (const c of document.querySelectorAll("[data-sl]")) c.checked = !!SLP[c.dataset.sl]; };
+const saveSl = () => { syncSl(); try { localStorage.setItem("geslayerpack", JSON.stringify(SLP)); } catch (e) {} };
+document.addEventListener("change", e => {
+  const c = e.target;
+  if (!c.matches?.("[data-sl]")) return;
+  if (c.checked) SLP[c.dataset.sl] = true; else delete SLP[c.dataset.sl];
+  saveSl();
 });
+document.addEventListener("click", e => {
+  const b = e.target.closest?.(".slreset");
+  if (!b) return;
+  for (const c of b.closest(".mon").querySelectorAll("[data-sl]")) delete SLP[c.dataset.sl];
+  saveSl();
+});
+syncSl();
 function slayer() {
   if (!mapping) return;
   const p = fBuy(fFind("Prayer potion(4)"));
@@ -281,6 +269,8 @@ function slayer() {
   const barr = r[0] && r[2] && bl ? gp(6 * r[0] + 4 * r[2] + 2 * bl) + " gp" : "–";
   for (const e of document.querySelectorAll(".ibar")) e.textContent = barr;
   for (const e of document.querySelectorAll("[data-gp]")) { const v = fBuy(fFind(e.dataset.gp)); e.textContent = v ? gp(v) + " gp" : "–"; }
+  // Drops: wat je ervoor krijgt op de GE, na belasting
+  for (const e of document.querySelectorAll("[data-gs]")) { const v = fSell(fFind(e.dataset.gs)); e.textContent = v ? gp(v) + " gp" : "–"; }
 }
 
 // Taken op rij: welke taak ben je en wanneer komt de volgende bonus

@@ -1,5 +1,6 @@
 /* ---------- Slayer: alle taken van Duradel, met zoekbalk ---------- */
-// Bron: OSRS Wiki. [id, naam, plaatje, Slayer-level, kills van Duradel, eis, verplicht mee, tip, plek, zo kom je er, kaart [kaart-id, x, y, verdieping], extra zoekwoorden]
+// Bron: OSRS Wiki. Outfit, stappen, plekken en drops staan in monsters-data.js.
+// [id, naam, plaatje, Slayer-level, kills van Duradel, eis, verplicht mee, tip, plek, zo kom je er, kaart [kaart-id, x, y, verdieping], extra zoekwoorden]
 const MONS = [
   ["aberrant", "Aberrant spectres", "Aberrant_spectre", 60, "130-200", "Priest in Peril", "Nose peg of slayer helmet", "Vallen aan met magic: zet Protect from Magic aan en draag d'hide.", "Stronghold Slayer Cave", "Slayer ring naar de Stronghold Slayer Cave.", [19, 2458, 9780, 0], "spectre spook deviant"],
   ["abyssal", "Abyssal demons", "Abyssal_demon", 85, "130-200", "Priest in Peril of Fairytale II", "", "Laten soms de abyssal whip vallen. In de Catacombs kun je er veel tegelijk raken met burst-spells. Met melee is de kelder van de Slayer Tower rustiger. Zet Protect from Melee aan.", "Catacombs of Kourend", "Xeric's talisman naar Xeric's Heart, dan het standbeeld in.", [32, 1675, 10091, 0], "abby demon whip"],
@@ -13,7 +14,7 @@ const MONS = [
   ["bluedragon", "Blue dragons", "Blue_dragon_%282%29", 1, "110-170", "Een deel van Dragon Slayer I", "Anti-dragon shield of antifire", "Heb je Dragon Slayer II, dan mag je op deze taak ook Vorkath doen.", "Taverley Dungeon", "Taverley Dungeon met dusty key of 70 Agility.", [20, 2904, 9796, 0], "draak vorkath blauwe"],
   ["cavehorror", "Cave horrors", "Cave_horror_%281%29", 58, "130-200", "Cabin Fever", "Witchwood icon en een lichtbron", "Laten de black mask vallen. Zet Protect from Melee aan.", "Mos Le'Harmless Cave", "Via Mos Le'Harmless.", [15, 3756, 9432, 0], "black mask"],
   ["cavekraken", "Cave krakens", "Cave_kraken", 87, "100-120", "50 Magic", "Magic-wapen", "Doe hier de boss Kraken: je hebt de trident en 93 Magic al. Je kunt niet bidden tegen Kraken, dus neem eten mee. Bij gewone cave krakens werkt Protect from Magic wel.", "Kraken Cove", "Ten zuiden van Piscatoris. Met fairy rings: AKQ.", [19, 2255, 10024, 0], "kraken boss trident inktvis"],
-  ["dagannoth", "Dagannoth", "Dagannoth", 1, "130-200", "Horror from the Deep", "", "Met een cannon zijn ze het snelst in de kelder van de Lighthouse. Zonder cannon zijn de Catacombs prima.", "Catacombs of Kourend", "Xeric's talisman naar Xeric's Heart, dan het standbeeld in.", [32, 1664, 10000, 0], "dks kings"],
+  ["dagannoth", "Dagannoth", "Dagannoth", 1, "130-200", "Horror from the Deep", "", "Met je cannon gaan ze het snelst in de kelder van de Lighthouse. Zonder cannon zijn de Catacombs prima.", "Catacombs of Kourend", "Xeric's talisman naar Xeric's Heart, dan het standbeeld in.", [32, 1664, 10000, 0], "dks kings"],
   ["darkbeast", "Dark beasts", "Dark_beast", 90, "10-20", "Begonnen aan Mourning's End Part II", "", "Zet Protect from Melee aan en gebruik melee.", "Mourner Tunnels", "Via de Mourner Tunnels.", [10113, 1992, 4656, 0], "dark bow"],
   ["drake", "Drakes", "Drake", 84, "50-110", "", "Boots of stone (tenzij je de Elite Kourend Diary hebt)", "Stap weg als hij een vuurbal op je plek gooit. Antifire helpt tegen die schade.", "Karuulm Slayer Dungeon", "Skills necklace naar de Farming Guild, dan naar het noorden. Met fairy rings: CIR.", [33, 1197, 10196, 0], "draak konar brimstone"],
   ["elf", "Elves", "Elf_Warrior_%281%29", 1, "110-170", "Regicide", "", "Met Song of the Elves zijn de elven in Prifddinas veel makkelijker te bereiken.", "Iorwerth Camp", "Iorwerth camp teleport.", [0, 2200, 3249, 0], "elven prifddinas"],
@@ -24,7 +25,7 @@ const MONS = [
   ["greaterdemon", "Greater demons", "Greater_demon", 1, "130-200", "", "", "Zet Protect from Melee aan. In de Catacombs krijg je ook kans op totem-stukken.", "Catacombs of Kourend", "Xeric's talisman naar Xeric's Heart, dan het standbeeld in.", [32, 1689, 10088, 0], "kril zamorak demon"],
   ["gryphon", "Gryphons", "Gryphon", 51, "100-210", "45 Sailing, Troubled Tortugans en Wings Spread (80 punten)", "", "Krijg je alleen als je Wings Spread hebt gekocht.", "The Great Conch", "Met je boot naar The Great Conch. Met fairy rings: CJQ.", [-1, 3116, 8869, 0], "griffioen"],
   ["hellhound", "Hellhounds", "Hellhound", 1, "130-200", "", "", "Protect from Melee aan en je krijgt geen schade. Vanaf 91 Slayer mag je op deze taak Cerberus doen.", "Stronghold Slayer Cave", "Slayer ring naar de Stronghold Slayer Cave.", [19, 2430, 9775, 0], "cerberus hond"],
-  ["kalphite", "Kalphites", "Kalphite_Soldier", 1, "130-200", "", "Waterskins voor de woestijn", "Doe workers of soldiers in de Kalphite Cave: die is alleen voor slayer-taken.", "Kalphite Cave", "Via Shantay Pass de woestijn in.", [42, 3387, 9502, 0], "kq queen kever"],
+  ["kalphite", "Kalphites", "Kalphite_Soldier", 1, "130-200", "", "", "Doe workers of soldiers in de Kalphite Cave: die is alleen voor slayer-taken.", "Kalphite Cave", "Via Shantay Pass de woestijn in.", [42, 3387, 9502, 0], "kq queen kever"],
   ["kurask", "Kurask", "Kurask", 70, "130-200", "", "Leaf-bladed wapen, broad bolts of Magic Dart", "Je whip en bludgeon doen hier geen schade. Protect from Melee houdt alles tegen.", "Fremennik Slayer Dungeon", "Ten oosten van Rellekka. Met fairy rings: AJR.", [-1, 2705, 9969, 0], "leaf bladed"],
   ["lizardman", "Lizardmen", "Lizardman_shaman_%281%29", 1, "130-210", "Reptile Got Ripped (75 punten)", "", "Gewone lizardmen zijn makkelijk. Shamans zijn lastiger, maar laten het dragon warhammer vallen.", "Battlefront", "In Kourend, ten westen van Shayzien.", [0, 1353, 3704, 0], "shaman warhammer dwh hagedis"],
   ["metaldragon", "Metal dragons", "Rune_dragon", 1, "35-45", "Een deel van Dragon Slayer I", "Anti-dragon shield of antifire", "Bronze, iron, steel, mithril, adamant en rune dragons tellen allemaal mee. Bronze gaat het snelst.", "Brimhaven Dungeon", "Naar Brimhaven. Neem een axe en 875 gp mee voor de ingang.", [46, 2666, 9452, 0], "bronze iron steel mithril adamant rune draak"],
@@ -38,23 +39,64 @@ const MONS = [
   ["tzhaar", "TzHaar", "TzHaar-Ket_%28level_149%29", 1, "130-199", "Hot Stuff (100 punten)", "", "Je mag er TzTok-Jad op deze taak doen.", "Mor Ul Rek", "Via de vulkaan op Karamja.", [23, 2473, 5147, 0], "jad fight caves inferno"],
   ["vampyre", "Vampyres", "Vyrewatch_Sentinel_%283%29", 1, "100-210", "Actual Vampyre Slayer (80 punten)", "Blisterwood flail voor vyrewatch", "Vyrewatch Sentinels in Darkmeyer leveren het meeste op. Daarvoor moet je aan Sins of the Father begonnen zijn.", "Darkmeyer", "Drakan's medallion.", [0, 3596, 3357, 0], "vyre vampier sentinel blood shard"],
   ["warped", "Warped creatures", "Warped_Terrorbird_%28lv_96%29", 56, "130-200", "The Path of Glouphrie en Warped Reality (60 punten)", "Crystal chime", "Zonder crystal chime in je inventory doe je geen schade.", "Poison Waste Dungeon", "Ten zuiden van Tree Gnome Village.", [-1, 1488, 4262, 1], "terrorbird tortoise"],
-  ["waterfiend", "Waterfiends", "Waterfiend", 1, "130-200", "Barbarian Training tot en met de pyre ships", "", "Zwak voor crush: gebruik je bludgeon. Draag d'hide.", "Kraken Cove", "Ten zuiden van Piscatoris. Met fairy rings: AKQ.", [19, 2258, 9988, 0], "water"],
-  ["wyrm", "Wyrms", "Wyrm", 62, "100-160", "", "Boots of stone (tenzij je de Elite Kourend Diary hebt)", "Blijf vlakbij staan, want van een afstand vallen ze aan met magic.", "Karuulm Slayer Dungeon", "Skills necklace naar de Farming Guild, dan naar het noorden. Met fairy rings: CIR.", [33, 1270, 10186, 0], "draak konar"]
+  ["waterfiend", "Waterfiends", "Waterfiend", 1, "130-200", "Barbarian Training tot en met de pyre ships", "", "Alleen crush raakt ze goed, dus gebruik je bludgeon.", "Kraken Cove", "Ten zuiden van Piscatoris. Met fairy rings: AKQ.", [19, 2258, 9988, 0], "water"],
+  ["wyrm", "Wyrms", "Wyrm", 62, "100-160", "", "Boots of stone (tenzij je de Elite Kourend Diary hebt)", "Vallen van een afstand aan met magic. Met Protect from Magic en je blowpipe krijg je bijna geen schade.", "Karuulm Slayer Dungeon", "Skills necklace naar de Farming Guild, dan naar het noorden. Met fairy rings: CIR.", [33, 1270, 10186, 0], "draak konar"]
 ];
 // Zoekwoorden voor de uitgebreide kaarten die al in de pagina staan
 const MON_FULL = {dustdevil: "dust devils dust devil dustdevil stof burst barrage smoke catacombs", nechryael: "nechryaels nechryael greater nech nechs demon catacombs", bloodveld: "bloodvelds bloodveld mutated catacombs"};
 
-const mbox = $("monlist");
-mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, mee, tip, plek, route, k]) => `<details class="mon" id="mon-${id}">
-  <summary><img src="https://oldschool.runescape.wiki/images/${img}.png" alt="" width="40" height="40" loading="lazy" onerror="this.style.visibility='hidden'">
-    <span><b>${esc(naam)}</b><small>${lvl > 1 ? lvl + " Slayer · " : ""}${esc(plek)} · ${kills} kills</small></span></summary>
+const mbox = $("monlist"), WIMG = "https://oldschool.runescape.wiki/images/";
+const pic = f => `<img src="${WIMG}${f}.png" alt="" width="32" height="32" loading="lazy" onerror="this.style.visibility='hidden'">`;
+const packRow = (key, f, name, tag, cls, small) => `<label class="pk"><input type="checkbox" data-sl="${key}">${pic(f)}<span><b>${esc(name)}</b><span class="tag ${cls}">${esc(tag)}</span><small>${small}</small></span></label>`;
+const ol = a => `<ol class="steps">${a.map(s => `<li>${s}</li>`).join("")}</ol>`;
+const place = ([n, d, m, x, y, z]) => `<div class="pk"><span><b>${esc(n)}</b><small>${esc(d)}</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/${m}/${z || 0}/${x}/${y}" aria-label="Kaart van ${esc(n)}">Kaart</a></div>`;
+
+function outfitHtml(kind, weapon) {
+  const [title, sub, keys, note] = OUTFITS[kind];
+  const rows = keys.split(" ").filter(k => !(weapon && k === "whip")).map(k => GEAR[k]);
+  return `<h2 style="margin:0">${title}</h2><p class="sub" style="margin:6px 0 12px">${weapon ? `Met je ${esc(ITEMS[weapon][1].toLowerCase())}. Proselyte scheelt veel prayer potions.` : sub}</p>
+    <div class="pack">${rows.map(([k, f, n, tag, cls, d, ge]) => packRow(k, f, n, tag, cls, (ge ? `<span data-gp="${esc(n)}">–</span> · ` : "") + esc(d))).join("")}</div>${note ? `<p class="note">${note}</p>` : ""}`;
+}
+function dropsHtml(id) {
+  const [list, extra] = DROPS[id] || [[], 0], note = MORE[id]?.n || DROP_NOTE[id] || "";
+  const also = ["", "Raap ook de <b>herbs</b> op.", "Raap ook de <b>seeds</b> op.", "Raap ook de <b>herbs en seeds</b> op."][extra];
+  return `<div class="panel drops"><h2 style="margin:0">Goede drops</h2>${list.length ? `<p class="sub" style="margin:6px 0 12px">Prijs per stuk als je verkoopt, na belasting.</p>
+    <div class="pack">${list.map(([n, q, r]) => `<div class="pk">${pic(DROP_IMG[n] || encodeURIComponent(n.replace(/ /g, "_")).replace(/[()']/g, c => "%" + c.charCodeAt(0).toString(16)))}<span><b>${esc(n)}</b><small><b class="dp" data-gs="${esc(n)}">–</b>${q && q !== "1" ? ` · ${esc(q)} stuks` : ""}<br>${r === 1 ? "valt altijd" : "kans 1 op " + gp(r)}</small></span></div>`).join("")}</div>` : ""}
+    ${also || note ? `<p class="note">${[also, esc(note)].filter(Boolean).join(" ")}</p>` : ""}</div>`;
+}
+
+mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, mee, tip, plek]) => {
+  const m = MORE[id];
+  return `<details class="mon" id="mon-${id}">
+  <summary><img src="${WIMG}${img}.png" alt="" width="40" height="40" loading="lazy" onerror="this.style.visibility='hidden'">
+    <span><b>${esc(naam)}</b><small>${lvl > 1 ? lvl + " Slayer · " : ""}${esc(plek)} · Duradel geeft er ${kills.replace("-", " tot ")}</small></span></summary>
   <div class="monbody">
     ${mee ? `<p class="must"><b>Moet mee:</b> ${esc(mee)}</p>` : ""}
     <p class="sub">${esc(tip)}</p>
-    ${eis ? `<p class="note"><b>Nodig:</b> ${esc(eis)}</p>` : ""}
-    <div class="pack one"><div class="pk"><span><b>${esc(plek)}</b><small>${esc(route)}</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/${k[0]}/${k[3]}/${k[1]}/${k[2]}" aria-label="Kaart van ${esc(plek)}">Kaart</a></div></div>
-  </div></details>`).join(""));
+    ${eis ? `<p class="note"><b>Nodig voor deze taak:</b> ${esc(eis)}</p>` : ""}
+    <div class="kpis">
+      <div class="kpi"><b>${esc(m.p[0])}</b><span>${esc(m.p[1])}</span></div>
+      <div class="kpi"><b>${esc(m.xp)} xp</b><span>Slayer-xp per kill</span></div>
+      <div class="kpi"><b>Max ${esc(m.max)}</b><span>hun hoogste hit</span></div>
+    </div>
+    <div class="panel outfit">${outfitHtml(m.o, m.w)}</div>
+    <div class="grid">
+      <div class="panel"><h2>Zo kom je er</h2>${ol(m.r)}<h2 style="margin-top:18px">Tijdens de taak</h2>${ol(m.s)}</div>
+      <div class="panel">
+        <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" class="slreset">Vinkjes wissen</button></div>
+        <div class="pack" style="margin-top:12px">${m.i.split(" ").map(c => { const need = c[0] === "!", k = need ? c.slice(1) : c, [f, n, d] = ITEMS[k]; return packRow(id + "-" + k, f, n, need ? "nodig" : "optioneel", need ? "req" : "opt", esc(d)); }).join("")}</div>
+        <h2 style="margin-top:18px">Waar ze zitten</h2>
+        <div class="pack">${m.l.map(place).join("")}</div>
+      </div>
+    </div>
+    ${dropsHtml(id)}
+  </div></details>`;
+}).join(""));
+// De drie kaarten die in de pagina zelf staan krijgen dezelfde outfit en drops
+for (const b of mbox.querySelectorAll("[data-outfit]")) b.innerHTML = outfitHtml(b.dataset.outfit);
+for (const id of Object.keys(MON_FULL)) $("mon-" + id).querySelector(".monbody").insertAdjacentHTML("beforeend", dropsHtml(id));
 for (const a of mbox.querySelectorAll(".maplink")) bindMap(a);
+syncSl(); slayer();
 
 // "Dit is mijn taak": die kaart staat bovenaan en gaat open
 const monCards = [...mbox.querySelectorAll(".mon")].sort((a, b) => a.querySelector("b").textContent.localeCompare(b.querySelector("b").textContent));
@@ -83,7 +125,7 @@ function dist(a, b) {
   for (let i = 1; i <= a.length; i++) { const r = [i]; for (let j = 1; j <= b.length; j++) r[j] = Math.min(p[j] + 1, r[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = r; }
   return p[b.length];
 }
-const monText = new Map(monCards.map(c => { const id = c.id.slice(4), m = MONS.find(x => x[0] === id); return [c, zn(m ? [m[1], m[8], m[11]].join(" ") : MON_FULL[id])]; }));
+const monText = new Map(monCards.map(c => { const id = c.id.slice(4), m = MONS.find(x => x[0] === id); return [c, zn(m ? [m[1], m[8], m[11], ...MORE[id].l.map(x => x[0])].join(" ") : MON_FULL[id])]; }));
 function searchMon() {
   const q = zn($("mq").value), words = q.split(/\s+/).filter(Boolean);
   let hits = monCards.filter(c => words.every(w => monText.get(c).includes(w)));

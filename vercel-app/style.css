@@ -169,3 +169,6 @@ div.pk{cursor:default}
 .outfit{margin-bottom:16px}
 .tag.own{border:1px solid var(--win);color:var(--win)}
 .pk small span{display:inline}
+.drops{margin-top:16px}
+.pk small .dp{font-size:14px;color:var(--gold)}
+.pk small br{display:block}
