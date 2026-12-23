@@ -16,7 +16,6 @@ const MONS = [
   ["dagannoth", "Dagannoth", "Dagannoth", 1, "130-200", "Horror from the Deep", "", "Met een cannon zijn ze het snelst in de kelder van de Lighthouse. Zonder cannon zijn de Catacombs prima.", "Catacombs of Kourend", "Xeric's talisman naar Xeric's Heart, dan het standbeeld in.", [32, 1664, 10000, 0], "dks kings"],
   ["darkbeast", "Dark beasts", "Dark_beast", 90, "10-20", "Begonnen aan Mourning's End Part II", "", "Zet Protect from Melee aan en gebruik melee.", "Mourner Tunnels", "Via de Mourner Tunnels.", [10113, 1992, 4656, 0], "dark bow"],
   ["drake", "Drakes", "Drake", 84, "50-110", "", "Boots of stone (tenzij je de Elite Kourend Diary hebt)", "Stap weg als hij een vuurbal op je plek gooit. Antifire helpt tegen die schade.", "Karuulm Slayer Dungeon", "Skills necklace naar de Farming Guild, dan naar het noorden. Met fairy rings: CIR.", [33, 1197, 10196, 0], "draak konar brimstone"],
-  ["dustdevil", "Dust devils", "Dust_devil", 65, "130-200", "Begonnen aan Desert Treasure I", "Facemask of slayer helmet", "Heel goede taak met burst-spells, want je raakt er veel tegelijk.", "Catacombs of Kourend", "Xeric's talisman naar Xeric's Heart, dan het standbeeld in.", [32, 1713, 10020, 0], "burst stof"],
   ["elf", "Elves", "Elf_Warrior_%281%29", 1, "110-170", "Regicide", "", "Met Song of the Elves zijn de elven in Prifddinas veel makkelijker te bereiken.", "Iorwerth Camp", "Iorwerth camp teleport.", [0, 2200, 3249, 0], "elven prifddinas"],
   ["firegiant", "Fire giants", "Fire_giant", 1, "130-200", "", "", "Makkelijke taak: Protect from Melee aan en doorslaan.", "Catacombs of Kourend", "Xeric's talisman naar Xeric's Heart, dan het standbeeld in.", [32, 1629, 10056, 0], "reus vuur"],
   ["fossilwyvern", "Fossil Island wyverns", "Long-tailed_Wyvern", 66, "20-50", "Bone Voyage en Elemental Workshop I", "Elemental, mind of dragonfire shield", "Antifire en het anti-dragon shield werken niet tegen hun ijsadem. Spitting wyverns gaan het snelst. Wil je ze nooit meer: Stop the Wyvern (500 punten).", "Wyvern Cave, Fossil Island", "Naar Fossil Island, dan de grot in het Mushroom Forest.", [30, 3602, 10193, 0], "wyvern draak"],
@@ -42,8 +41,8 @@ const MONS = [
   ["waterfiend", "Waterfiends", "Waterfiend", 1, "130-200", "Barbarian Training tot en met de pyre ships", "", "Zwak voor crush: gebruik je bludgeon. Draag d'hide.", "Kraken Cove", "Ten zuiden van Piscatoris. Met fairy rings: AKQ.", [19, 2258, 9988, 0], "water"],
   ["wyrm", "Wyrms", "Wyrm", 62, "100-160", "", "Boots of stone (tenzij je de Elite Kourend Diary hebt)", "Blijf vlakbij staan, want van een afstand vallen ze aan met magic.", "Karuulm Slayer Dungeon", "Skills necklace naar de Farming Guild, dan naar het noorden. Met fairy rings: CIR.", [33, 1270, 10186, 0], "draak konar"]
 ];
-// Zoekwoorden voor de twee uitgebreide kaarten die al in de pagina staan
-const MON_FULL = {nechryael: "nechryaels nechryael greater nech nechs demon catacombs", bloodveld: "bloodvelds bloodveld mutated catacombs"};
+// Zoekwoorden voor de uitgebreide kaarten die al in de pagina staan
+const MON_FULL = {dustdevil: "dust devils dust devil dustdevil stof burst barrage smoke catacombs", nechryael: "nechryaels nechryael greater nech nechs demon catacombs", bloodveld: "bloodvelds bloodveld mutated catacombs"};
 
 const mbox = $("monlist");
 mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, mee, tip, plek, route, k]) => `<details class="mon" id="mon-${id}">
@@ -59,7 +58,7 @@ for (const a of mbox.querySelectorAll(".maplink")) bindMap(a);
 
 // "Dit is mijn taak": die kaart staat bovenaan en gaat open
 const monCards = [...mbox.querySelectorAll(".mon")].sort((a, b) => a.querySelector("b").textContent.localeCompare(b.querySelector("b").textContent));
-let TASK = "nechryael";
+let TASK = "dustdevil";
 try { TASK = localStorage.getItem("getaak") ?? TASK; } catch (e) {}
 for (const c of monCards) {
   const b = document.createElement("button");

@@ -219,7 +219,8 @@ function drawMap(box) {
 }
 function bindMap(a) {
   const m = a.getAttribute("href").match(/#\d+\/(-?\d+)\/(\d+)\/(\d+)\/(\d+)/);
-  if (!m) return;
+  if (!m || a.dataset.bound) return; // twee keer koppelen = open en meteen weer dicht
+  a.dataset.bound = 1;
   a.removeAttribute("target"); a.setAttribute("role", "button"); a.setAttribute("aria-expanded", "false");
   a.addEventListener("click", e => {
     e.preventDefault();
@@ -237,15 +238,34 @@ function bindMap(a) {
 for (const a of document.querySelectorAll(".maplink")) bindMap(a);
 
 /* ---------- Slayer: bloodvelds ---------- */
+// Mijn outfit: staat één keer hier en komt in elke kaart met data-outfit. [vinkje, plaatje, naam, label, soort, uitleg, GE-prijs tonen]
+const OUTFIT = [
+  ["n-helm", "Slayer_helmet_%28i%29", "Slayer helmet (i)", "hoofd", "opt", "15% meer magic damage op je taak, alleen met de (i)"],
+  ["n-occ", "Occult_necklace", "Occult necklace", "heb je", "own", "nek, +5% damage"],
+  ["n-dtop", "Dagon%27hai_robe_top", "Dagon'hai robe top", "heb je", "own", "+1% damage, +2 prayer"],
+  ["n-dbot", "Dagon%27hai_robe_bottom", "Dagon'hai robe bottom", "heb je", "own", "+1% damage, +2 prayer"],
+  ["n-spear", "Blue_Moon_spear", "Blue Moon spear", "heb je", "own", "tweehandig, +5% damage"],
+  ["n-cape", "Saradomin_cape", "Saradomin cape", "heb je", "own", "later imbued via Mage Arena II: +2% damage"],
+  ["n-boot", "Mystic_boots", "Mystic boots", "kopen", "req", "dure boots geven hier geen hogere hit", 1],
+  ["n-mglov", "Mystic_gloves", "Mystic gloves", "voor nu", "req", "tot je Barrows gloves hebt", 1],
+  ["n-ring", "Seers_ring", "Seers ring", "heb je", "own", "ring"],
+  ["n-glov", "Barrows_gloves", "Barrows gloves", "later halen", "opt", "quest Recipe for Disaster afmaken: 175 quest points en 70 Cooking"]
+];
+for (const box of document.querySelectorAll("[data-outfit]")) box.innerHTML = `<h2 style="margin:0">Mijn magic-outfit</h2>
+  <p class="sub" style="margin:6px 0 12px">Voor Ice Burst en Ice Barrage. Je hebt er Desert Treasure I voor nodig.</p>
+  <div class="pack">${OUTFIT.map(([k, img, n, tag, cls, d, ge]) => `<label class="pk"><input type="checkbox" data-sl="${k}"><img src="https://oldschool.runescape.wiki/images/${img}.png" alt="" width="32" height="32" loading="lazy" onerror="this.style.visibility='hidden'"><span><b>${esc(n)}</b><span class="tag ${cls}">${tag}</span><small>${ge ? `<span data-gp="${esc(n)}">–</span> · ` : ""}${esc(d)}</small></span></label>`).join("")}</div>
+  <p class="note"><b>Zo zet je het aan:</b> wissel naar Ancient Magicks, doe je spear aan, open je aanvalsstijl, kies <b>Autocast</b> en dan je spell.</p>`;
 let SLP = {};
 try { SLP = JSON.parse(localStorage.getItem("geslayerpack") || "{}"); } catch (e) {}
 const slBoxes = [...document.querySelectorAll("[data-sl]")];
+const syncSl = () => { for (const c of slBoxes) c.checked = !!SLP[c.dataset.sl]; };
 for (const c of slBoxes) {
   c.checked = !!SLP[c.dataset.sl];
-  c.addEventListener("change", () => { SLP[c.dataset.sl] = c.checked; try { localStorage.setItem("geslayerpack", JSON.stringify(SLP)); } catch (e) {} });
+  c.addEventListener("change", () => { SLP[c.dataset.sl] = c.checked; syncSl(); try { localStorage.setItem("geslayerpack", JSON.stringify(SLP)); } catch (e) {} });
 }
 for (const b of document.querySelectorAll(".slreset")) b.addEventListener("click", () => {
-  for (const c of b.closest(".mon").querySelectorAll("[data-sl]")) { c.checked = false; delete SLP[c.dataset.sl]; }
+  for (const c of b.closest(".mon").querySelectorAll("[data-sl]")) delete SLP[c.dataset.sl];
+  syncSl();
   try { localStorage.setItem("geslayerpack", JSON.stringify(SLP)); } catch (e) {}
 });
 function slayer() {
@@ -254,18 +274,13 @@ function slayer() {
   for (const e of document.querySelectorAll(".slpp")) e.textContent = p ? gp(p) + " gp" : "–";
   // Ice Burst: 4 water, 4 chaos en 2 death runes per keer
   const r = ["Water rune", "Chaos rune", "Death rune"].map(n => fBuy(fFind(n)));
-  $("iceb").textContent = r.every(Boolean) ? gp(4 * r[0] + 4 * r[1] + 2 * r[2]) + " gp" : "–";
+  const burst = r.every(Boolean) ? gp(4 * r[0] + 4 * r[1] + 2 * r[2]) + " gp" : "–";
+  for (const e of document.querySelectorAll(".iceb")) e.textContent = burst;
   // Ice Barrage: 6 water, 4 death en 2 blood runes per keer
   const bl = fBuy(fFind("Blood rune"));
-  $("ibar").textContent = r[0] && r[2] && bl ? gp(6 * r[0] + 4 * r[2] + 2 * bl) + " gp" : "–";
-  // Outfit: prijs per deel en samen
-  let sum = 0, all = true;
-  for (const e of document.querySelectorAll("[data-gp]")) {
-    const v = fBuy(fFind(e.dataset.gp));
-    e.textContent = v ? gp(v) + " gp" : "–";
-    if (v) sum += v; else all = false;
-  }
-  $("fitsum").textContent = all ? gp(sum) + " gp" : "–";
+  const barr = r[0] && r[2] && bl ? gp(6 * r[0] + 4 * r[2] + 2 * bl) + " gp" : "–";
+  for (const e of document.querySelectorAll(".ibar")) e.textContent = barr;
+  for (const e of document.querySelectorAll("[data-gp]")) { const v = fBuy(fFind(e.dataset.gp)); e.textContent = v ? gp(v) + " gp" : "–"; }
 }
 
 // Taken op rij: welke taak ben je en wanneer komt de volgende bonus
