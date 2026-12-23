@@ -172,3 +172,6 @@ div.pk{cursor:default}
 .drops{margin-top:16px}
 .pk small .dp{font-size:14px;color:var(--gold)}
 .pk small br{display:block}
+.herb{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:8px 12px;border-left:4px solid var(--line);background:var(--bg);border-radius:4px}
+.herb.ja{border-color:var(--win)}
+.herb.ja b{color:var(--win)}

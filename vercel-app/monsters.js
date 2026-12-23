@@ -59,7 +59,8 @@ function outfitHtml(kind, weapon) {
 }
 function dropsHtml(id) {
   const [list, extra] = DROPS[id] || [[], 0], note = MORE[id]?.n || DROP_NOTE[id] || "";
-  const also = ["", "Raap ook de <b>herbs</b> op.", "Raap ook de <b>seeds</b> op.", "Raap ook de <b>herbs en seeds</b> op."][extra];
+  const what = [HERB[id][0] !== "nee" && "herbs", extra > 1 && "seeds"].filter(Boolean).join(" en ");
+  const also = what && `Raap ook de <b>${what}</b> op.`;
   return `<div class="panel drops"><h2 style="margin:0">Goede drops</h2>${list.length ? `<p class="sub" style="margin:6px 0 12px">Prijs per stuk als je verkoopt, na belasting.</p>
     <div class="pack">${list.map(([n, q, r]) => `<div class="pk">${pic(DROP_IMG[n] || encodeURIComponent(n.replace(/ /g, "_")).replace(/[()']/g, c => "%" + c.charCodeAt(0).toString(16)))}<span><b>${esc(n)}</b><small><b class="dp" data-gs="${esc(n)}">–</b>${q && q !== "1" ? ` · ${esc(q)} stuks` : ""}<br>${r === 1 ? "valt altijd" : "kans 1 op " + gp(r)}</small></span></div>`).join("")}</div>` : ""}
     ${also || note ? `<p class="note">${[also, esc(note)].filter(Boolean).join(" ")}</p>` : ""}</div>`;
@@ -92,6 +93,12 @@ mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, 
     ${dropsHtml(id)}
   </div></details>`;
 }).join(""));
+// Herb sack mee of niet: duidelijk bovenaan, en als hij mee kan ook in de lijst Meenemen
+for (const [id, [mee, why]] of Object.entries(HERB)) {
+  const card = $("mon-" + id);
+  card.querySelector(".kpis").insertAdjacentHTML("beforebegin", `<p class="herb ${mee}">${pic("Herb_sack")}<span><b>Herb sack: ${{ja: "ja, meenemen", mag: "mag, hoeft niet", nee: "nee, thuislaten"}[mee]}</b><br>${esc(why)}</span></p>`);
+  if (mee !== "nee") card.querySelector(".slreset").closest(".pack-top").nextElementSibling.insertAdjacentHTML("beforeend", packRow(id + "-sack", "Herb_sack", "Herb sack", mee === "ja" ? "meenemen" : "optioneel", mee === "ja" ? "req" : "opt", "zet hem op Open, dan gaan herbs er vanzelf in"));
+}
 // De drie kaarten die in de pagina zelf staan krijgen dezelfde outfit en drops
 for (const b of mbox.querySelectorAll("[data-outfit]")) b.innerHTML = outfitHtml(b.dataset.outfit);
 for (const id of Object.keys(MON_FULL)) $("mon-" + id).querySelector(".monbody").insertAdjacentHTML("beforeend", dropsHtml(id));
