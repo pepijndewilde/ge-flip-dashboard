@@ -14,6 +14,7 @@ const MONS = [
   ["bluedragon", "Blue dragons", "Blue_dragon_%282%29", 1, "110-170", "Een deel van Dragon Slayer I", "Anti-dragon shield of antifire", "Heb je Dragon Slayer II, dan mag je op deze taak ook Vorkath doen.", "Taverley Dungeon", "Taverley Dungeon met dusty key of 70 Agility.", [20, 2904, 9796, 0], "draak vorkath blauwe"],
   ["cavehorror", "Cave horrors", "Cave_horror_%281%29", 58, "130-200", "Cabin Fever", "Witchwood icon en een lichtbron", "Laten de black mask vallen. Zet Protect from Melee aan.", "Mos Le'Harmless Cave", "Via Mos Le'Harmless.", [15, 3756, 9432, 0], "black mask"],
   ["cavekraken", "Cave krakens", "Cave_kraken", 87, "100-120", "50 Magic", "Magic-wapen", "Doe hier de boss Kraken: je hebt de trident en 93 Magic al. Je kunt niet bidden tegen Kraken, dus neem eten mee. Bij gewone cave krakens werkt Protect from Magic wel.", "Kraken Cove", "Ten zuiden van Piscatoris. Met fairy rings: AKQ.", [19, 2255, 10024, 0], "kraken boss trident inktvis"],
+  ["chaosele", "Chaos Elemental (boss)", "Chaos_Elemental", 1, "3-35", "Like a Boss (200 punten)", "Hooguit 3 dure items en een knife", "Kies 3 kills: dat is het minimum en je krijgt dezelfde slayer points. Hij zit diep in de Wilderness, dus andere spelers kunnen je aanvallen.", "Wilderness", "Via de lever in Edgeville.", [0, 3261, 3927, 0], "boss kaos wildy pker bosstaak like a boss"],
   ["dagannoth", "Dagannoth", "Dagannoth", 1, "130-200", "Horror from the Deep", "", "Met je cannon gaan ze het snelst in de kelder van de Lighthouse. Zonder cannon zijn de Catacombs prima.", "Catacombs of Kourend", "Xeric's talisman naar Xeric's Heart, dan het standbeeld in.", [32, 1664, 10000, 0], "dks kings"],
   ["darkbeast", "Dark beasts", "Dark_beast", 90, "10-20", "Begonnen aan Mourning's End Part II", "", "Zet Protect from Melee aan en gebruik melee.", "Mourner Tunnels", "Via de Mourner Tunnels.", [10113, 1992, 4656, 0], "dark bow"],
   ["drake", "Drakes", "Drake", 84, "50-110", "", "Boots of stone (tenzij je de Elite Kourend Diary hebt)", "Stap weg als hij een vuurbal op je plek gooit. Antifire helpt tegen die schade.", "Karuulm Slayer Dungeon", "Skills necklace naar de Farming Guild, dan naar het noorden. Met fairy rings: CIR.", [33, 1197, 10196, 0], "draak konar brimstone"],
@@ -70,7 +71,7 @@ mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, 
   const m = MORE[id];
   return `<details class="mon" id="mon-${id}">
   <summary><img src="${WIMG}${img}.png" alt="" width="40" height="40" loading="lazy" onerror="this.style.visibility='hidden'">
-    <span><b>${esc(naam)}</b><small>${lvl > 1 ? lvl + " Slayer · " : ""}${esc(plek)} · Duradel geeft er ${kills.replace("-", " tot ")}</small></span></summary>
+    <span><b>${esc(naam)}</b><small>${lvl > 1 ? lvl + " Slayer · " : ""}${esc(plek)} · ${id === "chaosele" ? "je kiest zelf" : "Duradel geeft er"} ${kills.replace("-", " tot ")}</small></span></summary>
   <div class="monbody">
     ${mee ? `<p class="must"><b>Moet mee:</b> ${esc(mee)}</p>` : ""}
     <p class="sub">${esc(tip)}</p>

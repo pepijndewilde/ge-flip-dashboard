@@ -38,6 +38,8 @@ const ITEMS = {
   dramen: ["Dramen_staff", "Dramen staff", "om in Zanaris te komen"],
   chime: ["Crystal_chime", "Crystal chime", "zonder doe je geen schade"],
   flail: ["Blisterwood_flail", "Blisterwood flail", "gewone wapens werken niet op vyrewatch"],
+  knife: ["Knife", "Knife", "om het web door te snijden"],
+  stam: ["Stamina_potion%284%29", "Stamina potion", "om weg te kunnen rennen"],
   medal: ["Drakan%27s_medallion", "Drakan's medallion", "teleport naar Darkmeyer"],
   skills: ["Skills_necklace%286%29", "Skills necklace", "teleport naar de Farming Guild"],
   iorw: ["Iorwerth_camp_teleport", "Iorwerth camp teleport", "zet je er direct neer"],
@@ -70,7 +72,15 @@ const GEAR = {
   fcape: ["m-cape", "Fire_cape", "Fire cape", "cape", "opt", "of je beste melee-cape"],
   boots: ["m-boot", "Dragon_boots", "Dragon boots", "boots", "opt", "of je beste melee-boots", 1]
 };
+Object.assign(GEAR, {
+  whelm: ["w-helm", "Slayer_helmet", "Slayer helmet", "duur item", "req", "meer damage op je taak, maar je kunt hem hier kwijtraken"],
+  wglory: ["w-neck", "Amulet_of_glory%284%29", "Amulet of glory", "nodig", "req", "om weg te teleporteren, in level 30 Wilderness of lager"],
+  d2h: ["w-2h", "Dragon_2h_sword", "Dragon 2h sword", "goedkoop", "opt", "slaat hard. Sneller slaan helpt hier niet, want je slaat steeds één keer", 1],
+  bbody: ["w-body", "Black_d%27hide_body", "Black d'hide body", "goedkoop", "opt", "houdt magic goed tegen", 1],
+  blegs: ["w-legs", "Black_d%27hide_chaps", "Black d'hide chaps", "goedkoop", "opt", "houdt magic goed tegen", 1]
+});
 const OUTFITS = {
+  wild: ["Mijn outfit voor de Wilderness", "Goedkoop, want als je doodgaat houd je maar 3 items. Laat je bludgeon, godsword en Armadyl d'hide thuis.", "whelm d2h bbody blegs wglory", ""],
   magic: ["Mijn magic-outfit", "Voor Ice Burst en Ice Barrage. Je hebt er Desert Treasure I voor nodig.", "helmi occ dtop dbot spear cape mboot mglov seers bglov", "<b>Zo zet je het aan:</b> wissel naar Ancient Magicks, doe je spear aan, open je aanvalsstijl, kies <b>Autocast</b> en dan je spell."],
   trident: ["Mijn magic-outfit met trident", "De trident heeft zijn eigen spell. Je hoeft dus niet naar Ancient Magicks.", "helmi occ dtop dbot tri cape mboot mglov seers bglov", ""],
   blud: ["Mijn melee-outfit", "Met je bludgeon. Proselyte scheelt veel prayer potions.", "helm blud ags ptop pbot glory fcape boots bglov", ""],
@@ -119,6 +129,9 @@ const MORE = {
   cavekraken: {o: "trident", xp: "255 (boss)", max: "28 (boss)", p: ["Geen", "prayer werkt niet tegen de boss Kraken"], i: "!food2 !expl duel", r: ["Fairy ring <b>AKQ</b>.", "Loop naar het westen en ga <b>Kraken Cove</b> in.", "De boss zit helemaal achterin."],
     s: ["Doe je <b>Armadyl d'hide</b> aan als je te veel schade krijgt. Hij valt aan met magic.", "Gooi een <b>fishing explosive</b> op de grote draaikolk. Dan begint het gevecht meteen.", "Zet je <b>trident</b> op autocast en blijf hem aanvallen.", "Alleen magic werkt goed. Laat melee en ranged thuis."],
     l: [["Kraken Cove", "De gewone cave krakens. De boss zit achterin.", 19, 2255, 10024]], n: "Dit zijn de drops van de boss Kraken."},
+  chaosele: {o: "wild", xp: "268,75", max: "28", p: ["Magic", "houdt een deel tegen, hij slaat met alles"], i: "!knife !food2 !ppot scb stam", r: ["Zet je dure spullen op de <b>bank</b>.", "Trek aan de <b>lever in Edgeville</b>. Je komt diep in de Wilderness uit.", "Loop naar het noorden en snijd het <b>web</b> door met je knife.", "Loop naar het oosten, voorbij de <b>Resource Area</b>. Hij zit net ten westen van Rogues' Castle."],
+    s: ["Zet <b>Protect from Magic</b> aan.", "Houd je inventory <b>vol</b>. Bij lege plekken trekt hij tot 4 spullen van je uit.", "Sla hem één keer en ga achter een <b>boom</b> staan, zodat hij je niet kan raken.", "Wacht tot zijn <b>HP-balk weg</b> is. Sla dan weer één keer en ga terug. Zo krijg je bijna geen schade.", "Zie je een <b>andere speler</b>? Ga meteen weg. Je glory werkt alleen in level 30 Wilderness of lager, dus ren eerst naar het zuiden."],
+    l: [["Ten westen van Rogues' Castle", "Level 51 Wilderness, multi-combat.", 0, 3261, 3927]], n: "Bij elke kill valt ook iets kleins, zoals dragon bones of eten. De pet is 1 op 300."},
   dagannoth: {o: "blud", xp: "70 tot 120", max: "8", p: PM, i: "!ppot !cannon food scb", r: ["Met cannon: fairy ring <b>ALP</b> naar de <b>Lighthouse</b> en ga naar de kelder.", "Zonder cannon: Xeric's talisman → <b>Xeric's Heart</b>, het standbeeld in en naar het <b>zuiden</b>."],
     s: ["Zet <b>Protect from Melee</b> aan.", "Zet je <b>cannon</b> in het midden van de kelder. Dit is een van de snelste taken voor Slayer-xp.", "Sommige schieten van een afstand. Die doen weinig schade."],
     l: [["Lighthouse: kelder", "22 stuks, cannon mag. Vaak druk.", 10097, 2522, 10023], ["Catacombs of Kourend", "14 stuks, geen cannon.", 32, 1664, 10000], ["Jormungand's Prison", "62 stuks, cannon mag. Na The Fremennik Exiles.", 51, 2413, 10425]], n: "Weinig winst. Je doet deze taak voor de xp."},
@@ -216,6 +229,7 @@ const DROPS = {
   bluedragon: [[["Dragon bones", "1", 1], ["Blue dragonhide", "1", 1], ["Ensouled dragon head", "1", 50], ["Nature rune", "15", 26], ["Rune dagger", "1", 128]], 1],
   cavehorror: [[["Black mask (10)", "1", 512], ["Ensouled horror head", "1", 30], ["Rune dagger", "1", 128]], 3],
   cavekraken: [[["Trident of the Seas (full)", "1", 512], ["Kraken tentacle", "1", 400], ["Mystic robe top", "1", 128], ["Death rune", "150", 13], ["Battlestaff", "10", 32], ["Chaos rune", "200", 13]], 0],
+  chaosele: [[["Dragon pickaxe", "1", 256], ["Dragon platelegs", "1", 64], ["Dragon plateskirt", "1", 64], ["Dragon 2h sword", "1", 64], ["Blood rune", "100 tot 250", 16], ["Chaos rune", "300 tot 500", 16]], 0],
   dagannoth: [[["Ensouled dagannoth head", "1", 40]], 2],
   darkbeast: [[["Dark bow", "1", 512], ["Rune 2h sword", "1", 128], ["Death rune", "20", 16], ["Rune chainbody", "1", 128], ["Rune battleaxe", "1", 128], ["Rune full helm", "1", 128]], 3],
   drake: [[["Drake's claw", "1", 2560], ["Drake's tooth", "1", 2560], ["Drake bones", "1", 1], ["Death rune", "20 tot 40", 9], ["Rune full helm", "1", 31], ["Nature rune", "30 tot 60", 9]], 3],
@@ -262,6 +276,7 @@ const HERB = {
   bluedragon: ["ja", "Ongeveer 1 op 9 kills geeft herbs."],
   cavehorror: ["ja", "Ongeveer 1 op 10 kills geeft herbs."],
   cavekraken: ["nee", "De boss geeft alleen noted herbs. Die passen niet in de herb sack."],
+  chaosele: ["nee", "Hij geeft alleen noted herbs. Die passen niet in de herb sack."],
   dagannoth: ["nee", "Ze laten geen herbs vallen."],
   darkbeast: ["ja", "Ongeveer 1 op 5 kills geeft herbs."],
   drake: ["ja", "Ongeveer 1 op 6 kills geeft herbs, ook de dure."],
