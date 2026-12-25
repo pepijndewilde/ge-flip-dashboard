@@ -188,15 +188,17 @@ for (const [id, k] of [["sFrom","from"],["sTo","to"],["sGoal","goal"],["sPrice",
 for (const [id, k] of [["sAlch","alch"],["sSmelt","smelt"],["sVol","vol"]]) $(id).addEventListener("change", () => { K[k] = $(id).checked; saveK(); skills(); });
 $("sform").addEventListener("submit", e => e.preventDefault());
 
+// Onderdelen; de hash in de adresbalk is de bron, zodat links en de terugknop werken
+const TABS = ["home", "geld", "skills", "bosses", "gear", "flips"];
+const TAB_HASH = {"#farming": "skills", "#smithing": "skills", "#slayer": "skills", "#hespori": "bosses"};
+const tabFromHash = () => TAB_HASH[location.hash] || (TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home");
 const showTab = t => {
-  for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", b.dataset.tab === t);
-  for (const id of ["flips", "skills", "bosses"]) $("tab-" + id).hidden = t !== id;
-  if (location.hash !== "#" + t && !(t === "skills" && ["#farming", "#smithing", "#slayer"].includes(location.hash))) history.replaceState(null, "", "#" + t);
+  for (const a of document.querySelectorAll("[data-tab]")) { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
+  for (const id of TABS) $("tab-" + id).hidden = t !== id;
 };
-for (const b of document.querySelectorAll("[data-tab]")) b.addEventListener("click", () => showTab(b.dataset.tab));
-const tabFromHash = () => ["#skills", "#farming", "#smithing", "#slayer"].includes(location.hash) ? "skills" : ["#bosses", "#hespori"].includes(location.hash) ? "bosses" : "flips";
+const naarHash = () => { showTab(tabFromHash()); if (location.hash === "#hespori") $("hespori-deel").scrollIntoView(); else scrollTo(0, 0); };
 showTab(tabFromHash());
-addEventListener("hashchange", () => showTab(tabFromHash()));
+addEventListener("hashchange", naarHash);
 
 syncForm(); syncK(); setAuto(); load();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

@@ -33,6 +33,7 @@ const hSell = it => {
   return lo ? lo - tax(it.id, lo) : null;
 };
 
+let HESP = 0; // gemiddelde waarde per kill, ook voor het overzicht
 function hespori() {
   if (!mapping) return;
   const lvl = Math.max(65, Math.min(99, Math.round(num(H.farm)) || 70));
@@ -47,6 +48,7 @@ function hespori() {
   const bIt = hFind(H_BUCKET.name), bUnit = hSell(bIt);
   rows.push({name: H_BUCKET.name, it: bIt, qty: "1", chance: H_BUCKET.chance, unit: bUnit, contrib: H_BUCKET.chance * (bUnit || 0)});
   const ev = H_BUCKET.chance * (bUnit || 0) + (1 - H_BUCKET.chance) * main;
+  HESP = ev;
   const tangle = 7000 - lvl * 25;
 
   $("hkpis").innerHTML = [
