@@ -3,40 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1d1812">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="OSRS">
-<title>OSRS dashboard</title>
-<meta name="claude:search" content="OSRS dashboard: live flip-scanner voor de Grand Exchange van Old School RuneScape, met een Skills-tab voor goedkope Smithing-routes en Farming (herb runs, avantoe-contract) en Slayer (bloodvelds) en een Bosses-tab (Hespori) met wat je nodig hebt en de live dropwaarde. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
+<title>OSRS-coach</title>
+<meta name="description" content="Dagelijkse hulp voor Old School RuneScape: wat je nu het beste kunt doen met jouw levels, geld verdienen, skills, bosses, gear en live Grand Exchange-flips.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="chead"><div id="cwie"></div><nav aria-label="Onderdelen"><a href="#home" data-tab="home">Overzicht</a><a href="#geld" data-tab="geld">Geld</a><a href="#skills" data-tab="skills">Skills</a><a href="#bosses" data-tab="bosses">Bosses</a><a href="#gear" data-tab="gear">Gear</a><a href="#flips" data-tab="flips">GE</a></nav></header>
 <main class="band">
-  <div class="top">
-    <div>
-      <h1><img class="logo" src="icon-192.png" alt="" width="56" height="56">OSRS dashboard</h1>
-      <p class="sub">Live marges van de Grand Exchange, na 2% belasting. Prijzen van de OSRS Wiki, elke minuut ververst.</p>
+  <div id="tab-home"></div>
+
+  <div id="tab-geld" hidden>
+    <h1>Geld verdienen</h1>
+    <p class="cdim">Alle methodes van de OSRS Wiki, naast jouw levels gelegd. Je quests, gear en de Wilderness tellen niet mee: tik op een methode en check de gids.</p>
+    <div class="cfilter">
+      <div class="cseg" role="group" aria-label="Wat kun je al"><button type="button" data-kan="kan">Levels genoeg <i></i></button><button type="button" data-kan="bijna">Bijna <i></i></button><button type="button" data-kan="later">Later <i></i></button></div>
+      <div class="cseg" role="group" aria-label="Soort"><button type="button" data-gc="alle">Alles</button><button type="button" data-gc="boss">Combat</button><button type="button" data-gc="skill">Skills</button><button type="button" data-gc="maak">Verwerken</button></div>
+      <input type="search" id="gq" placeholder="Zoek methode…" aria-label="Zoek methode">
     </div>
-    <div class="status">
-      <span class="dot" id="dot"></span><span id="stat">Laden…</span>
-      <button id="refresh" type="button">Ververs nu</button>
-    </div>
+    <div id="cgeld"></div>
   </div>
 
-  <nav class="tabs" role="tablist" aria-label="Onderdeel">
-    <button type="button" role="tab" data-tab="flips">GE-flips</button>
-    <button type="button" role="tab" data-tab="skills">Skills</button>
-    <button type="button" role="tab" data-tab="bosses">Bosses</button>
-  </nav>
+  <div id="tab-gear" hidden></div>
 
-  <div id="tab-flips">
+  <div id="tab-flips" hidden>
+  <div class="top">
+    <div><h1>Grand Exchange</h1><p class="sub">Live marges na 2% belasting. Prijzen van de OSRS Wiki, elke minuut ververst.</p></div>
+    <div class="status"><span class="dot" id="dot"></span><span id="stat">Laden…</span><button id="refresh" type="button">Ververs nu</button></div>
+  </div>
   <section class="panel plan" aria-labelledby="pt">
     <h2 id="pt">Nu kopen</h2>
     <p class="sub" id="psub">Koopplan voor je bank en GE-slots.</p>
@@ -96,11 +99,13 @@
 
   <div id="tab-skills" hidden>
     <div class="seg skpick" role="group" aria-label="Kies een skill">
+      <button type="button" data-sk="alle">Alles</button>
       <button type="button" data-sk="smithing">Smithing</button>
       <button type="button" data-sk="farming">Farming</button>
       <button type="button" data-sk="slayer">Slayer</button>
     </div>
-    <div id="sk-smithing">
+    <div id="sk-alle"></div>
+    <div id="sk-smithing" hidden>
     <section class="panel plan" aria-labelledby="st">
       <h2 id="st">Smithing: je route</h2>
       <p class="sub" id="ssub">Route op basis van live GE-prijzen.</p>
@@ -584,6 +589,10 @@
   </div>
 
   <div id="tab-bosses" hidden>
+    <h1>Bosses</h1>
+    <p class="cdim">Winst per uur volgens de OSRS Wiki. Tik op een boss voor je gear en tips.</p>
+    <div id="cbazen"></div>
+    <div id="hespori-deel"></div>
     <div class="bosshead" id="boss-hespori">
       <img src="https://oldschool.runescape.wiki/images/Hespori_icon.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
       <div><h2>Hespori</h2><span>Farming-boss in de Farming Guild · combat 284 · 300 levenspunten</span></div>
@@ -661,5 +670,6 @@
 <script src="farming.js"></script>
 <script src="monsters-data.js"></script>
 <script src="monsters.js"></script>
+<script src="coach.js"></script>
 </body>
 </html>

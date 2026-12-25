@@ -40,6 +40,7 @@ function herbYield(low, high, lvl, lives) {
   return lives / (1 - save);
 }
 
+let KRUID = ""; // beste herb van dit moment, ook voor het overzicht
 function farming() {
   if (!mapping) return;
   const lvl = Math.max(1, Math.min(99, Math.round(num(F.lvl)) || 70));
@@ -66,6 +67,7 @@ function farming() {
   const n = Math.max(1, Math.min(10, Math.round(num(F.patches)) || 1));
   const can = rows.filter(r => r.ok && r.profit != null).sort((a, b) => b.profit - a.profit);
   const best = can[0];
+  KRUID = best ? best.name : "";
   $("fbest").innerHTML = best
     ? `Beste herb op level ${lvl}: <b>${esc(best.name)}</b>, ongeveer <b>${short(best.profit)} gp</b> per patch` + (n > 1 ? `, dus ${short(best.profit * n)} gp per run van ${n} patches.` : ".")
     : "Nog geen herbs met prijsdata op dit level.";
@@ -90,9 +92,9 @@ syncF();
 // Keuze Smithing / Farming binnen de Skills-tab
 const showSkill = s => {
   for (const b of document.querySelectorAll("[data-sk]")) b.setAttribute("aria-pressed", b.dataset.sk === s);
-  for (const k of ["smithing", "farming", "slayer"]) $("sk-" + k).hidden = s !== k;
-  try { localStorage.setItem("geskillpick", s); } catch (e) {}
-  if (!$("tab-skills").hidden && location.hash !== "#" + s) history.replaceState(null, "", "#" + s);
+  for (const k of ["alle", "smithing", "farming", "slayer"]) $("sk-" + k).hidden = s !== k;
+  const h = s === "alle" ? "#skills" : "#" + s;
+  if (!$("tab-skills").hidden && location.hash !== h) history.replaceState(null, "", h);
 };
 for (const b of document.querySelectorAll("[data-sk]")) b.addEventListener("click", () => showSkill(b.dataset.sk));
 // Onderdelen binnen een skill (bijv. Slayer: teller, monsters, masters); de laatste keuze blijft bewaard
@@ -112,8 +114,9 @@ for (const nav of document.querySelectorAll("[data-subnav]")) {
   });
   show(btns.some(b => b.dataset.sub === SUB[skill]) ? SUB[skill] : btns[0].dataset.sub);
 }
-showSkill(["#farming", "#smithing", "#slayer"].includes(location.hash) ? location.hash.slice(1) : (localStorage.getItem("geskillpick") || "smithing"));
-addEventListener("hashchange", () => { if (["#farming", "#smithing", "#slayer"].includes(location.hash)) showSkill(location.hash.slice(1)); });
+const SKILL_HASH = {"#skills": "alle", "#farming": "farming", "#smithing": "smithing", "#slayer": "slayer"};
+showSkill(SKILL_HASH[location.hash] || "alle");
+addEventListener("hashchange", () => { if (SKILL_HASH[location.hash]) showSkill(SKILL_HASH[location.hash]); });
 
 /* ---------- Tree run ---------- */
 // Bron: OSRS Wiki. [naam, seed, sapling, level, plant-xp, check-xp, groeitijd, betaling (aantal, item, tekst)]
@@ -152,6 +155,7 @@ function treeRows(list, lvl) {
   });
 }
 
+let BOOM = {xp: 0, kost: 0}; // samenvatting voor het overzicht
 function treeRun() {
   if (!mapping) return;
   const lvl = Math.max(1, Math.min(99, Math.round(num(F.lvl)) || 70));
@@ -161,6 +165,7 @@ function treeRun() {
   const pick = rows => rows.filter(r => r.ok && r.cost != null).sort((a, b) => b.xp - a.xp)[0] || null;
   const bt = pick(tr), bf = pick(fr);
   const runXp = (bt ? bt.xp * nT : 0) + (bf ? bf.xp * nF : 0), runCost = (bt ? bt.cost * nT : 0) + (bf ? bf.cost * nF : 0);
+  BOOM = {xp: runXp, kost: runCost};
   $("tkpis").innerHTML = [
     [bt ? esc(bt.name) : "–", bt ? `beste boom op ${lvl} (${gp(bt.xp)} xp per stuk)` : "geen boom op dit level"],
     [bf ? esc(bf.name) : "–", bf ? `beste fruitboom (${gp(bf.xp)} xp per stuk)` : "geen fruitboom op dit level"],
