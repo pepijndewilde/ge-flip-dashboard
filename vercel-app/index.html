@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
+<script>try{document.documentElement.dataset.thema=JSON.parse(localStorage.getItem("cothema"))||(matchMedia("(prefers-color-scheme:dark)").matches?"donker":"licht")}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="OSRS">
@@ -18,7 +19,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="chead"><div id="cwie"></div><nav aria-label="Onderdelen"><a href="#home" data-tab="home">Overzicht</a><a href="#geld" data-tab="geld">Geld</a><a href="#skills" data-tab="skills">Skills</a><a href="#bosses" data-tab="bosses">Bosses</a><a href="#gear" data-tab="gear">Gear</a><a href="#flips" data-tab="flips">GE</a></nav></header>
+<header class="chead"><div id="cwie"></div><button type="button" id="cthema"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button><nav aria-label="Onderdelen"><a href="#home" data-tab="home"><img src="https://oldschool.runescape.wiki/images/World_map_icon.png" alt="">Overzicht</a><a href="#geld" data-tab="geld"><img src="https://oldschool.runescape.wiki/images/Coins_10000.png" alt="">Geld</a><a href="#skills" data-tab="skills"><img src="https://oldschool.runescape.wiki/images/Stats_icon.png" alt="">Skills</a><a href="#bosses" data-tab="bosses"><img src="https://oldschool.runescape.wiki/images/Combat_icon.png" alt="">Bosses</a><a href="#gear" data-tab="gear"><img src="https://oldschool.runescape.wiki/images/Worn_Equipment.png" alt="">Gear</a><a href="#flips" data-tab="flips"><img src="https://oldschool.runescape.wiki/images/thumb/Grand_Exchange_logo.png/60px-Grand_Exchange_logo.png" alt="">GE</a></nav></header>
 <main class="band">
   <div id="tab-home"></div>
 
@@ -46,7 +47,7 @@
     <div class="cards" id="cards"><div class="empty">Prijzen ophalen…</div></div>
     <div class="sum" id="psum"></div>
     <ol class="steps">
-      <li>Zet een <b>koopbod</b> op de gele prijs voor het aangegeven aantal.</li>
+      <li>Zet een <b>koopbod</b> op de blauwe prijs voor het aangegeven aantal.</li>
       <li>Zodra het (deels) gekocht is: zet direct een <b>verkoopbod</b> op de groene prijs.</li>
       <li>Na 10 à 15 minuten nog niet gevuld? Verhoog je bod met 1 gp, of ververs en kies opnieuw.</li>
       <li>Koop nooit met een hoog bod om het meteen binnen te hebben: dan betaal je de verkoopprijs en is je winst weg.</li>
@@ -590,8 +591,9 @@
 
   <div id="tab-bosses" hidden>
     <h1>Bosses</h1>
-    <p class="cdim">Winst per uur volgens de OSRS Wiki. Tik op een boss voor je gear en tips.</p>
+    <p class="cdim">Winst per uur volgens de OSRS Wiki. Tik op een boss voor de volledige uitleg.</p>
     <div id="cbazen"></div>
+    <div id="baas"></div>
     <div id="hespori-deel"></div>
     <div class="bosshead" id="boss-hespori">
       <img src="https://oldschool.runescape.wiki/images/Hespori_icon.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
@@ -670,6 +672,8 @@
 <script src="farming.js"></script>
 <script src="monsters-data.js"></script>
 <script src="monsters.js"></script>
+<script src="boss-data.js"></script>
+<script src="bosses.js"></script>
 <script src="coach.js"></script>
 </body>
 </html>
