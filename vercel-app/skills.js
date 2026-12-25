@@ -191,10 +191,11 @@ $("sform").addEventListener("submit", e => e.preventDefault());
 // Onderdelen; de hash in de adresbalk is de bron, zodat links en de terugknop werken
 const TABS = ["home", "geld", "skills", "bosses", "gear", "flips"];
 const TAB_HASH = {"#farming": "skills", "#smithing": "skills", "#slayer": "skills", "#hespori": "bosses"};
-const tabFromHash = () => TAB_HASH[location.hash] || (TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home");
+const tabFromHash = () => location.hash.startsWith("#boss-") ? "bosses" : TAB_HASH[location.hash] || (TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home");
 const showTab = t => {
   for (const a of document.querySelectorAll("[data-tab]")) { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); }
   for (const id of TABS) $("tab-" + id).hidden = t !== id;
+  $("tab-bosses").classList.toggle("een", location.hash.startsWith("#boss-")); // één boss of de hele lijst
 };
 const naarHash = () => { showTab(tabFromHash()); if (location.hash === "#hespori") $("hespori-deel").scrollIntoView(); else scrollTo(0, 0); };
 showTab(tabFromHash());
