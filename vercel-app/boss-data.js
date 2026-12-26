@@ -11,6 +11,7 @@ const KAR = "Cooked_karambwan", TRI = "Trident_of_the_Seas_%28full%29";
 
 const GIDS = {
   vorkath: {
+    met: ["Solo", "Je vecht altijd alleen, in je eigen kamer."],
     hp: 750, max: "120 (de bom)", zwak: "Stab en ranged", bid: ["magic", "Protect from Magic"],
     kort: "Vorkath doet steeds zes gewone aanvallen en dan één speciale. De twee speciale aanvallen wisselen elkaar af, dus je weet altijd wat er komt.",
     reis: ["Teleporteer naar <b>Rellekka</b>, bijvoorbeeld via je huis.", "Loop naar de haven en praat met <b>Torfinn</b> op de derde steiger rechts.", "Hij vaart je naar Ungael. Vorkath ligt daar te slapen."],
@@ -30,6 +31,7 @@ const GIDS = {
     drops: [["Superior dragon bones", "2", "altijd"], ["Blue dragonhide", "2", "altijd"], ["Dragon bolts (unf)", "50 tot 100", "1 op 19"], ["Rune kiteshield", "2 of 3", "1 op 30"], ["Skeletal visage", "1", "1 op 5.000"]]
   },
   zulrah: {
+    met: ["Solo", "Je vecht altijd alleen, in je eigen kamer."],
     hp: 500, max: "41", zwak: "Hangt af van de kleur", bid: ["missiles", "Wissel per kleur"],
     kort: "Zulrah duikt steeds onder en komt terug in een andere kleur en op een andere plek. Dat gaat altijd in één van vier vaste volgordes. Ken je de volgorde, dan weet je alles vooraf.",
     reis: ["Snelst: een <b>Zul-andra teleport</b>. Die zet je naast de steiger.", "Goedkoper: fairy ring <b>BJS</b>. Daar heb je 76 Agility voor nodig, een boost mag.", "Stap in de boot naast de priestess. Die brengt je naar Zulrah."],
@@ -50,6 +52,7 @@ const GIDS = {
     drops: [["Zulrah's scales", "100 tot 299", "altijd"], ["Zul-andra teleport", "4", "1 op 17"], ["Tanzanite fang", "1", "1 op 1.024"], ["Magic fang", "1", "1 op 1.024"], ["Serpentine visage", "1", "1 op 1.024"], ["Uncut onyx", "1", "1 op 1.024"]]
   },
   moons: {
+    met: ["Solo", "Er kunnen anderen in dezelfde kamer staan, maar ieder doet zijn eigen gevecht. Samen gaat het dus niet sneller."],
     hp: "3 keer 500", max: "32 per serie", zwak: "Per maan anders", bid: [null, "Prayer blokkeert niets"],
     kort: "Je doodt drie manen en opent dan één kist. Eten en potions maak je daar gratis. Bidden tegen schade werkt niet: het draait om op de juiste plek staan.",
     reis: ["Neem de <b>quetzal</b> naar Cam Torum en loop daarbinnen helemaal naar het noorden.", "Of gebruik een <b>calcified moth</b>. Die zet je bij de ingang.", "Ga naar binnen in <b>Neypotzli</b>. Vanuit de eerste zaal lopen gangen naar elke maan."],
@@ -70,6 +73,7 @@ const GIDS = {
     drops: [["Blood Moon tassets", "1", "1 op 224"], ["Dual macuahuitl", "1", "1 op 224"], ["Blood Moon chestplate", "1", "1 op 224"], ["Blue Moon tassets", "1", "1 op 224"], ["Eclipse Moon tassets", "1", "1 op 224"]], dropNote: "Deze kans geldt als je alle drie de manen hebt gedood voordat je de kist opent."
   },
   kraken: {
+    met: ["Solo", "Je doet hem alleen. Is de kamer bezet, wissel dan van wereld of betaal 25.000 gp voor je eigen kamer."],
     hp: 255, max: "28", zwak: "Magic", bid: [null, "Prayer blokkeert niets"],
     kort: "De rustigste boss van je lijst. Je maakt hem wakker, valt aan met je trident en eet af en toe. Je hebt wel een cave kraken-taak nodig.",
     reis: ["Fairy ring <b>AKQ</b>.", "Loop naar het westen en ga <b>Kraken Cove</b> in.", "Loop in de grot naar het westen. De boss zit helemaal achterin.", "Is het druk? Voor 25.000 gp krijg je een eigen kamer."],
@@ -85,6 +89,7 @@ const GIDS = {
     drops: [["Trident of the Seas (full)", "1", "1 op 512"], ["Kraken tentacle", "1", "1 op 400"], ["Death rune", "150", "1 op 13"], ["Battlestaff", "10", "1 op 32"], ["Blood rune", "60", "1 op 13"]]
   },
   barrows: {
+    met: ["Solo", "De broers die jij oproept zijn voor jou. Iedereen opent zijn eigen kist."],
     hp: "6 keer 100", max: "57 (Dharok)", zwak: "Magic, vooral wind-spells", bid: ["melee", "Wissel per broer"],
     kort: "Je graaft zes graven open, doodt de zes broers en zoekt dan in de tunnels de kist. Eén graf is leeg: daar zit de ingang naar de tunnels.",
     reis: ["Snelst: een <b>Barrows teleport</b>. Die zet je bij de graven.", "Met Shades of Mort'ton klaar: de gratis minigame-teleport en dan naar het oosten lopen.", "Ga op een heuvel staan en gebruik je <b>spade</b>."],
@@ -105,6 +110,7 @@ const GIDS = {
     drops: [["Dharok's greataxe", "1", "1 op 350"], ["Ahrim's robeskirt", "1", "1 op 350"], ["Ahrim's robetop", "1", "1 op 350"], ["Death rune", "70 tot 83", "per rol 1 op 8"], ["Blood rune", "37 tot 43", "per rol 1 op 8"]], dropNote: "Met alle zes broers dood heb je ongeveer 1 op 15 kans op een Barrows-item per kist."
   },
   graardor: {
+    met: ["Groep", "Ga met 2 tot 5 spelers. Solo kan ook, maar is met jouw gear zwaar en langzaam. In een groep krijgt de speler met de meeste schade de drop, tenzij jullie afspreken om te delen."],
     hp: 255, max: "60", zwak: "Stab, slash en crush even goed", bid: ["melee", "Protect from Melee"],
     kort: "Hij slaat heel hard en heeft drie sergeants bij zich. Alleen is dit voor jouw gear zwaar: ga de eerste keren met een groepje.",
     reis: ["Teleporteer naar <b>Trollheim</b> en loop naar het noorden, naar de God Wars Dungeon.", "De eerste keer heb je een <b>rope</b> nodig om naar beneden te gaan.", "Sla met je <b>hammer</b> op de grote deur van Bandos. Je hebt 70 Strength nodig, een boost telt niet.", "Dood 40 volgers van Bandos, bijvoorbeeld goblins. Dan mag je naar binnen."],
@@ -123,6 +129,7 @@ const GIDS = {
     drops: [["Bandos chestplate", "1", "1 op 381"], ["Bandos tassets", "1", "1 op 381"], ["Bandos hilt", "1", "1 op 508"], ["Bandos boots", "1", "1 op 381"], ["Snapdragon seed", "1", "1 op 16"]]
   },
   cerberus: {
+    met: ["Solo", "Je doet haar alleen, op je eigen slayer-taak. Is de kamer bezet, kies dan een andere kamer of wereld."],
     hp: 600, max: "30 (zielen)", zwak: "Crush", bid: ["magic", "Protect from Magic"],
     kort: "Ze valt aan met alle drie de stijlen. Het gevecht wordt pas moeilijk onder de 400 hitpoints: dan roept ze drie zielen op. Daar moet je per ziel je prayer wisselen.",
     reis: ["Teleporteer naar <b>Falador</b> en ga naar Taverley Dungeon.", "Loop via de shortcut naar de hellhounds. Voor de pijp heb je 70 Agility nodig, een boost mag. Een <b>dusty key</b> kan ook.", "Kruip door de opening bij de hellhounds. Een <b>key master teleport</b> zet je daar direct neer.", "Je hebt een hellhound-taak nodig."],
@@ -141,6 +148,7 @@ const GIDS = {
     drops: [["Primordial crystal", "1", "1 op 520"], ["Pegasian crystal", "1", "1 op 520"], ["Eternal crystal", "1", "1 op 520"], ["Smouldering stone", "1", "1 op 520"], ["Key master teleport", "7", "1 op 65"]]
   },
   hydra: {
+    met: ["Solo", "Je vecht altijd alleen, in je eigen kamer."],
     hp: 1100, max: "55 (laatste fase)", zwak: "Ranged", bid: ["missiles", "Wissel na 3 aanvallen"],
     kort: "Vier fases van elk een kwart van zijn hitpoints. In de eerste drie moet je hem eerst over de juiste gekleurde vent lokken. Anders doe je maar een kwart van je schade.",
     reis: ["Teleporteer naar <b>Mount Karuulm</b>, bijvoorbeeld met Rada's blessing.", "Ga de dungeon in. Draag <b>boots of stone</b>, tenzij je de Elite Kourend Diary hebt.", "Loop naar het noorden en dan naar het oosten, langs de gewone hydras.", "Je hebt een hydra-taak nodig."],

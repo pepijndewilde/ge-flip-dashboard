@@ -57,9 +57,9 @@ function tekenBaas() {
   const feit = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   $("baas").innerHTML = `<a class="terug" href="#bosses">Alle bosses</a>
   <header class="bkop"><div><h1>${b.naam}</h1><p>${g.kort}</p>${label(b)}</div>${groot(b.img)}</header>
-  <dl class="bfeit">${feit("Winst per uur", b.gp ? short(b.gp) + " gp" : "–")}${feit("Jouw kills", gp(b.n))}${feit("Hitpoints", g.hp)}${feit("Hoogste klap", g.max)}${feit("Zwak tegen", g.zwak)}${feit("Prayer", g.bid[1])}</dl>
+  <dl class="bfeit">${feit("Solo of groep", g.met[0])}${feit("Winst per uur", b.gp ? short(b.gp) + " gp" : "–")}${feit("Jouw kills", gp(b.n))}${feit("Hitpoints", g.hp)}${feit("Hoogste klap", g.max)}${feit("Zwak tegen", g.zwak)}${feit("Prayer", g.bid[1])}</dl>
   <div class="bspring">${[["b-voor", "Voorbereiden"], ["b-aanval", "Aanvallen"], g.extra && ["b-extra", {zulrah: "Volgordes", cerberus: "Schema", barrows: "Puzzel"}[g.extra]], ["b-gevecht", "Het gevecht"], ["b-drops", "Drops"]].filter(Boolean).map(([i, t]) => `<button type="button" data-spring="${i}">${t}</button>`).join("")}</div>
-  <div class="ctwee gelijk" id="b-voor"><section><h2>Wat heb je nodig?</h2>${eisBlok(b)}</section><section><h2>Zo kom je er</h2>${stappen(g.reis)}</section></div>
+  <div class="ctwee gelijk" id="b-voor"><section><h2>Wat heb je nodig?</h2>${eisBlok(b)}<h2 class="bruim">Solo of groep?</h2><p><b>${g.met[0]}.</b> ${g.met[1]}</p></section><section><h2>Zo kom je er</h2>${stappen(g.reis)}</section></div>
   <div class="ctwee gelijk"><section><h2>Je inventory</h2>${invBlok(g.inv)}</section>
   <section><h2>Je gear</h2>${gearBlok(g.kit, b.eis.Slayer)}${g.kit2 ? `<h3>Om te wisselen</h3>${gearBlok(g.kit2, b.eis.Slayer)}` : ""}<p>${g.kitNote}</p><h2 class="bruim">Vlak voor je begint</h2>${stappen(g.klaar)}</section></div>
   <section id="b-aanval"><h2>Aanvallen: wat zie je en wat doe je?</h2><div class="baanval">${g.aanval.map(a => `<article>${groot(a.i)}<div><h3>${a.n}</h3><p>${a.z}</p><p class="doe">${a.d}</p><p class="bonder">${bid(a.p)}<span>Schade: ${a.s}</span></p></div></article>`).join("")}</div></section>

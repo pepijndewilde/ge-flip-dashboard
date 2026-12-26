@@ -179,7 +179,7 @@ const label = b => `<span class="cst ${b.st}">${esc(b.txt)}</span>`;
 function tekenBazen(vol) {
   const l = bazen(), max = Math.max(1, ...l.map(b => b.gp || 0));
   const balk = b => `<span class="cbalk"><span aria-hidden="true"><i style="width:${Math.round((b.gp || 0) / max * 100)}%"></i></span><b>${b.gp ? short(b.gp) : "–"}</b></span>`;
-  const rij = b => `${plaatje(b.img, "cbaas")}<span class="cbn"><b>${b.naam}</b><small>${b.n ? gp(b.n) + (b.id === "barrows" || b.id === "moons" ? (b.n === 1 ? " kist" : " kisten") : b.n === 1 ? " kill" : " kills") : "nog geen kills op de hiscores"}</small></span>${balk(b)}${label(b)}`;
+  const rij = b => `${plaatje(b.img, "cbaas")}<span class="cbn"><b>${b.naam}</b> <span class="cmet${GIDS[b.id].met[0] === "Groep" ? " groep" : ""}">${GIDS[b.id].met[0]}</span><small>${b.n ? gp(b.n) + (b.id === "barrows" || b.id === "moons" ? (b.n === 1 ? " kist" : " kisten") : b.n === 1 ? " kill" : " kills") : "nog geen kills op de hiscores"}</small></span>${balk(b)}${label(b)}`;
   const lijst = vol ? l : [...l.filter(b => b.st === "kan"), ...l.filter(b => b.st !== "kan")].slice(0, 6);
   return `<div class="cbazen">${lijst.map(b => `<a class="cbr" href="#boss-${b.id}">${rij(b)}</a>`).join("")}</div>`;
 }
