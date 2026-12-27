@@ -40,6 +40,7 @@ function herbYield(low, high, lvl, lives) {
   return lives / (1 - save);
 }
 
+let KRUID = ""; // beste herb van dit moment, ook voor het overzicht
 function farming() {
   if (!mapping) return;
   const lvl = Math.max(1, Math.min(99, Math.round(num(F.lvl)) || 70));
@@ -66,6 +67,7 @@ function farming() {
   const n = Math.max(1, Math.min(10, Math.round(num(F.patches)) || 1));
   const can = rows.filter(r => r.ok && r.profit != null).sort((a, b) => b.profit - a.profit);
   const best = can[0];
+  KRUID = best ? best.name : "";
   $("fbest").innerHTML = best
     ? `Beste herb op level ${lvl}: <b>${esc(best.name)}</b>, ongeveer <b>${short(best.profit)} gp</b> per patch` + (n > 1 ? `, dus ${short(best.profit * n)} gp per run van ${n} patches.` : ".")
     : "Nog geen herbs met prijsdata op dit level.";
@@ -90,9 +92,9 @@ syncF();
 // Keuze Smithing / Farming binnen de Skills-tab
 const showSkill = s => {
   for (const b of document.querySelectorAll("[data-sk]")) b.setAttribute("aria-pressed", b.dataset.sk === s);
-  for (const k of ["smithing", "farming", "slayer"]) $("sk-" + k).hidden = s !== k;
-  try { localStorage.setItem("geskillpick", s); } catch (e) {}
-  if (!$("tab-skills").hidden && location.hash !== "#" + s) history.replaceState(null, "", "#" + s);
+  for (const k of ["alle", "smithing", "farming", "slayer"]) $("sk-" + k).hidden = s !== k;
+  const h = s === "alle" ? "#skills" : "#" + s;
+  if (!$("tab-skills").hidden && location.hash !== h) history.replaceState(null, "", h);
 };
 for (const b of document.querySelectorAll("[data-sk]")) b.addEventListener("click", () => showSkill(b.dataset.sk));
 // Onderdelen binnen een skill (bijv. Slayer: teller, monsters, masters); de laatste keuze blijft bewaard
@@ -112,8 +114,9 @@ for (const nav of document.querySelectorAll("[data-subnav]")) {
   });
   show(btns.some(b => b.dataset.sub === SUB[skill]) ? SUB[skill] : btns[0].dataset.sub);
 }
-showSkill(["#farming", "#smithing", "#slayer"].includes(location.hash) ? location.hash.slice(1) : (localStorage.getItem("geskillpick") || "smithing"));
-addEventListener("hashchange", () => { if (["#farming", "#smithing", "#slayer"].includes(location.hash)) showSkill(location.hash.slice(1)); });
+const SKILL_HASH = {"#skills": "alle", "#farming": "farming", "#smithing": "smithing", "#slayer": "slayer"};
+showSkill(SKILL_HASH[location.hash] || "alle");
+addEventListener("hashchange", () => { if (SKILL_HASH[location.hash]) showSkill(SKILL_HASH[location.hash]); });
 
 /* ---------- Tree run ---------- */
 // Bron: OSRS Wiki. [naam, seed, sapling, level, plant-xp, check-xp, groeitijd, betaling (aantal, item, tekst)]
@@ -152,6 +155,7 @@ function treeRows(list, lvl) {
   });
 }
 
+let BOOM = {xp: 0, kost: 0}; // samenvatting voor het overzicht
 function treeRun() {
   if (!mapping) return;
   const lvl = Math.max(1, Math.min(99, Math.round(num(F.lvl)) || 70));
@@ -161,6 +165,7 @@ function treeRun() {
   const pick = rows => rows.filter(r => r.ok && r.cost != null).sort((a, b) => b.xp - a.xp)[0] || null;
   const bt = pick(tr), bf = pick(fr);
   const runXp = (bt ? bt.xp * nT : 0) + (bf ? bf.xp * nF : 0), runCost = (bt ? bt.cost * nT : 0) + (bf ? bf.cost * nF : 0);
+  BOOM = {xp: runXp, kost: runCost};
   $("tkpis").innerHTML = [
     [bt ? esc(bt.name) : "–", bt ? `beste boom op ${lvl} (${gp(bt.xp)} xp per stuk)` : "geen boom op dit level"],
     [bf ? esc(bf.name) : "–", bf ? `beste fruitboom (${gp(bf.xp)} xp per stuk)` : "geen fruitboom op dit level"],
@@ -203,7 +208,7 @@ async function checkMapVersion() {
   } catch (e) {}
 }
 function drawMap(box) {
-  const x = +box.dataset.x, y = +box.dataset.y, mid = +(box.dataset.m || 0), pl = +(box.dataset.p || 0), s = 2 ** MAPZ;
+  const x = +box.dataset.x, y = +box.dataset.y, mid = +(box.dataset.m || 0), s = 2 ** MAPZ;
   const W = box.clientWidth || 320, H = box.clientHeight || 240;
   // Pixelpositie op de wereldkaart (noord = boven); midden van het vakje
   const px = (x + 0.5) * s, py = -(y + 0.5) * s;
@@ -212,14 +217,15 @@ function drawMap(box) {
   const ty0 = Math.floor(top / TILE), ty1 = Math.floor((top + H) / TILE);
   let html = "";
   for (let tx = tx0; tx <= tx1; tx++) for (let ty = ty0; ty <= ty1; ty++) {
-    const src = `https://maps.runescape.wiki/osrs/versions/${MAPVER}/tiles/rendered/${mid}/${MAPZ}/${pl}_${tx}_${-ty - 1}.png`;
+    const src = `https://maps.runescape.wiki/osrs/versions/${MAPVER}/tiles/rendered/${mid}/${MAPZ}/${+(box.dataset.p || 0)}_${tx}_${-ty - 1}.png`;
     html += `<img src="${src}" alt="" style="left:${tx * TILE - left}px;top:${ty * TILE - top}px" onerror="this.style.visibility='hidden'">`;
   }
   box.innerHTML = html + `<span class="pin" style="left:${W / 2}px;top:${H / 2}px"></span>`;
 }
-function wireMap(a) {
+function bindMap(a) {
   const m = a.getAttribute("href").match(/#\d+\/(-?\d+)\/(\d+)\/(\d+)\/(\d+)/);
-  if (!m) return;
+  if (!m || a.dataset.bound) return; // twee keer koppelen = open en meteen weer dicht
+  a.dataset.bound = 1;
   a.removeAttribute("target"); a.setAttribute("role", "button"); a.setAttribute("aria-expanded", "false");
   a.addEventListener("click", e => {
     e.preventDefault();
@@ -234,21 +240,42 @@ function wireMap(a) {
     wrap.scrollIntoView({block: "nearest", behavior: "smooth"});
   });
 }
-for (const a of document.querySelectorAll(".maplink")) wireMap(a);
+for (const a of document.querySelectorAll(".maplink")) bindMap(a);
 
 /* ---------- Slayer: bloodvelds ---------- */
+// Vinkjes: elk vakje met data-sl. Hetzelfde vakje in meerdere kaarten gaat samen aan en uit.
 let SLP = {};
 try { SLP = JSON.parse(localStorage.getItem("geslayerpack") || "{}"); } catch (e) {}
-const slBoxes = [...document.querySelectorAll("[data-sl]")];
-for (const c of slBoxes) {
-  c.checked = !!SLP[c.dataset.sl];
-  c.addEventListener("change", () => { SLP[c.dataset.sl] = c.checked; try { localStorage.setItem("geslayerpack", JSON.stringify(SLP)); } catch (e) {} });
-}
-$("slreset").addEventListener("click", () => { SLP = {}; for (const c of slBoxes) c.checked = false; try { localStorage.removeItem("geslayerpack"); } catch (e) {} });
+const syncSl = () => { for (const c of document.querySelectorAll("[data-sl]")) c.checked = !!SLP[c.dataset.sl]; };
+const saveSl = () => { syncSl(); try { localStorage.setItem("geslayerpack", JSON.stringify(SLP)); } catch (e) {} };
+document.addEventListener("change", e => {
+  const c = e.target;
+  if (!c.matches?.("[data-sl]")) return;
+  if (c.checked) SLP[c.dataset.sl] = true; else delete SLP[c.dataset.sl];
+  saveSl();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest?.(".slreset");
+  if (!b) return;
+  for (const c of b.closest(".mon").querySelectorAll("[data-sl]")) delete SLP[c.dataset.sl];
+  saveSl();
+});
+syncSl();
 function slayer() {
   if (!mapping) return;
   const p = fBuy(fFind("Prayer potion(4)"));
-  $("slpp").textContent = p ? gp(p) + " gp" : "–";
+  for (const e of document.querySelectorAll(".slpp")) e.textContent = p ? gp(p) + " gp" : "–";
+  // Ice Burst: 4 water, 4 chaos en 2 death runes per keer
+  const r = ["Water rune", "Chaos rune", "Death rune"].map(n => fBuy(fFind(n)));
+  const burst = r.every(Boolean) ? gp(4 * r[0] + 4 * r[1] + 2 * r[2]) + " gp" : "–";
+  for (const e of document.querySelectorAll(".iceb")) e.textContent = burst;
+  // Ice Barrage: 6 water, 4 death en 2 blood runes per keer
+  const bl = fBuy(fFind("Blood rune"));
+  const barr = r[0] && r[2] && bl ? gp(6 * r[0] + 4 * r[2] + 2 * bl) + " gp" : "–";
+  for (const e of document.querySelectorAll(".ibar")) e.textContent = barr;
+  for (const e of document.querySelectorAll("[data-gp]")) { const v = fBuy(fFind(e.dataset.gp)); e.textContent = v ? gp(v) + " gp" : "–"; }
+  // Drops: wat je ervoor krijgt op de GE, na belasting
+  for (const e of document.querySelectorAll("[data-gs]")) { const v = fSell(fFind(e.dataset.gs)); e.textContent = v ? gp(v) + " gp" : "–"; }
 }
 
 // Taken op rij: welke taak ben je en wanneer komt de volgende bonus

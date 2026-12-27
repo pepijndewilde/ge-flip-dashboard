@@ -3,47 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1d1812">
+<meta name="theme-color" content="#ffffff">
+<script>try{document.documentElement.dataset.thema=JSON.parse(localStorage.getItem("cothema"))||(matchMedia("(prefers-color-scheme:dark)").matches?"donker":"licht")}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="OSRS">
-<title>OSRS dashboard</title>
-<meta name="claude:search" content="OSRS dashboard: live flip-scanner voor de Grand Exchange van Old School RuneScape, met een Skills-tab voor goedkope Smithing-routes en Farming (herb runs, avantoe-contract) en Slayer (alle taken, monsters en masters) en een Bosses-tab (Hespori) met wat je nodig hebt en de live dropwaarde. Haalt prijzen op via de OSRS Wiki prices API en rangschikt items op marge na 2% GE-belasting, volume en inkooplimiet. Filters voor F2P of members, bank, volume en ROI, in een donkere steenbruine interface.">
+<title>OSRS-coach</title>
+<meta name="description" content="Dagelijkse hulp voor Old School RuneScape: wat je nu het beste kunt doen met jouw levels, geld verdienen, skills, bosses, gear en live Grand Exchange-flips.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" sizes="48x48">
 <link rel="icon" href="icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="chead"><div id="cwie"></div><button type="button" id="cthema"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button><nav aria-label="Onderdelen"><a href="#home" data-tab="home"><img src="https://oldschool.runescape.wiki/images/World_map_icon.png" alt="">Overzicht</a><a href="#geld" data-tab="geld"><img src="https://oldschool.runescape.wiki/images/Coins_10000.png" alt="">Geld</a><a href="#skills" data-tab="skills"><img src="https://oldschool.runescape.wiki/images/Stats_icon.png" alt="">Skills</a><a href="#bosses" data-tab="bosses"><img src="https://oldschool.runescape.wiki/images/Combat_icon.png" alt="">Bosses</a><a href="#gear" data-tab="gear"><img src="https://oldschool.runescape.wiki/images/Worn_Equipment.png" alt="">Gear</a><a href="#flips" data-tab="flips"><img src="https://oldschool.runescape.wiki/images/thumb/Grand_Exchange_logo.png/60px-Grand_Exchange_logo.png" alt="">GE</a></nav></header>
 <main class="band">
-  <div class="top">
-    <div>
-      <h1><img class="logo" src="icon-192.png" alt="" width="56" height="56">OSRS dashboard</h1>
-      <p class="sub">Live marges van de Grand Exchange, na 2% belasting. Prijzen van de OSRS Wiki, elke minuut ververst.</p>
+  <div id="tab-home"></div>
+
+  <div id="tab-geld" hidden>
+    <h1>Geld verdienen</h1>
+    <p class="cdim">Alle methodes van de OSRS Wiki, naast jouw levels gelegd. Je quests, gear en de Wilderness tellen niet mee: tik op een methode en check de gids.</p>
+    <div class="cfilter">
+      <div class="cseg" role="group" aria-label="Wat kun je al"><button type="button" data-kan="kan">Levels genoeg <i></i></button><button type="button" data-kan="bijna">Bijna <i></i></button><button type="button" data-kan="later">Later <i></i></button></div>
+      <div class="cseg" role="group" aria-label="Soort"><button type="button" data-gc="alle">Alles</button><button type="button" data-gc="boss">Combat</button><button type="button" data-gc="skill">Skills</button><button type="button" data-gc="maak">Verwerken</button></div>
+      <input type="search" id="gq" placeholder="Zoek methode…" aria-label="Zoek methode">
     </div>
-    <div class="status">
-      <span class="dot" id="dot"></span><span id="stat">Laden…</span>
-      <button id="refresh" type="button">Ververs nu</button>
-    </div>
+    <div id="cgeld"></div>
   </div>
 
-  <nav class="tabs" role="tablist" aria-label="Onderdeel">
-    <button type="button" role="tab" data-tab="flips">GE-flips</button>
-    <button type="button" role="tab" data-tab="skills">Skills</button>
-    <button type="button" role="tab" data-tab="bosses">Bosses</button>
-  </nav>
+  <div id="tab-gear" hidden></div>
 
-  <div id="tab-flips">
+  <div id="tab-flips" hidden>
+  <div class="top">
+    <div><h1>Grand Exchange</h1><p class="sub">Live marges na 2% belasting. Prijzen van de OSRS Wiki, elke minuut ververst.</p></div>
+    <div class="status"><span class="dot" id="dot"></span><span id="stat">Laden…</span><button id="refresh" type="button">Ververs nu</button></div>
+  </div>
   <section class="panel plan" aria-labelledby="pt">
     <h2 id="pt">Nu kopen</h2>
     <p class="sub" id="psub">Koopplan voor je bank en GE-slots.</p>
     <div class="cards" id="cards"><div class="empty">Prijzen ophalen…</div></div>
     <div class="sum" id="psum"></div>
     <ol class="steps">
-      <li>Zet een <b>koopbod</b> op de gele prijs voor het aangegeven aantal.</li>
+      <li>Zet een <b>koopbod</b> op de blauwe prijs voor het aangegeven aantal.</li>
       <li>Zodra het (deels) gekocht is: zet direct een <b>verkoopbod</b> op de groene prijs.</li>
       <li>Na 10 à 15 minuten nog niet gevuld? Verhoog je bod met 1 gp, of ververs en kies opnieuw.</li>
       <li>Koop nooit met een hoog bod om het meteen binnen te hebben: dan betaal je de verkoopprijs en is je winst weg.</li>
@@ -96,11 +100,13 @@
 
   <div id="tab-skills" hidden>
     <div class="seg skpick" role="group" aria-label="Kies een skill">
+      <button type="button" data-sk="alle">Alles</button>
       <button type="button" data-sk="smithing">Smithing</button>
       <button type="button" data-sk="farming">Farming</button>
       <button type="button" data-sk="slayer">Slayer</button>
     </div>
-    <div id="sk-smithing">
+    <div id="sk-alle"></div>
+    <div id="sk-smithing" hidden>
     <section class="panel plan" aria-labelledby="st">
       <h2 id="st">Smithing: je route</h2>
       <p class="sub" id="ssub">Route op basis van live GE-prijzen.</p>
@@ -276,6 +282,7 @@
         <button type="button" data-sub="teller">Taakteller</button>
         <button type="button" data-sub="monsters">Monsters</button>
         <button type="button" data-sub="masters">Masters</button>
+        <button type="button" data-sub="rewards">Rewards</button>
       </div>
 
       <div data-panel="slayer-teller" hidden>
@@ -289,19 +296,129 @@
         <p class="streakmsg" id="strkmsg" aria-live="polite"></p>
         <div class="kpis" id="strkkpis"></div>
         <p class="note"><b>Waarom elke 10e taak?</b> Bij elke 10e taak op rij krijg je <b>5 keer</b> zoveel punten. Hoeveel dat is, hangt af van de master die je die taak gaf: Duradel 75, Konar 90. Bij de 50e is het 15 keer, bij de 100e 25 keer, bij de 250e 35 keer en bij de 1.000e 50 keer. Wisselen van master mag, je reeks loopt gewoon door.</p>
-        <p class="note"><b>Let op:</b> laat Turael nooit een taak voor je vervangen, want dan begint je reeks weer op 0. Krystilia (Wilderness) heeft een aparte reeks.</p>
+        <p class="note"><b>Let op:</b> laat Turael nooit een taak voor je vervangen, want dan begint je reeks weer op 0. Krystilia (Wilderness) en Mortimer hebben allebei een aparte reeks, dus die taken tellen hier niet mee.</p>
       </section>
       </div>
 
       <div data-panel="slayer-monsters" hidden>
-      <p class="sub">Alle taken die een slayer master kan geven. Tik op een monster voor de details.</p>
-      <div class="slfilter">
-        <label class="f">Zoek monster<input id="slq" type="search" placeholder="bijv. hellhound" autocomplete="off"></label>
-        <label class="f">Jouw Slayer-level<input id="sllvl" inputmode="numeric" placeholder="alles"></label>
-        <label class="f">Slayer master<select id="slmaster"><option value="">Alle masters</option></select></label>
+      <div class="monsearch">
+        <label class="f" for="mq">Zoek je monster</label>
+        <input id="mq" type="search" placeholder="bijv. nechryaels" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="note" id="mcount" aria-live="polite"></p>
       </div>
-      <p class="note" id="slcount" aria-live="polite"></p>
-      <div id="slmonsters"></div>
+      <div id="monlist">
+      <details class="mon" id="mon-dustdevil">
+        <summary>
+          <img src="https://oldschool.runescape.wiki/images/Dust_devil.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
+          <span><b>Dust devils</b><small>65 Slayer · Catacombs of Kourend · Duradel geeft er 130 tot 200</small></span>
+        </summary>
+        <div class="monbody">
+          <p class="must"><b>Moet op je hoofd:</b> slayer helmet of facemask. Zonder krijg je steeds 16 schade en zakken je stats.</p>
+          <p class="sub">Doe ze in de <b>Catacombs of Kourend</b> met <b>Ice Barrage of Ice Burst</b>. Ze staan dicht op elkaar, dus je raakt er veel tegelijk.</p>
+          <div class="kpis">
+            <div class="kpi"><b>130 xp</b><span>Slayer-xp per dust devil in de Catacombs</span></div>
+            <div class="kpi"><b>Max 10</b><span>hun hoogste hit, 0 met Protect from Melee</span></div>
+            <div class="kpi"><b class="iceb">–</b><span>runes per Ice Burst, nu</span></div>
+            <div class="kpi"><b class="ibar">–</b><span>runes per Ice Barrage, nu</span></div>
+          </div>
+          <div class="panel outfit" data-outfit="magic"></div>
+          <div class="grid">
+          <div class="panel">
+            <h2>Zo kom je er</h2>
+            <ol class="steps">
+              <li>Xeric's talisman → <b>"Xeric's Heart"</b>.</li>
+              <li>Klik op het <b>standbeeld van King Rada I</b>. Dan ben je in de Catacombs.</li>
+              <li>Loop naar het <b>zuidoosten</b> (zie de kaartjes).</li>
+            </ol>
+            <h2 style="margin-top:18px">Tijdens de taak</h2>
+            <ol class="steps">
+              <li>Zet <b>Protect from Melee</b> aan. Ze slaan van een afstandje, maar het telt als melee.</li>
+              <li>Ze vallen je niet vanzelf aan. Raak ze één voor één met <b>darts</b> of gebruik een goading potion.</li>
+              <li>Staan ze op een hoopje om je heen? Cast dan <b>Barrage of Burst</b> op de middelste.</li>
+              <li>Komt er een <b>choke devil</b> (superior, level 264)? Dood hem voor 3.000 xp. Hij slaat tot 24, dus houd Protect from Melee aan.</li>
+              <li>Raap <b>herbs, runes, coins en battlestaves</b> op. Heel zeldzaam valt er een dragon chainbody.</li>
+            </ol>
+          </div>
+          <div class="panel">
+            <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" class="slreset">Vinkjes wissen</button></div>
+            <div class="pack" style="margin-top:12px">
+            <label class="pk"><input type="checkbox" data-sl="d-ppot"><img src="https://oldschool.runescape.wiki/images/Prayer_potion%284%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Prayer potions</b><span class="tag req">nodig</span><small>Protect from Melee moet de hele tijd aan</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="d-burst"><img src="https://oldschool.runescape.wiki/images/Ice_Barrage.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Runes voor je spell</b><span class="tag req">nodig</span><small>Barrage: 6 water, 4 death, 2 blood. Burst: 4 water, 4 chaos, 2 death</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="d-mpot"><img src="https://oldschool.runescape.wiki/images/Magic_potion%284%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Magic potions</b><span class="tag req">voor Barrage</span><small>+4: van 93 naar 97 Magic. Ongeveer 4 potions per uur</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="d-dart"><img src="https://oldschool.runescape.wiki/images/Adamant_dart.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Adamant darts</b><span class="tag req">nodig</span><small>om ze naar je toe te lokken</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="d-food"><img src="https://oldschool.runescape.wiki/images/Shark.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Een beetje eten</b><span class="tag opt">optioneel</span><small>voor als je prayer even uit staat</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="d-xeric"><img src="https://oldschool.runescape.wiki/images/Xeric%27s_talisman.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Xeric's talisman</b><span class="tag opt">optioneel</span><small>teleport naar de ingang</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="d-duel"><img src="https://oldschool.runescape.wiki/images/Ring_of_dueling%288%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Ring of dueling</b><span class="tag opt">optioneel</span><small>naar de bank en pool in Ferox Enclave</small></span></label>
+            </div>
+            <h2 style="margin-top:18px">Waar ze zitten</h2>
+            <div class="pack">
+            <div class="pk"><span><b>Catacombs: zuidkant</b><small>8 dicht bij elkaar. Mijn advies.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/32/0/1712/10016" aria-label="Kaart">Kaart</a></div>
+            <div class="pk"><span><b>Catacombs: noordkant</b><small>5 stuks, als de andere plek bezet is.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/32/0/1715/10032" aria-label="Kaart">Kaart</a></div>
+            <div class="pk"><span><b>Smoke Dungeon</b><small>Rustiger, maar verder weg. Dit deel is alleen voor spelers met de taak. Ingang: de put ten westen van Pollnivneach.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/-1/0/3184/9364" aria-label="Kaart">Kaart</a></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </details>
+      <details class="mon" id="mon-nechryael">
+        <summary>
+          <img src="https://oldschool.runescape.wiki/images/Greater_Nechryael.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
+          <span><b>Nechryaels</b><small>80 Slayer · Catacombs of Kourend · Duradel geeft er 130 tot 200</small></span>
+        </summary>
+        <div class="monbody">
+          <p class="sub">Doe <b>greater nechryaels in de Catacombs of Kourend</b>: meer xp en betere drops dan gewone. Er staan er 14, in twee kamers van 7.</p>
+          <div class="kpis">
+            <div class="kpi"><b>210 xp</b><span>Slayer-xp per greater nechryael (gewone: 105)</span></div>
+            <div class="kpi"><b>Max 21</b><span>hun hoogste hit, 0 met Protect from Melee</span></div>
+            <div class="kpi"><b class="iceb">–</b><span>runes per Ice Burst, nu</span></div>
+            <div class="kpi"><b class="slpp">–</b><span>prayer potion (4) op de GE, nu</span></div>
+          </div>
+          <div class="panel outfit" data-outfit="magic"></div>
+          <div class="grid">
+          <div class="panel">
+            <h2>Kies je manier</h2>
+            <ol class="steps">
+              <li><b>Snelst: Ice Barrage of Ice Burst.</b> Je raakt tot 9 monsters tegelijk. Burst (70 Magic) is goedkoop. Barrage (94 Magic) slaat harder en kost <b class="ibar">–</b> per keer. Drink een magic potion, dan kun jij hem ook casten. Je hebt wel Desert Treasure I nodig.</li>
+              <li><b>Melee: bludgeon</b>, of whip met een defender. In de Catacombs komen vaak spelers met burst-spells die je plek overnemen. Is het druk, ga dan naar de <b>kelder van de Slayer Tower</b>.</li>
+            </ol>
+            <h2 style="margin-top:18px">Zo kom je er</h2>
+            <ol class="steps">
+              <li>Xeric's talisman → <b>"Xeric's Heart"</b>.</li>
+              <li>Klik op het <b>standbeeld van King Rada I</b>. Dan ben je in de Catacombs.</li>
+              <li>Loop naar het <b>noordoosten</b>, voorbij de bloodvelds (zie de kaartjes).</li>
+            </ol>
+            <h2 style="margin-top:18px">Tijdens de taak</h2>
+            <ol class="steps">
+              <li>Zet <b>Protect from Melee</b> aan. Met melee ook Piety.</li>
+              <li>Ze roepen kleine <b>death spawns</b> op. Die slaan door je prayer heen, maar maximaal 2. Negeer ze en eet af en toe.</li>
+              <li>Met Burst of Barrage: ze vallen je niet vanzelf aan. Raak ze één voor één met <b>darts</b> of gebruik een goading potion. Zet ze dan op een hoopje en cast.</li>
+              <li>Komt er een <b>nechryarch</b> (superior, level 300)? Dood hem voor 3.280 xp. Hij slaat tot 27, dus houd Protect from Melee aan.</li>
+              <li>Raap <b>herbs, seeds en rune-items</b> op, daar zit de winst.</li>
+            </ol>
+          </div>
+          <div class="panel">
+            <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" class="slreset">Vinkjes wissen</button></div>
+            <div class="pack" style="margin-top:12px">
+            <label class="pk"><input type="checkbox" data-sl="n-ppot"><img src="https://oldschool.runescape.wiki/images/Prayer_potion%284%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Prayer potions</b><span class="tag req">nodig</span><small>Protect from Melee moet de hele tijd aan</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-food"><img src="https://oldschool.runescape.wiki/images/Shark.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Eten</b><span class="tag req">nodig</span><small>tegen de death spawns</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-blud"><img src="https://oldschool.runescape.wiki/images/Abyssal_bludgeon.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Abyssal bludgeon</b><span class="tag opt">optioneel</span><small>als je melee doet</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-burst"><img src="https://oldschool.runescape.wiki/images/Ice_Burst.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Runes voor je spell</b><span class="tag req">nodig</span><small>Burst: 4 water, 4 chaos, 2 death. Barrage: 6 water, 4 death, 2 blood</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-mpot"><img src="https://oldschool.runescape.wiki/images/Magic_potion%284%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Magic potions</b><span class="tag req">voor Barrage</span><small>+4: van 93 naar 97 Magic. Drink opnieuw als je onder 94 komt, ongeveer 4 potions per uur</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-duel"><img src="https://oldschool.runescape.wiki/images/Ring_of_dueling%288%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Ring of dueling</b><span class="tag opt">optioneel</span><small>naar de bank en pool in Ferox Enclave</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-dart"><img src="https://oldschool.runescape.wiki/images/Adamant_dart.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Adamant darts</b><span class="tag opt">optioneel</span><small>om ze naar je toe te lokken</small></span></label>
+            <label class="pk"><input type="checkbox" data-sl="n-xeric"><img src="https://oldschool.runescape.wiki/images/Xeric%27s_talisman.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Xeric's talisman</b><span class="tag opt">optioneel</span><small>teleport naar de ingang</small></span></label>
+            </div>
+            <h2 style="margin-top:18px">Waar ze zitten</h2>
+            <div class="pack">
+            <div class="pk"><span><b>Catacombs: westkamer</b><small>7 greater nechryaels. Mijn advies.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/32/0/1694/10082" aria-label="Kaart">Kaart</a></div>
+            <div class="pk"><span><b>Catacombs: oostkamer</b><small>7 greater nechryaels, als de andere kamer bezet is.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/32/0/1707/10081" aria-label="Kaart">Kaart</a></div>
+            <div class="pk"><span><b>Slayer Tower: kelder</b><small>12 gewone. Alleen op een taak, dus rustig voor melee.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/14/0/3411/9961" aria-label="Kaart">Kaart</a></div>
+            <div class="pk"><span><b>Iorwerth Dungeon</b><small>16 greater. Beste plek voor melee, maar pas na Song of the Elves.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/34/0/3223/12421" aria-label="Kaart">Kaart</a></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </details>
       <details class="mon" id="mon-bloodveld">
         <summary>
           <img src="https://oldschool.runescape.wiki/images/Mutated_Bloodveld.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
@@ -313,7 +430,7 @@
           <div class="kpi"><b>170 xp</b><span>Slayer-xp per mutated bloodveld (gewone: 120)</span></div>
           <div class="kpi"><b>Max 12</b><span>hun hoogste hit, 0 met Protect from Melee</span></div>
           <div class="kpi"><b>1 op 200</b><span>kans op een insatiable (superior), want je hebt Bigger and Badder</span></div>
-          <div class="kpi"><b id="slpp">–</b><span>prayer potion (4) op de GE, nu</span></div>
+          <div class="kpi"><b class="slpp">–</b><span>prayer potion (4) op de GE, nu</span></div>
         </div>
       <div class="grid">
         <div class="panel">
@@ -338,7 +455,7 @@
         </div>
 
         <div class="panel">
-          <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" id="slreset">Vinkjes wissen</button></div>
+          <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" class="slreset">Vinkjes wissen</button></div>
           <div class="pack" style="margin-top:12px">
           <label class="pk"><input type="checkbox" data-sl="blud"><img src="https://oldschool.runescape.wiki/images/Abyssal_bludgeon.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Abyssal bludgeon</b><span class="tag req">nodig</span><small>hoofdwapen: hun defence is laag (level 30), dus hard slaan wint</small></span></label>
           <label class="pk"><input type="checkbox" data-sl="ags"><img src="https://oldschool.runescape.wiki/images/Armadyl_godsword.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Armadyl godsword</b><span class="tag opt">optioneel</span><small>in je inventory voor de special (50%)</small></span></label>
@@ -362,6 +479,7 @@
         </div>
       </details>
       </div>
+      </div>
 
       <div data-panel="slayer-masters" hidden>
       <section class="panel" aria-labelledby="mst">
@@ -370,17 +488,116 @@
           <label class="pk"><span><b>Duradel</b><span class="tag req">jouw master</span><small>Shilo Village, op de verdieping. Klim de ladder op in de viswinkel, net ten zuiden van de rivier, en loop boven naar het noorden. De stip is waar hij staat. 15 punten per taak. Karamja gloves 4 brengen je direct naast hem, of neem de kar vanuit Brimhaven (200 gp).</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/0/0/2869/2982" aria-label="Kaart">Kaart</a></label>
           <label class="pk"><span><b>Konar</b><span class="tag req">elke 10e taak</span><small>Mount Karuulm, ten noorden van de Farming Guild (skills necklace). 18 punten per taak. Je moet haar taak op een vaste plek doen.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/0/0/1309/3785" aria-label="Kaart">Kaart</a></label>
           <label class="pk"><span><b>Nieve / Steve</b><small>Gnome Stronghold, bij de Stronghold Slayer Cave (slayer ring of spirit tree). 12 punten per taak.</small></span><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/0/0/2432/3423" aria-label="Kaart">Kaart</a></label>
-          <label class="pk"><span><b>Mortimer</b><small>Wyrmscraig Cavern, alleen per boot (Sailing) en na een deel van Fallen From Grace. 100 combat en 70 Slayer. Alle taken kunnen een superior geven, maar standaard krijg je geen punten.</small></span></label>
+          <label class="pk"><span><b>Mortimer</b><small>Wyrmscraig Cavern. De eerste keer per boot (62 Sailing) voor de quest Fallen From Grace, na de quest met je slayer ring of necklace of passage. 100 combat en 70 Slayer. Je kiest uit 2 taken en alle taken kunnen een superior geven, maar standaard krijg je geen punten.</small></span></label>
         </div>
       </section>
+      </div>
+      <div data-panel="slayer-rewards" hidden>
+      <section class="panel plan" aria-labelledby="rwt">
+        <h2 id="rwt">Rewards: uitzetten of opnieuw kopen?</h2>
+        <p class="sub">Je koopt ze met Slayer-punten bij elke slayer master. Zet niets zomaar uit: bij de meeste betaal je daarna <b>opnieuw</b>.</p>
+        <ul class="steps">
+          <li><b>Eerst kopen:</b> Malevolent Masquerade (slayer helmet, 400 punten). Die helpt bij al je taken.</li>
+          <li><b>Daarna leuk:</b> Like a Boss (200 punten) voor boss-taken.</li>
+          <li><b>Extend</b> alleen voor een monster dat je graag lang doet.</li>
+          <li><b>Taak blokkeren</b> (Duradel: 100 punten): weghalen kan altijd, maar je krijgt je punten niet terug.</li>
+        </ul>
+      </section>
+      <details class="mon" open>
+        <summary><span><b>Gratis aan en uit</b><small>Eén keer kopen, daarna zelf schakelen</small></span></summary>
+        <div class="monbody">
+          <div class="scroll"><table class="rw"><thead><tr><th>Reward</th><th>Punten</th><th>Wat doet het?</th></tr></thead><tbody>
+            <tr><td>I Wildy More Slayer</td><td>0</td><td>Extra monsters bij Krystilia</td></tr>
+            <tr><td>Bigger and Badder</td><td>50</td><td>Kans op een superior tijdens je taak</td></tr>
+            <tr><td>Revenenenenenants</td><td>100</td><td>Revenants: 100-150</td></tr>
+            <tr><td>Stop the Wyvern</td><td>500</td><td>Geen Fossil Island Wyvern-taken meer, zonder een blokkade te gebruiken</td></tr>
+          </tbody></table></div>
+        </div>
+      </details>
+      <details class="mon">
+        <summary><span><b>Blijvend van jou</b><small>Eén keer kopen en klaar</small></span></summary>
+        <div class="monbody">
+          <div class="scroll"><table class="rw"><thead><tr><th>Reward</th><th>Punten</th><th>Wat doet het?</th></tr></thead><tbody>
+            <tr><td>Reptile Freezer</td><td>10</td><td>Desert lizards krijgen vanzelf de laatste klap als je een ice cooler bij je hebt</td></tr>
+            <tr><td>Slug Salter</td><td>10</td><td>Rock slugs krijgen vanzelf de laatste klap als je een bag of salt bij je hebt</td></tr>
+            <tr><td>'Shroom Sprayer</td><td>110</td><td>Mutated zygomites krijgen vanzelf de laatste klap als je fungicide spray bij je hebt</td></tr>
+            <tr><td>Gargoyle Smasher</td><td>120</td><td>Gargoyles krijgen vanzelf de laatste klap als je een rock hammer bij je hebt</td></tr>
+            <tr><td>Ring Bling</td><td>150</td><td>Slayer ring maken (75 Crafting)</td></tr>
+            <tr><td>Duly Noted</td><td>200</td><td>Mithril dragons geven mithril bars als banknotes</td></tr>
+            <tr><td>Broader Fletching</td><td>300</td><td>Broad arrows en broad bolts maken</td></tr>
+            <tr><td>Malevolent Masquerade</td><td>400</td><td>Slayer helmet maken (55 Crafting)</td></tr>
+            <tr><td>Task Storage</td><td>500</td><td>Eén taak bewaren voor later</td></tr>
+          </tbody></table></div>
+        </div>
+      </details>
+      <details class="mon">
+        <summary><span><b>Opnieuw betalen: nieuwe taken</b><small>Uitzetten mag, weer aanzetten kost punten</small></span></summary>
+        <div class="monbody">
+          <div class="scroll"><table class="rw"><thead><tr><th>Reward</th><th>Punten</th><th>Wat doet het?</th></tr></thead><tbody>
+            <tr><td>Seeing Red</td><td>50</td><td>Taken: red dragons</td></tr>
+            <tr><td>Warped Reality</td><td>60</td><td>Taken: warped creatures</td></tr>
+            <tr><td>Reptile Got Ripped</td><td>75</td><td>Taken: lizardmen</td></tr>
+            <tr><td>Actual Vampyre Slayer</td><td>80</td><td>Taken: vampyres</td></tr>
+            <tr><td>Basilocked</td><td>80</td><td>Taken: basilisks</td></tr>
+            <tr><td>Lured In</td><td>80</td><td>Taken: aquanites</td></tr>
+            <tr><td>Watch the Birdie</td><td>80</td><td>Taken: aviansie</td></tr>
+            <tr><td>Wings Spread</td><td>80</td><td>Taken: gryphons</td></tr>
+            <tr><td>Chance of Heavy Frost</td><td>100</td><td>Vaker frost dragons als taak</td></tr>
+            <tr><td>Hot Stuff</td><td>100</td><td>Taken: TzHaar, met kans op TzTok-Jad</td></tr>
+            <tr><td>Like a Boss</td><td>200</td><td>Taken: bosses</td></tr>
+            <tr><td>Double Trouble</td><td>500</td><td>Dusk en Dawn tellen als 2 kills</td></tr>
+          </tbody></table></div>
+        </div>
+      </details>
+      <details class="mon">
+        <summary><span><b>Opnieuw betalen: langere taken (Extend)</b><small>Meer kills per taak, zelfde regel</small></span></summary>
+        <div class="monbody">
+          <div class="scroll"><table class="rw"><thead><tr><th>Reward</th><th>Punten</th><th>Wat doet het?</th></tr></thead><tbody>
+            <tr><td>Fire &amp; Darkness</td><td>50</td><td>Black dragons: 40-60</td></tr>
+            <tr><td>Get Scabaright on It</td><td>50</td><td>Scabarites: 130-170</td></tr>
+            <tr><td>Gryphon and on</td><td>50</td><td>Gryphons: 80 extra</td></tr>
+            <tr><td>Bleed Me Dry</td><td>75</td><td>Bloodvelds: 200-250</td></tr>
+            <tr><td>Ankou Very Much</td><td>100</td><td>Ankou: 91-150</td></tr>
+            <tr><td>Augment my Abbies</td><td>100</td><td>Abyssal demons: 200-250</td></tr>
+            <tr><td>Basilonger</td><td>100</td><td>Basilisks: 200-250</td></tr>
+            <tr><td>Birds of a Feather</td><td>100</td><td>Aviansie: 200-250</td></tr>
+            <tr><td>Can of Wyrms</td><td>100</td><td>Wyrms: 200-250</td></tr>
+            <tr><td>Get Smashed</td><td>100</td><td>Gargoyles: 200-250</td></tr>
+            <tr><td>Greater Challenge</td><td>100</td><td>Greater demons: 200-250</td></tr>
+            <tr><td>Horrorific</td><td>100</td><td>Cave horrors: 200-250</td></tr>
+            <tr><td>I see Dragons</td><td>100</td><td>Frost dragons: 180-240</td></tr>
+            <tr><td>It's Dark in Here</td><td>100</td><td>Black demons: 200-250</td></tr>
+            <tr><td>Krack On</td><td>100</td><td>Cave kraken: 150-200</td></tr>
+            <tr><td>Let's Stay All Aquanite</td><td>100</td><td>Aquanites: 150-200</td></tr>
+            <tr><td>More at Stake</td><td>100</td><td>Vampyres: 200-250</td></tr>
+            <tr><td>Nechs Please</td><td>100</td><td>Nechryael: 200-250</td></tr>
+            <tr><td>Need More Darkness</td><td>100</td><td>Dark beasts: 110-135</td></tr>
+            <tr><td>Smell Ya Later</td><td>100</td><td>Aberrant spectres: 200-250</td></tr>
+            <tr><td>Spiritual Fervour</td><td>100</td><td>Spiritual creatures: 181-250</td></tr>
+            <tr><td>Suq-a-nother One</td><td>100</td><td>Suqahs: 186-250</td></tr>
+            <tr><td>To Dust You Shall Return</td><td>100</td><td>Dust devils: 200-250</td></tr>
+            <tr><td>Un-restraining Order</td><td>100</td><td>Custodian stalkers: 200-250</td></tr>
+            <tr><td>Wyver-nother One</td><td>100</td><td>Skeletal wyverns: 50-75</td></tr>
+            <tr><td>Wyver-nother Two</td><td>100</td><td>Fossil Island wyverns: 55-75</td></tr>
+            <tr><td>More eyes than sense</td><td>150</td><td>Araxytes: 200-250</td></tr>
+            <tr><td>Pedal to the Metals</td><td>200</td><td>Metal dragons: 150-200</td></tr>
+          </tbody></table></div>
+        </div>
+      </details>
+      <p class="note">Bron: OSRS Wiki. De kleuren voor de slayer helmet staan er niet bij.</p>
       </div>
     </div>
   </div>
 
   <div id="tab-bosses" hidden>
+    <h1>Bosses</h1>
+    <p class="cdim">Winst per uur volgens de OSRS Wiki. Tik op een boss voor de volledige uitleg.</p>
+    <div id="cbazen"></div>
+    <div id="baas"></div>
+    <div id="hespori-deel"></div>
     <div class="bosshead" id="boss-hespori">
       <img src="https://oldschool.runescape.wiki/images/Hespori_icon.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
-      <div><h2>Hespori</h2><span>Farming-boss in de Farming Guild · combat 284 · 300 levenspunten</span></div>
+      <div><h2>Hespori</h2><span>Solo · Farming-boss in de Farming Guild · combat 284 · 300 levenspunten</span></div>
     </div>
     <section class="panel pack-panel" aria-labelledby="hm">
       <div class="pack-top"><h2 id="hm" style="margin:0">Meenemen naar Hespori</h2><button type="button" id="hreset">Vinkjes wissen</button></div>
@@ -453,7 +670,10 @@
 <script src="skills.js"></script>
 <script src="hespori.js"></script>
 <script src="farming.js"></script>
-<script src="slayer-data.js"></script>
-<script src="slayer.js"></script>
+<script src="monsters-data.js"></script>
+<script src="monsters.js"></script>
+<script src="boss-data.js"></script>
+<script src="bosses.js"></script>
+<script src="coach.js"></script>
 </body>
 </html>

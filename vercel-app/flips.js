@@ -53,6 +53,7 @@ async function load() {
     if (typeof farming === "function") farming();
     if (typeof treeRun === "function") treeRun();
     if (typeof slayer === "function") slayer();
+    if (typeof coach === "function") coach();
   } catch (e) {
     $("dot").className = "dot err";
     $("stat").textContent = e.http
@@ -136,6 +137,7 @@ function render() {
   tick();
 }
 
+let PLAN = {n: 0, inv: 0, win: 0}; // samenvatting voor het overzicht
 function plan() {
   const bank = num(S.bank), slots = S.mode === "f2p" ? 3 : 8;
   $("psub").textContent = bank
@@ -178,6 +180,7 @@ function plan() {
       ${snel}${oud}</article>`;
   }).join("") : `<div class="empty">${bank ? "Niets te kopen met deze filters. Verlaag het minimale volume of de minimale winst." : "Vul hierboven je bank in, bijvoorbeeld 13,5m."}</div>`;
   const inv = picks.reduce((s, p) => s + p.n * p.r.inkoop, 0), win = picks.reduce((s, p) => s + p.g, 0);
+  PLAN = {n: picks.length, inv, win};
   $("psum").innerHTML = picks.length ? `<span>Totaal inzetten: <b style="color:var(--gold)">${short(inv)} gp</b></span><span>Verwachte winst: <b>${short(win)} gp</b></span><span>Over in bank: ${short(bank - inv)} gp</span>` : "";
 }
 
