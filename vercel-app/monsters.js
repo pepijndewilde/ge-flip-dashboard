@@ -55,7 +55,7 @@ const place = ([n, d, m, x, y, z]) => `<div class="pk"><span><b>${esc(n)}</b><sm
 function outfitHtml(kind, weapon) {
   const [title, sub, keys, note] = OUTFITS[kind];
   const rows = keys.split(" ").filter(k => !(weapon && k === "whip")).map(k => GEAR[k]);
-  return `<h2 style="margin:0">${title}</h2><p class="sub" style="margin:6px 0 12px">${weapon ? `Met je ${esc(ITEMS[weapon][1].toLowerCase())}. Proselyte scheelt veel prayer potions.` : sub}</p>
+  return `<h2 style="margin:0">${title}</h2><p class="sub" style="margin:6px 0 12px">${weapon ? sub.replace("whip", esc(ITEMS[weapon][1].toLowerCase())) : sub}</p>
     <div class="pack">${rows.map(([k, f, n, tag, cls, d, ge]) => packRow(k, f, n, tag, cls, (ge ? `<span data-gp="${esc(n)}">–</span> · ` : "") + esc(d))).join("")}</div>${note ? `<p class="note">${note}</p>` : ""}`;
 }
 function dropsHtml(id) {
