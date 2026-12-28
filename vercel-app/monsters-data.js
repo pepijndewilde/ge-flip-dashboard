@@ -175,7 +175,7 @@ const MORE = {
     s: ["Zet <b>Protect from Melee</b> aan en blijf slaan.", "Wil je sneller klaar zijn? Neem je <b>cannon</b> mee naar de Stronghold Slayer Cave."],
     l: [["Catacombs of Kourend", "12 stuks met betere drops.", 32, 1629, 10056], ["Stronghold Slayer Cave", "12 stuks, cannon mag, met safespots.", 19, 2400, 9777]]},
   fossilwyvern: {o: "wyvern", xp: "205", max: "9, ijsadem 50+", p: PM, i: "!ppot !food2 scb digsite", r: FWR,
-    s: ["Draag altijd je <b>dragonfire shield</b> of <b>elemental shield</b>, ook als je even eet of wisselt.", "Zet <b>Protect from Melee</b> aan en ga er vlakbij staan.", "Kies de <b>spitting wyverns</b>: die gaan het snelst. Laat taloned en ancient wyverns staan.", "Je kunt soms even vastvriezen door hun ijsadem. Eet dan gewoon door. Een cannon mag hier niet."],
+    s: ["Draag altijd je <b>dragonfire shield</b> of <b>elemental shield</b>, ook als je even eet of wisselt.", "Zet <b>Protect from Melee</b> aan en ga er vlakbij staan.", "Kies de <b>spitting wyverns</b>: die slaan het minst hard. Vanaf 82 slayer kan ook de ancient wyvern, voor betere drops.", "Je kunt soms even vastvriezen door hun ijsadem. Eet dan gewoon door. Een cannon mag hier niet."],
     l: FWL,
     wissel: ["Melee", "Ranged", {o: "xbow", p: PR, i: "!ppot !food2 rpot digsite", r: FWR,
       s: ["Kies alleen de <b>spitting wyverns</b>. Bij de andere soorten gaat hun ranged-aanval door je prayer heen.", "Zet <b>Protect from Missiles</b> aan en blijf een paar vakjes weg. Dan raakt alleen hun ijsadem je nog.", "Draag altijd je <b>elemental shield</b> of <b>dragonfire ward</b>. Die houdt het meeste van de ijsadem tegen.", "Dit gaat langzamer dan melee, maar je krijgt minder schade."],
@@ -265,7 +265,6 @@ const DROPS = {
   drake: [[["Drake's claw", "1", 2560], ["Drake's tooth", "1", 2560], ["Drake bones", "1", 1], ["Death rune", "20 tot 40", 9], ["Rune full helm", "1", 31], ["Nature rune", "30 tot 60", 9]], 3],
   elf: [[["Green d'hide body", "1", 32], ["Nature rune", "12", 26], ["Rune dagger", "1", 128], ["Green d'hide chaps", "1", 43], ["Ensouled elf head", "1", 40]], 1],
   firegiant: [[["Rune scimitar", "1", 128], ["Fire battlestaff", "1", 128], ["Blood rune", "5", 32]], 1],
-  fossilwyvern: [[["Wyvern visage", "1", 12000], ["Granite boots", "1", 2560], ["Wyvern bones", "1", 1], ["Battlestaff", "3 tot 5", 41], ["Prayer potion(4)", "1", 18], ["Runite ore", "1 tot 2", 41]], 0],
   frostdragon: [[["Draconic visage", "1", 10000], ["Dragon metal sheet", "1", 100], ["Frost dragon bones", "1", 1], ["Dragon nails", "10 tot 20", 65], ["Rune 2h sword", "1", 65], ["Rune cannonball", "20 tot 35", 32]], 0],
   gargoyle: [[["Mystic robe top (dark)", "1", 512], ["Granite maul", "1", 256], ["Rune 2h sword", "1", 64], ["Rune full helm", "1", 43], ["Steel bar", "15", 21], ["Rune platelegs", "1", 128]], 0],
   greaterdemon: [[["Rune full helm", "1", 128], ["Ensouled demon head", "1", 40], ["Chaos rune", "15", 43]], 0],
@@ -291,6 +290,18 @@ const DROPS = {
   bloodveld: [[["Blood rune", "30", 10], ["Rune battleaxe", "1", 128], ["Rune med helm", "1", 64], ["Soul rune", "10", 18], ["Ensouled bloodveld head", "1", 20], ["Adamant chainbody", "1", 43]], 0],
   dustdevil: [[["Dragon chainbody", "1", 32768], ["Chaos rune", "65", 18], ["Mithril bar", "10", 43], ["Mystic air staff", "1", 128], ["Mystic earth staff", "1", 128], ["Soul rune", "15", 32]], 1]
 };
+// Taken met meerdere soorten: [naam, plaatje, advies, slayerlevel, hp, xp, max melee, kaart, x, y]
+const SOORTEN = {
+  fossilwyvern: {kop: "Welke wyvern kies je?", uitleg: "Alle vier tellen mee voor je taak. Je ziet de slayer-xp per kill en de hoogste melee-hit. Met een goed schild doet hun ijsadem nog maar ongeveer 10. De kaarten wijzen naar de noordelijke grot, die alleen met de taak open is.",
+    soorten: [
+      ["Spitting wyvern", "Spitting_Wyvern", "De makkelijkste. Kies deze voor je taak.", 66, 200, 205, 9, 30, 3608, 10273],
+      ["Taloned wyvern", "Taloned_Wyvern", "Zelfde xp en drops als spitting, maar slaat harder.", 66, 200, 205, 12, 30, 3628, 10285],
+      ["Long-tailed wyvern", "Long-tailed_Wyvern", "Zelfde xp en drops als spitting, maar slaat harder.", 66, 200, 205, 13, 30, 3606, 10251],
+      ["Ancient wyvern", "Ancient_Wyvern", "De sterkste, met de beste drops. Neem extra eten mee.", 82, 300, 315, 16, 30, 3632, 10248]],
+    drops: [
+      ["Drops van spitting, taloned en long-tailed", [["Wyvern visage", "1", 12000], ["Granite boots", "1", 2560], ["Granite longsword", "1", 512], ["Wyvern bones", "1", 1], ["Battlestaff", "3 tot 5", 41], ["Prayer potion(4)", "1", 18], ["Runite ore", "1 tot 2", 41], ["Rune pickaxe", "1", 62]], "Deze drie hebben precies dezelfde drops. Raap ook de herbs op. Kans op een hard clue: 1 op 118."],
+      ["Drops van de ancient wyvern", [["Wyvern visage", "1", 10000], ["Granite boots", "1", 600], ["Granite longsword", "1", 600], ["Wyvern bones", "1", 1], ["Onyx bolt tips", "10 tot 15", 33], ["Battlestaff", "6", 33], ["Super restore(4)", "2", 17], ["Runite ore", "2 tot 3", 44], ["Mystic air staff", "1", 44], ["Rune kiteshield", "1", 66]], "Raap ook de herbs en seeds op. Kans op een elite clue: 1 op 350."]]}
+};
 const DROP_IMG = {"Diamond bolt tips": "Diamond_bolt_tips_5", "Dragon javelin tips": "Dragon_javelin_tips_5", "Onyx bolt tips": "Onyx_bolt_tips_5", "Ranarr seed": "Ranarr_seed_5", "Snape grass seed": "Snape_grass_seed_5"};
 // Herb sack mee? [ja / mag / nee, uitleg]. Kansen uit de herb-drops op de wiki.
 const HERB = {
@@ -312,7 +323,7 @@ const HERB = {
   drake: ["ja", "Ongeveer 1 op 6 kills geeft herbs, ook de dure."],
   elf: ["ja", "Ongeveer 1 op 9 kills geeft herbs."],
   firegiant: ["ja", "Ongeveer 1 op 7 kills geeft herbs."],
-  fossilwyvern: ["ja", "Ongeveer 1 op 9 kills van de spitting wyverns geeft herbs."],
+  fossilwyvern: ["ja", "Ongeveer 1 op 9 kills geeft herbs. Bij de ancient wyvern vallen ze deels als notes, en die gaan niet in de sack."],
   frostdragon: ["nee", "Ze laten geen herbs vallen."],
   gargoyle: ["nee", "Ze laten geen herbs vallen."],
   greaterdemon: ["nee", "Ze laten geen herbs vallen."],

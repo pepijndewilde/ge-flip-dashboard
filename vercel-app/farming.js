@@ -229,7 +229,7 @@ function bindMap(a) {
   a.removeAttribute("target"); a.setAttribute("role", "button"); a.setAttribute("aria-expanded", "false");
   a.addEventListener("click", e => {
     e.preventDefault();
-    const label = a.closest(".pk"), open = label.nextElementSibling?.classList.contains("mapwrap");
+    const label = a.closest(".pk, .soort"), open = label.nextElementSibling?.classList.contains("mapwrap");
     for (const w of document.querySelectorAll(".mapwrap")) { w.previousElementSibling.querySelector(".maplink").setAttribute("aria-expanded", "false"); w.remove(); }
     if (open) return;
     const wrap = document.createElement("div");
