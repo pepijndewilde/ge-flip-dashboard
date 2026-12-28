@@ -77,6 +77,15 @@ const BAAS = [
   {id: "nightmare", img: "The_Nightmare", naam: "The Nightmare en Phosani", m: "Killing The Nightmare", kc: ["Nightmare", "Phosani's Nightmare"], eis: {}, quest: "Priest in Peril", plan: false},
   {id: "nex", img: "Nex", naam: "Nex", m: "Killing Nex (Team)", kc: "Nex", eis: {Ranged: 70, Agility: 70, Strength: 70, Hitpoints: 70}, quest: "The Frozen Door", plan: false},
   {id: "corp", img: "Corporeal_Beast", naam: "Corporeal Beast", m: "Killing the Corporeal Beast", kc: "Corporeal Beast", eis: {}, plan: false},
+  // Raids en minigames. spel: true = ook in dat filter. De uitleg staat in boss-data-raids.js
+  {id: "gauntlet", img: "Crystalline_Hunllef", naam: "The Gauntlet", m: "Completing The Corrupted Gauntlet", kc: ["The Gauntlet", "The Corrupted Gauntlet"], eis: {}, quest: "Song of the Elves", spel: true, plan: false},
+  {id: "colosseum", img: "Sol_Heredit", naam: "Fortis Colosseum (Sol Heredit)", m: "Completing the Fortis Colosseum (Wave 12)", kc: "Sol Heredit", eis: {}, quest: "Children of the Sun", spel: true, plan: false},
+  {id: "cox", img: "Great_Olm", naam: "Chambers of Xeric", m: "Chambers of Xeric (Normal Mode)", kc: ["Chambers of Xeric", "Chambers of Xeric: Challenge Mode"], eis: {}, spel: true, plan: false},
+  {id: "tob", img: "Verzik_Vitur", naam: "Theatre of Blood", m: "Theatre of Blood", kc: ["Theatre of Blood", "Theatre of Blood: Hard Mode"], eis: {}, quest: "Priest in Peril", spel: true, plan: false},
+  {id: "toa", img: "Tumeken%27s_Warden", naam: "Tombs of Amascut", m: "Tombs of Amascut (Expert)", kc: ["Tombs of Amascut", "Tombs of Amascut: Expert Mode"], eis: {}, quest: "Beneath Cursed Sands", spel: true, plan: false},
+  {id: "archive", img: "Ocellus", naam: "The Fractured Archive", m: "The Fractured Archive (Trio)", kc: "The Fractured Archive", eis: {}, quest: "While Guthix Sleeps", spel: true, plan: false},
+  {id: "tempoross", img: "Tempoross", naam: "Tempoross", m: "Subduing Tempoross", kc: "Tempoross", eis: {Fishing: 35}, spel: true, plan: false},
+  {id: "wintertodt", img: "Fighting_the_Wintertodt", naam: "Wintertodt", m: "", kc: "Wintertodt", eis: {Firemaking: 50}, spel: true, plan: false},
   // Wilderness. wild: true = ook in het filter Wilderness
   {id: "calvarion", img: "Calvar%27ion", naam: "Calvar'ion en Vet'ion", m: "Killing Calvar'ion", kc: ["Calvar'ion", "Vet'ion"], eis: {}, quest: "Hard Wilderness Diary", taak: "skeletons", wild: true},
   {id: "spindel", img: "Spindel", naam: "Spindel en Venenatis", m: "Killing Spindel", kc: ["Spindel", "Venenatis"], eis: {}, quest: "Hard Wilderness Diary", taak: "spiders", wild: true},
