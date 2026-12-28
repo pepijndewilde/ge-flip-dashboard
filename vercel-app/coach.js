@@ -33,6 +33,7 @@ const BAAS = [
   {id: "barrows", img: "Dharok_the_Wretched", naam: "Barrows", m: "Barrows", kc: "Barrows Chests", eis: {}, quest: "Priest in Peril"},
   {id: "graardor", img: "General_Graardor", naam: "General Graardor", m: "Killing General Graardor", kc: "General Graardor", eis: {Strength: 70}, extra: "40 Bandos-kills per bezoek"},
   {id: "cerberus", img: "Cerberus", naam: "Cerberus", m: "Killing Cerberus", kc: "Cerberus", eis: {Slayer: 91}, extra: "een hellhound-taak"},
+  {id: "sire", img: "Abyssal_Sire", naam: "Abyssal Sire", m: "Killing the Abyssal Sire", kc: "Abyssal Sire", eis: {Slayer: 85}, extra: "een abyssal demon-taak"},
   {id: "guardians", img: "Dusk", naam: "Grotesque Guardians", m: "Killing the Grotesque Guardians", kc: "Grotesque Guardians", eis: {Slayer: 75}, quest: "Priest in Peril", extra: "een gargoyle-taak"},
   {id: "hydra", img: "Alchemical_Hydra_%28serpentine%29", naam: "Alchemical Hydra", m: "Killing the Alchemical Hydra", kc: "Alchemical Hydra", eis: {Slayer: 95}, extra: "een hydra-taak"}
 ];
@@ -55,7 +56,7 @@ const DOEL = [
 const MIJL = {
   Mining: [[68, "nodig voor Dragon Slayer II, en dus voor Vorkath"]], Magic: [[75, "Mage Arena II en Dragon Slayer II"], [94, "Ice Barrage zonder magic potions"]],
   Farming: [[65, "Hespori en de Farming Guild-patches"], [68, "palm trees planten"], [75, "magic trees planten"], [81, "dragonfruit trees planten"], [85, "fruitboom in de Farming Guild"]],
-  Slayer: [[80, "nechryaels"], [85, "abyssal demons"], [87, "Kraken"], [91, "Cerberus"], [95, "Alchemical Hydra"]], Cooking: [[70, "Recipe for Disaster"]],
+  Slayer: [[80, "nechryaels"], [85, "abyssal demons en de Abyssal Sire"], [87, "Kraken"], [91, "Cerberus"], [95, "Alchemical Hydra"]], Cooking: [[70, "Recipe for Disaster"]],
   Smithing: [[70, "Dragon Slayer II"], [85, "runite bars maken", "Smelting runite bars at Blast Furnace"]], Hunter: [[80, "zwarte chinchompas", "Hunting black chinchompas"]],
   Runecraft: [[77, "blood runes maken", "Crafting blood runes"]], Agility: [[60, "Dragon Slayer II"], [70, "kortere weg in Taverley Dungeon"]], Thieving: [[60, "Dragon Slayer II"], [82, "vyres beroven", "Pickpocketing vyres"]],
   Herblore: [[65, "sanfew serums maken", "Making sanfew serum(4)"]], Prayer: [[70, "Piety"]], Crafting: [[62, "Dragon Slayer II"]], Construction: [[50, "Dragon Slayer II"]]
