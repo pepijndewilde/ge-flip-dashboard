@@ -49,7 +49,9 @@ const BAAS = [
   {id: "skotizo", img: "Skotizo", naam: "Skotizo", m: "", kc: "Skotizo", eis: {}, extra: "een dark totem", taak: "greater demons en black demons"},
   {id: "titans", img: "Branda_the_Fire_Queen", naam: "Royal Titans", m: "Looting Branda the Fire Queen", kc: "The Royal Titans", eis: {}, taak: "fire giants (alleen Branda)", plan: false},
   {id: "jad", img: "TzTok-Jad", naam: "TzTok-Jad", m: "", kc: "TzTok-Jad", eis: {}, taak: "TzHaar"},
-  {id: "zuk", img: "TzKal-Zuk", naam: "TzKal-Zuk", m: "", kc: "TzKal-Zuk", eis: {}, extra: "een ingeleverde fire cape", wanneer: "eenmalig", taak: "TzHaar (na je eerste Zuk-kill)"}
+  {id: "zuk", img: "TzKal-Zuk", naam: "TzKal-Zuk", m: "", kc: "TzKal-Zuk", eis: {}, extra: "een ingeleverde fire cape", wanneer: "eenmalig", taak: "TzHaar (na je eerste Zuk-kill)"},
+  // De overige bosses. De uitleg staat in boss-data-meer.js
+  {id: "hespori", img: "Hespori", naam: "Hespori", m: "", kc: "Hespori", eis: {Farming: 65}, extra: "een volgroeide hespori seed"}
 ];
 
 // Doelen, op volgorde van wat het meeste oplevert. l = levels, q = quest, t = zelf afvinken
@@ -116,7 +118,7 @@ function taken() {
   const kruid = GELD && GELD.herhaal.filter(m => /^Farming (guam|marrentill|tarromin|harralander|ranarr|toadflax|irit|avantoe|kwuarm|huasca|snapdragon|cadantine|lantadyme|dwarf|torstol)/i.test(m.naam) && (m.eis.Farming || 1) <= farm).sort((a, b) => eigen(b) - eigen(a) || b.gp - a.gp)[0];
   if (kruid) uit.push({id: "herb", img: "Grimy_ranarr_weed", t: "Herb run", min: kruid.min, gp: kruid.gp, wacht: kruid.elke, sub: kruid.naam.replace(/^Farming /, "") + ", alle patches", naar: "farming"});
   if (ACC && TIJD >= 60 && typeof BOOM !== "undefined" && BOOM.xp) uit.push({id: "tree", img: "Yew_sapling", t: "Tree run", min: 10, gp: -BOOM.kost, xp: BOOM.xp, wacht: 960, sub: short(BOOM.xp) + " Farming-xp", naar: "farming"});
-  if (farm >= 65 && typeof HESP !== "undefined" && HESP) uit.push({id: "hesp", img: "Farming_icon", t: "Hespori", min: 5, gp: HESP, wacht: 1920, sub: "als hij volgroeid is, 12,6K xp", naar: "hespori"});
+  if (farm >= 65 && typeof HESP !== "undefined" && HESP) uit.push({id: "hesp", img: "Farming_icon", t: "Hespori", min: 5, gp: HESP, wacht: 1920, sub: "als hij volgroeid is, 12,6K xp", naar: "boss-hespori"});
   if (TIJD >= 120 && typeof TASK !== "undefined" && TASK && $("mon-" + TASK)) uit.push({id: "slay", img: "Slayer_icon", t: "Slayer: " + $("mon-" + TASK).querySelector("b").textContent.toLowerCase(), min: 45, gp: null, wacht: null, sub: "je huidige taak", naar: "slayer"});
   const b = bazen().find(x => x.st === "kan" && x.gp && !x.extra && x.plan !== false);
   const over = TIJD - uit.filter(t => !wachtTot(t)).reduce((s, t) => s + t.min, 0);

@@ -64,17 +64,7 @@ function hespori() {
     <td>${r.qty}</td><td>1 op ${gp(1 / r.chance)}</td>
     <td>${r.unit == null ? "niet te koop" : gp(r.unit)}</td>
     <td class="win">${r.unit == null ? "–" : gp(r.contrib)}</td></tr>`).join("");
-  $("hfarm").value = H.farm;
+  if (document.activeElement !== $("hfarm")) $("hfarm").value = H.farm;
 }
 
 $("hfarm").addEventListener("input", () => { H.farm = $("hfarm").value; saveH(); hespori(); });
-
-// Meeneemlijst: vinkjes onthouden in deze browser
-let HP = {};
-try { HP = JSON.parse(localStorage.getItem("gehesporipack") || "{}"); } catch (e) {}
-const packBoxes = [...document.querySelectorAll("[data-pk]")];
-for (const c of packBoxes) {
-  c.checked = !!HP[c.dataset.pk];
-  c.addEventListener("change", () => { HP[c.dataset.pk] = c.checked; try { localStorage.setItem("gehesporipack", JSON.stringify(HP)); } catch (e) {} });
-}
-$("hreset").addEventListener("click", () => { HP = {}; for (const c of packBoxes) c.checked = false; try { localStorage.removeItem("gehesporipack"); } catch (e) {} });

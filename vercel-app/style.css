@@ -299,12 +299,13 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 .cgear .mis img{opacity:.55}
 .seg.skpick{grid-template-columns:repeat(4,minmax(0,1fr));max-width:560px;border-color:var(--rand)}
 #cbazen{margin-bottom:44px}
-#hespori-deel{scroll-margin-top:90px}
+#hesp{margin-top:32px}
+.hlvl{max-width:22em;margin:14px 0}
 #cthema{order:3;display:grid;place-items:center;width:44px;padding:0;border:0;background:none}
 .chead nav{margin-left:auto}
 .chead nav img{display:none}
 /* Bosspagina */
-#tab-bosses.een>:not(#baas){display:none!important}
+#tab-bosses.een>:not(#baas):not(#hesp){display:none!important}
 #tab-bosses:not(.een)>#baas{display:none}
 .terug{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
 .terug::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin:0 8px 0 4px}

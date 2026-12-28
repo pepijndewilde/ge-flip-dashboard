@@ -594,75 +594,19 @@
     <p class="cdim">Winst per uur volgens de OSRS Wiki. Tik op een boss voor de volledige uitleg.</p>
     <div id="cbazen"></div>
     <div id="baas"></div>
-    <div id="hespori-deel"></div>
-    <div class="bosshead" id="boss-hespori">
-      <img src="https://oldschool.runescape.wiki/images/Hespori_icon.png" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
-      <div><h2>Hespori</h2><span>Solo · Farming-boss in de Farming Guild · combat 284 · 300 levenspunten</span></div>
-    </div>
-    <section class="panel pack-panel" aria-labelledby="hm">
-      <div class="pack-top"><h2 id="hm" style="margin:0">Meenemen naar Hespori</h2><button type="button" id="hreset">Vinkjes wissen</button></div>
-      <p class="pray">Gebed: <b>Protect from Magic</b> in ranged-armour, anders <b>Protect from Missiles</b>. Ring of recoil en cannon werken niet.</p>
-      <div class="pack">
-        <label class="pk"><input type="checkbox" data-pk="spade"><img src="https://oldschool.runescape.wiki/images/Spade.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Spade</b><span class="tag req">nodig</span><small>om hem wakker te maken</small></span></label>
-        <label class="pk"><input type="checkbox" data-pk="whip"><img src="https://oldschool.runescape.wiki/images/Abyssal_whip.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Slash-wapen</b><span class="tag req">nodig</span><small>abyssal whip of dragon scimitar</small></span></label>
-        <label class="pk"><input type="checkbox" data-pk="bp"><img src="https://oldschool.runescape.wiki/images/Adamant_dart.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Adamant darts</b><span class="tag req">nodig</span><small>om de bloemknoppen kapot te gooien</small></span></label>
-        <label class="pk"><input type="checkbox" data-pk="anti"><img src="https://oldschool.runescape.wiki/images/Antidote%2B%2B%284%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Antipoison</b><span class="tag req">nodig</span><small>antidote++ of superantipoison</small></span></label>
-        <label class="pk"><input type="checkbox" data-pk="food"><img src="https://oldschool.runescape.wiki/images/Shark.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Eten</b><span class="tag req">nodig</span><small>5 tot 10 stuks</small></span></label>
-        <label class="pk"><input type="checkbox" data-pk="scb"><img src="https://oldschool.runescape.wiki/images/Super_combat_potion%284%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Super combat</b><span class="tag opt">optioneel</span><small>sneller klaar</small></span></label>
-        <label class="pk"><input type="checkbox" data-pk="ppot"><img src="https://oldschool.runescape.wiki/images/Prayer_potion%284%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Prayer potion</b><span class="tag opt">optioneel</span><small>1 is genoeg</small></span></label>
-        <label class="pk"><input type="checkbox" data-pk="dds"><img src="https://oldschool.runescape.wiki/images/Dragon_dagger%28p%2B%2B%29.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Special-wapen</b><span class="tag opt">optioneel</span><small>bijv. dragon dagger</small></span></label>
-      </div>
-      <h3>Om daarna opnieuw te planten</h3>
-      <div class="pack">
-        <label class="pk"><input type="checkbox" data-pk="seed"><img src="https://oldschool.runescape.wiki/images/Hespori_seed_1.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Hespori seed</b><span class="tag opt">optioneel</span><small>voor de volgende</small></span></label>
-        <label class="pk"><input type="checkbox" data-pk="dib"><img src="https://oldschool.runescape.wiki/images/Seed_dibber.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Seed dibber</b><span class="tag opt">optioneel</span><small>niet na Barbarian Training</small></span></label>
-        <label class="pk"><input type="checkbox" data-pk="rake"><img src="https://oldschool.runescape.wiki/images/Rake.png" alt="" width="32" height="32" onerror="this.style.visibility='hidden'"><span><b>Rake</b><span class="tag opt">optioneel</span><small>onkruid weghalen</small></span></label>
-      </div>
-    </section>
-
-    <section class="panel plan" aria-labelledby="ht">
-      <h2 id="ht">Hespori: wat levert een kill op?</h2>
-      <p class="sub">Farming-baas in de Farming Guild. Per kill krijg je 12.600 Farming-xp, altijd 1–2 anima-seeds en één worp op de droptabel hieronder.</p>
+    <div id="hesp" hidden>
+      <h2>Alle drops met live prijzen</h2>
+      <p>Een kill levert gemiddeld het bedrag hieronder op. De anima seeds (attas, iasor of kronos) en de spirit seed kun je niet verkopen en tellen niet mee.</p>
       <div class="kpis" id="hkpis"><div class="empty">Prijzen ophalen…</div></div>
-      <p class="note">De anima-seeds (attas, iasor of kronos) en de spirit seed zijn niet op de GE te koop en tellen niet mee in de waarde.</p>
-    </section>
-
-    <div class="grid">
-      <div class="panel">
-        <h2>Wat je nodig hebt</h2>
-        <ul class="steps">
-          <li><b>65 Farming</b> om de grot in de westvleugel van de Farming Guild in te mogen (boosten mag). Voor de guild zelf is 45 Farming genoeg.</li>
-          <li>Een <b>Hespori seed</b>. Niet te koop: je krijgt hem van <b>farming contracts</b> of soms bij de laatste oogst. Giant seaweed geeft er 1 op 15.</li>
-          <li><b>Rake</b>, <b>seed dibber</b> (niet nodig na Barbarian Training) en een <b>spade</b> om hem wakker te maken.</li>
-          <li>Na het planten duurt het <b>22 tot 32 uur</b> voor hij volgroeid is. De bloem bij de ingang bloeit als hij klaar is.</li>
-        </ul>
-        <label class="f" style="margin-top:14px">Jouw Farming-level (voor de pet-kans)<input id="hfarm" inputmode="numeric" value="70"></label>
-
-
+      <label class="f hlvl">Jouw Farming-level, voor de kans op de pet<input id="hfarm" inputmode="numeric" value="70"></label>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Drop</th><th>Aantal</th><th>Kans</th><th>Prijs per stuk</th><th>Gem. per kill</th></tr></thead>
+          <tbody id="hbody"></tbody>
+        </table>
       </div>
-
-      <div class="panel">
-        <h2>Het gevecht</h2>
-        <ol class="steps">
-          <li>Drink je potions, zet je gebed aan: <b>Protect from Magic</b> in ranged-armour, anders <b>Protect from Missiles</b>. Zet ook Piety aan als je dat hebt.</li>
-          <li>Graaf met je spade in de patch: Hespori wordt wakker.</li>
-          <li><b>4 bloemknoppen</b> houden hem onkwetsbaar. Schiet ze kapot met je ranged-wapen. Dat gebeurt aan het begin, op 66% en op 33% leven.</li>
-          <li>Tussen de bloemen door sla je Hespori met je slash-wapen. Hij heeft 300 levenspunten.</li>
-          <li>Zie je <b>"Hespori entangles you in some vines!"</b>: klik meteen een paar keer op een ander vakje of op Hespori, tot je los bent. Anders krijg je 40+ schade.</li>
-          <li>Hespori dood? Graaf de patch om voor je beloning en de xp. Plant daarna meteen een nieuwe seed als je er een hebt.</li>
-        </ol>
-        <p class="note">Weinig melee? Fire-spells doen dubbele schade, want Hespori is extra zwak tegen vuur.</p>
-      </div>
+      <p class="note">Prijs per stuk is wat je krijgt als je direct verkoopt, na 2% belasting.</p>
     </div>
-
-    <div class="tbar"><h2 style="margin:0">Droptabel met live prijzen</h2></div>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Drop</th><th>Aantal</th><th>Kans</th><th>Prijs per stuk</th><th>Gem. per kill</th></tr></thead>
-        <tbody id="hbody"></tbody>
-      </table>
-    </div>
-    <p class="note">Prijs per stuk = wat je krijgt als je direct verkoopt, na 2% belasting. "Gem. per kill" = kans × gemiddeld aantal × prijs. Bron: OSRS Wiki (droptabel) en prices.runescape.wiki (prijzen).</p>
   </div>
 </main>
 
@@ -674,6 +618,7 @@
 <script src="monsters.js"></script>
 <script src="boss-data.js"></script>
 <script src="boss-data-slayer.js"></script>
+<script src="boss-data-meer.js"></script>
 <script src="bosses.js"></script>
 <script src="coach.js"></script>
 </body>
