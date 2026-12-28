@@ -20,7 +20,7 @@ const MONS = [
   ["drake", "Drakes", "Drake", 84, "50-110", "", "Boots of stone (tenzij je de Elite Kourend Diary hebt)", "Stap weg als hij een vuurbal op je plek gooit. Antifire helpt tegen die schade.", "Karuulm Slayer Dungeon", "Skills necklace naar de Farming Guild, dan naar het noorden. Met fairy rings: CIR.", [33, 1197, 10196, 0], "draak konar brimstone"],
   ["elf", "Elves", "Elf_Warrior_%281%29", 1, "110-170", "Regicide", "", "Met Song of the Elves zijn de elven in Prifddinas veel makkelijker te bereiken.", "Iorwerth Camp", "Iorwerth camp teleport.", [0, 2200, 3249, 0], "elven prifddinas"],
   ["firegiant", "Fire giants", "Fire_giant", 1, "130-200", "", "", "Makkelijke taak: Protect from Melee aan en doorslaan.", "Catacombs of Kourend", "Xeric's talisman naar Xeric's Heart, dan het standbeeld in.", [32, 1629, 10056, 0], "reus vuur"],
-  ["fossilwyvern", "Fossil Island wyverns", "Spitting_Wyvern", 66, "20-50", "Bone Voyage en Elemental Workshop I", "Eén van deze schilden: dragonfire shield (dfs), dragonfire ward, elemental shield of mind shield", "Een dragonfire shield (dfs) werkt goed tegen hun ijsadem. Het goedkope anti-dragon shield is een ander schild en werkt hier niet. Antifire ook niet. Spitting wyverns gaan het snelst. Wil je ze nooit meer: Stop the Wyvern (500 punten).", "Wyvern Cave, Fossil Island", "Digsite pendant naar Fossil Island, dan de Magic Mushtree naar Mushroom Meadow.", [30, 3604, 10266, 0], "wyvern draak"],
+  ["fossilwyvern", "Fossil Island wyverns", "Spitting_Wyvern", 66, "20-50", "Bone Voyage en Elemental Workshop I", "Eén van deze schilden: dragonfire shield (dfs), dragonfire ward, elemental shield of mind shield", "Een dragonfire shield (dfs) werkt goed tegen hun ijsadem. Het goedkope anti-dragon shield is een ander schild en werkt hier niet. Antifire ook niet. Spitting wyverns zijn het makkelijkst. Wil je ze nooit meer: Stop the Wyvern (500 punten).", "Wyvern Cave, Fossil Island", "Digsite pendant naar Fossil Island, dan de Magic Mushtree naar Mushroom Meadow.", [30, 3604, 10266, 0], "wyvern draak"],
   ["frostdragon", "Frost dragons", "Frost_dragon", 1, "70-120", "87 Sailing en een deel van Dragon Slayer I", "Anti-dragon shield of antifire", "Zwak voor vuur-spells en crush, dus je bludgeon is goed.", "Grimstone Dungeon", "Met je boot naar Grimstone. Met fairy rings: DLP.", [-1, 2862, 10458, 0], "draak ijs sailing"],
   ["gargoyle", "Gargoyles", "Gargoyle", 75, "130-200", "Priest in Peril", "Rock hammer", "Sla ze op het einde dood met de rock hammer. Met Gargoyle Smasher (120 punten) gaat dat vanzelf. Je bludgeon (crush) is hier heel goed.", "Slayer Tower (kelder)", "Slayer ring naar de Slayer Tower. Met fairy rings: CKS.", [14, 3432, 9937, 0], "garg grotesque guardians"],
   ["greaterdemon", "Greater demons", "Greater_demon", 1, "130-200", "", "", "Zet Protect from Melee aan. In de Catacombs krijg je ook kans op totem-stukken.", "Catacombs of Kourend", "Xeric's talisman naar Xeric's Heart, dan het standbeeld in.", [32, 1689, 10088, 0], "kril zamorak demon"],
@@ -58,12 +58,19 @@ function outfitHtml(kind, weapon) {
   return `<h2 style="margin:0">${title}</h2><p class="sub" style="margin:6px 0 12px">${weapon ? sub.replace("whip", esc(ITEMS[weapon][1].toLowerCase())) : sub}</p>
     <div class="pack">${rows.map(([k, f, n, tag, cls, d, ge]) => packRow(k, f, n, tag, cls, (ge ? `<span data-gp="${esc(n)}">–</span> · ` : "") + esc(d))).join("")}</div>${note ? `<p class="note">${note}</p>` : ""}`;
 }
+const dropPk = list => `<div class="pack">${list.map(([n, q, r]) => `<div class="pk">${pic(DROP_IMG[n] || encodeURIComponent(n.replace(/ /g, "_")).replace(/[()']/g, c => "%" + c.charCodeAt(0).toString(16)))}<span><b>${esc(n)}</b><small><b class="dp" data-gs="${esc(n)}">–</b>${q && q !== "1" ? ` · ${esc(q)} stuks` : ""}<br>${r === 1 ? "valt altijd" : "kans 1 op " + gp(r)}</small></span></div>`).join("")}</div>`;
+// Taak met meerdere soorten: eerst de soorten naast elkaar, dan de drops per groep
+const soortenHtml = s => `<div class="panel drops"><h2 style="margin:0">${esc(s.kop)}</h2><p class="sub" style="margin:6px 0 12px">${esc(s.uitleg)}</p>
+    <div class="soorten">${s.soorten.map(([n, img, tip, lvl, hp, xp, max, m, x, y]) => `<div class="soort">${pic(img)}<div><h3>${esc(n)}</h3><p>${esc(tip)}</p><dl><div><dt>Slayer</dt><dd>${lvl}</dd></div><div><dt>Hp</dt><dd>${hp}</dd></div><div><dt>Xp</dt><dd>${xp}</dd></div><div><dt>Max hit</dt><dd>${max}</dd></div></dl><a class="maplink" href="https://maps.runescape.wiki/osrs/#2/${m}/0/${x}/${y}" aria-label="Kaart van ${esc(n)}">Kaart</a></div></div>`).join("")}</div>
+    ${s.drops.map(([kop, list, note]) => `<h2 style="margin:22px 0 10px">${esc(kop)}</h2>${dropPk(list)}<p class="note">${esc(note)}</p>`).join("")}
+    <p class="sub" style="margin:12px 0 0">Prijs per stuk als je verkoopt, na belasting.</p></div>`;
 function dropsHtml(id) {
+  if (SOORTEN[id]) return soortenHtml(SOORTEN[id]);
   const [list, extra] = DROPS[id] || [[], 0], note = MORE[id]?.n || DROP_NOTE[id] || "";
   const what = [HERB[id][0] !== "nee" && "herbs", extra > 1 && "seeds"].filter(Boolean).join(" en ");
   const also = what && `Raap ook de <b>${what}</b> op.`;
   return `<div class="panel drops"><h2 style="margin:0">Goede drops</h2>${list.length ? `<p class="sub" style="margin:6px 0 12px">Prijs per stuk als je verkoopt, na belasting.</p>
-    <div class="pack">${list.map(([n, q, r]) => `<div class="pk">${pic(DROP_IMG[n] || encodeURIComponent(n.replace(/ /g, "_")).replace(/[()']/g, c => "%" + c.charCodeAt(0).toString(16)))}<span><b>${esc(n)}</b><small><b class="dp" data-gs="${esc(n)}">–</b>${q && q !== "1" ? ` · ${esc(q)} stuks` : ""}<br>${r === 1 ? "valt altijd" : "kans 1 op " + gp(r)}</small></span></div>`).join("")}</div>` : ""}
+    ${dropPk(list)}` : ""}
     ${also || note ? `<p class="note">${[also, esc(note)].filter(Boolean).join(" ")}</p>` : ""}</div>`;
 }
 

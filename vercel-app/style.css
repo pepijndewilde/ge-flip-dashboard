@@ -163,6 +163,15 @@ tr.lock td{opacity:.5}
 div.pk{cursor:default}
 .outfit{margin-bottom:16px}
 .wissel{margin:16px 0}
+.soorten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21em),1fr));gap:8px}
+.soort{display:flex;gap:14px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+.soort img{width:56px;height:56px;object-fit:contain;flex:none}
+.soort h3{margin:0;font-size:17px}
+.soort p{margin:4px 0 8px}
+.soort dl{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 8px}
+.soort dt{color:var(--dim);font-size:13px}
+.soort dd{margin:0;font-weight:700}
+.soort .maplink{display:inline-flex;align-items:center;min-height:44px}
 .tboss{display:flex;gap:16px;align-items:flex-start;margin-top:16px}
 .tboss img{width:72px;height:72px;object-fit:contain;flex:none}
 .tboss h2{margin:0}
