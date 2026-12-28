@@ -252,7 +252,7 @@ Object.assign(GIDS, {
     aanval: [
       {i: "Corporeal_Beast_-_Magic_attack_%283%29", n: "Grote witte bal", p: "magic", z: "Zijn zwaarste aanval.", d: "Protect from Magic. Er komt een deel doorheen, dus houd je hitpoints boven de 65.", s: "tot 65 zonder prayer"},
       {i: "Corporeal_Beast_-_Magic_attack_%281%29", n: "Splitsende bal", z: "Een bal die op de grond in stukken springt.", d: "Loop 5 vakjes weg van waar hij landt.", s: "ongeveer 30"},
-      {i: "Corporeal_Beast", n: "Klap", p: "melee", z: "Hij slaat als je naast hem staat.", d: "Laat Protect from Magic aan. Zijn magic is veel erger.", s: "tot 33"},
+      {i: "Corporeal_Beast", n: "Klap", z: "Hij slaat als je naast hem staat.", d: "Laat Protect from Magic aan. Zijn magic is veel erger.", s: "tot 33"},
       {i: "Corporeal_Beast", n: "Stomp", z: "Je staat onder hem.", d: "Ga nooit onder hem staan.", s: "tot 51"},
       {i: "Dark_energy_core", n: "Dark energy core", z: "Een zwarte bol springt naar je toe en healt hem.", d: "Loop <b>minstens 2 vakjes</b> weg.", s: "loopt op, en hij healt"}
     ],
