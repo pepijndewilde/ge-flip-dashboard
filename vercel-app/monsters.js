@@ -55,7 +55,7 @@ const place = ([n, d, m, x, y, z]) => `<div class="pk"><span><b>${esc(n)}</b><sm
 function outfitHtml(kind, weapon) {
   const [title, sub, keys, note] = OUTFITS[kind];
   const rows = keys.split(" ").filter(k => !(weapon && k === "whip")).map(k => GEAR[k]);
-  return `<h2 style="margin:0">${title}</h2><p class="sub" style="margin:6px 0 12px">${weapon ? `Met je ${esc(ITEMS[weapon][1].toLowerCase())}. Proselyte scheelt veel prayer potions.` : sub}</p>
+  return `<h2 style="margin:0">${title}</h2><p class="sub" style="margin:6px 0 12px">${weapon ? sub.replace("whip", esc(ITEMS[weapon][1].toLowerCase())) : sub}</p>
     <div class="pack">${rows.map(([k, f, n, tag, cls, d, ge]) => packRow(k, f, n, tag, cls, (ge ? `<span data-gp="${esc(n)}">–</span> · ` : "") + esc(d))).join("")}</div>${note ? `<p class="note">${note}</p>` : ""}`;
 }
 function dropsHtml(id) {
@@ -66,6 +66,18 @@ function dropsHtml(id) {
     <div class="pack">${list.map(([n, q, r]) => `<div class="pk">${pic(DROP_IMG[n] || encodeURIComponent(n.replace(/ /g, "_")).replace(/[()']/g, c => "%" + c.charCodeAt(0).toString(16)))}<span><b>${esc(n)}</b><small><b class="dp" data-gs="${esc(n)}">–</b>${q && q !== "1" ? ` · ${esc(q)} stuks` : ""}<br>${r === 1 ? "valt altijd" : "kans 1 op " + gp(r)}</small></span></div>`).join("")}</div>` : ""}
     ${also || note ? `<p class="note">${[also, esc(note)].filter(Boolean).join(" ")}</p>` : ""}</div>`;
 }
+
+// Outfit, route, stappen, spullen en plekken voor één manier van vechten
+const uitleg = (id, m) => `<div class="panel outfit">${outfitHtml(m.o, m.w)}</div>
+  <div class="grid">
+    <div class="panel"><h2>Zo kom je er</h2>${ol(m.r)}<h2 style="margin-top:18px">Tijdens de taak</h2>${ol(m.s)}</div>
+    <div class="panel">
+      <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" class="slreset">Vinkjes wissen</button></div>
+      <div class="pack" style="margin-top:12px">${m.i.split(" ").map(c => { const need = c[0] === "!", k = need ? c.slice(1) : c, [f, n, d] = ITEMS[k]; return packRow(id + "-" + k, f, n, need ? "nodig" : "optioneel", need ? "req" : "opt", esc(d)); }).join("")}</div>
+      <h2 style="margin-top:18px">Waar ze zitten</h2>
+      <div class="pack">${m.l.map(place).join("")}</div>
+    </div>
+  </div>`;
 
 mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, mee, tip, plek]) => {
   const m = MORE[id];
@@ -81,16 +93,8 @@ mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, 
       <div class="kpi"><b>${esc(m.xp)} xp</b><span>Slayer-xp per kill</span></div>
       <div class="kpi"><b>Max ${esc(m.max)}</b><span>hun hoogste hit</span></div>
     </div>
-    <div class="panel outfit">${outfitHtml(m.o, m.w)}</div>
-    <div class="grid">
-      <div class="panel"><h2>Zo kom je er</h2>${ol(m.r)}<h2 style="margin-top:18px">Tijdens de taak</h2>${ol(m.s)}</div>
-      <div class="panel">
-        <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" class="slreset">Vinkjes wissen</button></div>
-        <div class="pack" style="margin-top:12px">${m.i.split(" ").map(c => { const need = c[0] === "!", k = need ? c.slice(1) : c, [f, n, d] = ITEMS[k]; return packRow(id + "-" + k, f, n, need ? "nodig" : "optioneel", need ? "req" : "opt", esc(d)); }).join("")}</div>
-        <h2 style="margin-top:18px">Waar ze zitten</h2>
-        <div class="pack">${m.l.map(place).join("")}</div>
-      </div>
-    </div>
+    ${m.melee ? `<label class="wissel"><span>Magic</span><input type="checkbox" role="switch" aria-label="Melee in plaats van magic"><span>Melee</span></label>
+    <div>${uitleg(id, m)}</div><div hidden>${uitleg(id, m.melee)}</div>` : uitleg(id, m)}
     ${dropsHtml(id)}
   </div></details>`;
 }).join(""));
@@ -98,7 +102,13 @@ mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, 
 for (const [id, [mee, why]] of Object.entries(HERB)) {
   const card = $("mon-" + id);
   card.querySelector(".kpis").insertAdjacentHTML("beforebegin", `<p class="herb ${mee}">${pic("Herb_sack")}<span><b>Herb sack: ${{ja: "ja, meenemen", mag: "mag, hoeft niet", nee: "nee, thuislaten"}[mee]}</b><br>${esc(why)}</span></p>`);
-  if (mee !== "nee") card.querySelector(".slreset").closest(".pack-top").nextElementSibling.insertAdjacentHTML("beforeend", packRow(id + "-sack", "Herb_sack", "Herb sack", mee === "ja" ? "meenemen" : "optioneel", mee === "ja" ? "req" : "opt", "zet hem op Open, dan gaan herbs er vanzelf in"));
+  if (mee !== "nee") for (const b of card.querySelectorAll(".slreset")) b.closest(".pack-top").nextElementSibling.insertAdjacentHTML("beforeend", packRow(id + "-sack", "Herb_sack", "Herb sack", mee === "ja" ? "meenemen" : "optioneel", mee === "ja" ? "req" : "opt", "zet hem op Open, dan gaan herbs er vanzelf in"));
+}
+// Wisselen tussen magic en melee op één kaart
+for (const w of mbox.querySelectorAll(".wissel")) {
+  const knop = w.querySelector("input"), magic = w.nextElementSibling, melee = magic.nextElementSibling;
+  const wissel = () => { magic.hidden = knop.checked; melee.hidden = !knop.checked; };
+  knop.addEventListener("change", wissel); wissel();
 }
 // De drie kaarten die in de pagina zelf staan krijgen dezelfde outfit en drops
 for (const b of mbox.querySelectorAll("[data-outfit]")) b.innerHTML = outfitHtml(b.dataset.outfit);
