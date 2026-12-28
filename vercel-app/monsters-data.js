@@ -112,6 +112,7 @@ const OUTFITS = {
   wildr: ["Mijn ranged-outfit voor de Wilderness", "Goedkoop, op je blowpipe na.", "pipe bbody blegs wglory ava", ""],
   wildm: ["Mijn magic-outfit voor de Wilderness", "Goedkoop, op je trident na.", "tri bbody blegs wglory", ""],
   wildb: ["Mijn melee-outfit voor de Wilderness", "Goedkoop, op je bludgeon na.", "blud bbody blegs salve", ""],
+  corp: ["Mijn melee-outfit met speer", "Met een speer die je nog moet kopen of lenen.", "helm ags btop bbot glory fcape boots bglov", ""],
   skill: ["Mijn outfit voor skilling-bosses", "Licht, want je loopt veel.", "pick grac", ""],
   rex: ["Mijn outfit voor Dagannoth Rex", "Je trident met melee-armour.", "helmi tri btop bbot fcape glory boots bglov", ""],
   whip: ["Mijn melee-outfit", "Met je whip. Proselyte scheelt veel prayer potions.", "helm whip ags ptop pbot glory fcape boots bglov", ""],
