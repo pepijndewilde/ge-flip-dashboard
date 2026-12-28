@@ -314,7 +314,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 .bkop>img{width:clamp(96px,20vw,250px);height:clamp(110px,18vw,220px);object-fit:contain;flex:none}
 .bkop .cst{font-size:16px}
 .bkop .cst::before{background:#5ed39a}.bkop .cst.nog::before{background:none;border-color:#ffb3a3}.bkop .cst.vraag::before{background:#ffc94d}
-.bfeit{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 20px;margin:20px 0}
+.bfeit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px;margin:20px 0}
 .bfeit dt{color:var(--dim);font-size:15px}
 .bfeit dd{margin:0;font-size:18px;font-weight:700;line-height:1.25}
 .bspring{display:flex;flex-wrap:wrap;gap:8px}
