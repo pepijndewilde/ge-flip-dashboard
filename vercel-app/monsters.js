@@ -67,6 +67,9 @@ function dropsHtml(id) {
     ${also || note ? `<p class="note">${[also, esc(note)].filter(Boolean).join(" ")}</p>` : ""}</div>`;
 }
 
+// Verwijzing naar de bosspagina die bij deze taak hoort
+const bossLink = ([id, img, naam, tekst]) => `<div class="panel tboss">${pic(img)}<div><h2>${esc(naam)}</h2><p>${esc(tekst)}</p><a href="#boss-${id}">Bekijk gear en uitleg</a></div></div>`;
+
 // Outfit, route, stappen, spullen en plekken voor één manier van vechten
 const uitleg = (id, m) => `<div class="panel outfit">${outfitHtml(m.o, m.w)}</div>
   <div class="grid">
@@ -95,6 +98,7 @@ mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, 
     </div>
     ${m.melee ? `<div class="cseg vol wissel" role="group" aria-label="Melee of magic"><button type="button" aria-pressed="true">Melee</button><button type="button" aria-pressed="false">Magic</button></div>
     <div>${uitleg(id, m.melee)}</div><div hidden>${uitleg(id, m)}</div>` : uitleg(id, m)}
+    ${m.boss ? bossLink(m.boss) : ""}
     ${dropsHtml(id)}
   </div></details>`;
 }).join(""));

@@ -163,6 +163,11 @@ tr.lock td{opacity:.5}
 div.pk{cursor:default}
 .outfit{margin-bottom:16px}
 .wissel{margin:16px 0}
+.tboss{display:flex;gap:16px;align-items:flex-start;margin-top:16px}
+.tboss img{width:72px;height:72px;object-fit:contain;flex:none}
+.tboss h2{margin:0}
+.tboss p{margin:6px 0 0;max-width:60ch}
+.tboss a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
 .tag.own{border:1px solid var(--win);color:var(--win)}
 .pk small span{display:inline}
 .drops{margin-top:16px}

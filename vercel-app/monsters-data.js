@@ -168,7 +168,7 @@ const MORE = {
   frostdragon: {o: "bandos", xp: "235,5", max: "16, dragonfire 50", p: PM, i: "!saf !ppot food scb", r: ["Vaar de eerste keer met je boot naar <b>Grimstone</b>.", "Daarna kan het ook met fairy ring <b>DLP</b>."],
     s: ["Drink <b>super antifire</b>. Dan kun je je bludgeon gebruiken, want crush werkt hier het best.", "Heb je dat niet? Doe dan je whip, anti-dragon shield en gewone antifire.", "Zet <b>Protect from Melee</b> aan.", "Neem alle <b>bones</b> mee. Die zijn veel waard."],
     l: [["Grimstone Dungeon", "Je cannon werkt hier niet op ze.", -1, 2862, 10458]]},
-  gargoyle: {o: "guthan", xp: "105", max: "11", p: PM, i: "!hammer !ppot food slring scb", r: ["Slayer ring → <b>Slayer Tower</b>.", "Ga binnen de trap af naar de <b>kelder</b>."],
+  gargoyle: {boss: ["guardians", "thumb/Dusk.png/150px-Dusk", "Grotesque Guardians", "De boss-versie van gargoyles, op het dak van de Slayer Tower. Je mag ze doen op deze taak, als je de brittle key hebt gebruikt. Die laten gargoyles vallen op je taak, ongeveer 1 op 150."], o: "guthan", xp: "105", max: "11", p: PM, i: "!hammer !ppot food slring scb", r: ["Slayer ring → <b>Slayer Tower</b>.", "Ga binnen de trap af naar de <b>kelder</b>."],
     s: ["Zet <b>Protect from Melee</b> aan en gebruik je <b>bludgeon</b>. Crush is hun zwakke plek.", "Bijna dood? Gebruik je <b>rock hammer</b>. Met Gargoyle Smasher (120 punten) gaat dat vanzelf.", "Raap alle <b>rune-items</b> op. Dit is een goede taak voor geld."],
     l: [["Slayer Tower: kelder", "12 stuks, alleen met de taak. Mijn advies.", 14, 3432, 9937], ["Slayer Tower: bovenste verdieping", "8 stuks.", 0, 3439, 3542, 2]]},
   greaterdemon: {o: "bandos", xp: "87 tot 130", max: "10", p: PM, i: "!ppot food xeric cannon scb", r: cata("noordoosten"),

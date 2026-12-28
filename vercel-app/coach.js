@@ -33,6 +33,7 @@ const BAAS = [
   {id: "barrows", img: "Dharok_the_Wretched", naam: "Barrows", m: "Barrows", kc: "Barrows Chests", eis: {}, quest: "Priest in Peril"},
   {id: "graardor", img: "General_Graardor", naam: "General Graardor", m: "Killing General Graardor", kc: "General Graardor", eis: {Strength: 70}, extra: "40 Bandos-kills per bezoek"},
   {id: "cerberus", img: "Cerberus", naam: "Cerberus", m: "Killing Cerberus", kc: "Cerberus", eis: {Slayer: 91}, extra: "een hellhound-taak"},
+  {id: "guardians", img: "Dusk", naam: "Grotesque Guardians", m: "Killing the Grotesque Guardians", kc: "Grotesque Guardians", eis: {Slayer: 75}, quest: "Priest in Peril", extra: "een gargoyle-taak"},
   {id: "hydra", img: "Alchemical_Hydra_%28serpentine%29", naam: "Alchemical Hydra", m: "Killing the Alchemical Hydra", kc: "Alchemical Hydra", eis: {Slayer: 95}, extra: "een hydra-taak"}
 ];
 
