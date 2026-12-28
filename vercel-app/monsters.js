@@ -93,8 +93,8 @@ mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, 
       <div class="kpi"><b>${esc(m.xp)} xp</b><span>Slayer-xp per kill</span></div>
       <div class="kpi"><b>Max ${esc(m.max)}</b><span>hun hoogste hit</span></div>
     </div>
-    ${m.melee ? `<label class="wissel"><span>Magic</span><input type="checkbox" role="switch" aria-label="Melee in plaats van magic"><span>Melee</span></label>
-    <div>${uitleg(id, m)}</div><div hidden>${uitleg(id, m.melee)}</div>` : uitleg(id, m)}
+    ${m.melee ? `<div class="cseg vol wissel" role="group" aria-label="Melee of magic"><button type="button" aria-pressed="true">Melee</button><button type="button" aria-pressed="false">Magic</button></div>
+    <div>${uitleg(id, m.melee)}</div><div hidden>${uitleg(id, m)}</div>` : uitleg(id, m)}
     ${dropsHtml(id)}
   </div></details>`;
 }).join(""));
@@ -104,11 +104,12 @@ for (const [id, [mee, why]] of Object.entries(HERB)) {
   card.querySelector(".kpis").insertAdjacentHTML("beforebegin", `<p class="herb ${mee}">${pic("Herb_sack")}<span><b>Herb sack: ${{ja: "ja, meenemen", mag: "mag, hoeft niet", nee: "nee, thuislaten"}[mee]}</b><br>${esc(why)}</span></p>`);
   if (mee !== "nee") for (const b of card.querySelectorAll(".slreset")) b.closest(".pack-top").nextElementSibling.insertAdjacentHTML("beforeend", packRow(id + "-sack", "Herb_sack", "Herb sack", mee === "ja" ? "meenemen" : "optioneel", mee === "ja" ? "req" : "opt", "zet hem op Open, dan gaan herbs er vanzelf in"));
 }
-// Wisselen tussen magic en melee op één kaart
+// Kiezen tussen melee en magic op één kaart
 for (const w of mbox.querySelectorAll(".wissel")) {
-  const knop = w.querySelector("input"), magic = w.nextElementSibling, melee = magic.nextElementSibling;
-  const wissel = () => { magic.hidden = knop.checked; melee.hidden = !knop.checked; };
-  knop.addEventListener("change", wissel); wissel();
+  const knoppen = [...w.children], delen = [w.nextElementSibling, w.nextElementSibling.nextElementSibling];
+  knoppen.forEach((k, i) => k.addEventListener("click", () => {
+    knoppen.forEach((b, j) => { b.setAttribute("aria-pressed", i === j); delen[j].hidden = i !== j; });
+  }));
 }
 // De drie kaarten die in de pagina zelf staan krijgen dezelfde outfit en drops
 for (const b of mbox.querySelectorAll("[data-outfit]")) b.innerHTML = outfitHtml(b.dataset.outfit);
