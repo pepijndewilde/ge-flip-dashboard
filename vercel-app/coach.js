@@ -16,7 +16,8 @@ let KLAAR = lees("coklaar", {}), STAP = lees("costap", {}), LATER = lees("colate
 let TIJD = lees("cotijd", 60);
 
 const lvl = s => ACC && ACC.skills[s] ? ACC.skills[s].level : null;
-const kc = k => (ACC && ACC.kills[k]) || 0;
+const kcVan = (kills, k) => [].concat(k).reduce((s, x) => s + (kills[x] || 0), 0); // k mag een lijst zijn, zoals bij de Dagannoth Kings
+const kc = k => ACC ? kcVan(ACC.kills, k) : 0;
 const questKlaar = q => ACC && ACC.quests ? ACC.quests[q] === 2 : null;
 const nogXp = (s, l) => Math.max(0, XPL[l] - ACC.skills[s].xp);
 const mist = eis => Object.entries(eis).filter(([s, l]) => (lvl(s) ?? 0) < l);
@@ -26,16 +27,29 @@ const methode = n => GELD && GELD.uur.find(m => m.naam === n);
 /* --- gegevens --- */
 // m = geldmethode op de Wiki, kc = naam op de hiscores, eis = levels. De uitleg per boss staat in boss-data.js
 const BAAS = [
-  {id: "vorkath", img: "Vorkath", naam: "Vorkath", m: "Killing Vorkath (Toxic blowpipe)", kc: "Vorkath", eis: {Magic: 75, Smithing: 70, Mining: 68, Crafting: 62, Agility: 60, Thieving: 60, Construction: 50}, quest: "Dragon Slayer II"},
+  {id: "vorkath", img: "Vorkath", naam: "Vorkath", m: "Killing Vorkath (Toxic blowpipe)", kc: "Vorkath", eis: {Magic: 75, Smithing: 70, Mining: 68, Crafting: 62, Agility: 60, Thieving: 60, Construction: 50}, quest: "Dragon Slayer II", taak: "blue dragons"},
   {id: "zulrah", img: "Zulrah_%28serpentine%29", naam: "Zulrah", m: "Killing Zulrah", kc: "Zulrah", eis: {}, quest: "Regicide", deels: "tot Port Tyras"},
   {id: "moons", img: "Blue_Moon", naam: "Moons of Peril", m: "Moons of Peril", kc: "Lunar Chests", eis: {}, quest: "Perilous Moons"},
-  {id: "kraken", img: "Kraken", naam: "Kraken", m: "Killing the Kraken", kc: "Kraken", eis: {Slayer: 87, Magic: 50}, extra: "een kraken-taak"},
+  {id: "kraken", img: "Kraken", naam: "Kraken", m: "Killing the Kraken", kc: "Kraken", eis: {Slayer: 87, Magic: 50}, extra: "een kraken-taak", taak: "cave krakens"},
   {id: "barrows", img: "Dharok_the_Wretched", naam: "Barrows", m: "Barrows", kc: "Barrows Chests", eis: {}, quest: "Priest in Peril"},
   {id: "graardor", img: "General_Graardor", naam: "General Graardor", m: "Killing General Graardor", kc: "General Graardor", eis: {Strength: 70}, extra: "40 Bandos-kills per bezoek"},
-  {id: "cerberus", img: "Cerberus", naam: "Cerberus", m: "Killing Cerberus", kc: "Cerberus", eis: {Slayer: 91}, extra: "een hellhound-taak"},
-  {id: "sire", img: "Abyssal_Sire", naam: "Abyssal Sire", m: "Killing the Abyssal Sire", kc: "Abyssal Sire", eis: {Slayer: 85}, extra: "een abyssal demon-taak"},
-  {id: "guardians", img: "Dusk", naam: "Grotesque Guardians", m: "Killing the Grotesque Guardians", kc: "Grotesque Guardians", eis: {Slayer: 75}, quest: "Priest in Peril", extra: "een gargoyle-taak"},
-  {id: "hydra", img: "Alchemical_Hydra_%28serpentine%29", naam: "Alchemical Hydra", m: "Killing the Alchemical Hydra", kc: "Alchemical Hydra", eis: {Slayer: 95}, extra: "een hydra-taak"}
+  {id: "cerberus", img: "Cerberus", naam: "Cerberus", m: "Killing Cerberus", kc: "Cerberus", eis: {Slayer: 91}, extra: "een hellhound-taak", taak: "hellhounds"},
+  {id: "sire", img: "Abyssal_Sire", naam: "Abyssal Sire", m: "Killing the Abyssal Sire", kc: "Abyssal Sire", eis: {Slayer: 85}, extra: "een abyssal demon-taak", taak: "abyssal demons"},
+  {id: "guardians", img: "Dusk", naam: "Grotesque Guardians", m: "Killing the Grotesque Guardians", kc: "Grotesque Guardians", eis: {Slayer: 75}, quest: "Priest in Peril", extra: "een gargoyle-taak", taak: "gargoyles"},
+  {id: "hydra", img: "Alchemical_Hydra_%28serpentine%29", naam: "Alchemical Hydra", m: "Killing the Alchemical Hydra", kc: "Alchemical Hydra", eis: {Slayer: 95}, extra: "een hydra-taak", taak: "hydras"},
+  // Ook te doen op een slayer-taak. plan: false = niet vanzelf in het dagplan zetten
+  {id: "araxxor", img: "Araxxor", naam: "Araxxor", m: "Killing Araxxor", kc: "Araxxor", eis: {Slayer: 92}, quest: "Priest in Peril", extra: "een araxyte-taak", taak: "araxytes"},
+  {id: "thermy", img: "Thermonuclear_smoke_devil", naam: "Thermonuclear smoke devil", m: "Killing the Thermonuclear smoke devil", kc: "Thermonuclear Smoke Devil", eis: {Slayer: 93}, extra: "een smoke devil-taak", taak: "smoke devils"},
+  {id: "shellbane", img: "Shellbane_gryphon", naam: "Shellbane gryphon", m: "", kc: "Shellbane Gryphon", eis: {Slayer: 51, Construction: 48, Sailing: 45, Hunter: 45, Woodcutting: 40, Crafting: 34}, quest: "Troubled Tortugans", extra: "een gryphon-taak", taak: "gryphons"},
+  {id: "kbd", img: "King_Black_Dragon", naam: "King Black Dragon", m: "Killing the King Black Dragon", kc: "King Black Dragon", eis: {}, taak: "black dragons", plan: false},
+  {id: "kq", img: "Kalphite_Queen", naam: "Kalphite Queen", m: "Killing the Kalphite Queen", kc: "Kalphite Queen", eis: {}, taak: "kalphites", plan: false},
+  {id: "dks", img: "Dagannoth_Rex", naam: "Dagannoth Kings", m: "Killing Dagannoth Kings (Rex only)", kc: ["Dagannoth Rex", "Dagannoth Prime", "Dagannoth Supreme"], eis: {}, taak: "dagannoth", plan: false},
+  {id: "kree", img: "Kree%27arra", naam: "Kree'arra", m: "Killing Kree'arra", kc: "Kree'Arra", eis: {Ranged: 70}, extra: "40 Armadyl-kills per bezoek", taak: "aviansie"},
+  {id: "kril", img: "K%27ril_Tsutsaroth", naam: "K'ril Tsutsaroth", m: "Killing K'ril Tsutsaroth", kc: "K'ril Tsutsaroth", eis: {Hitpoints: 70}, extra: "40 Zamorak-kills per bezoek", taak: "greater demons"},
+  {id: "skotizo", img: "Skotizo", naam: "Skotizo", m: "", kc: "Skotizo", eis: {}, extra: "een dark totem", taak: "greater demons en black demons"},
+  {id: "titans", img: "Branda_the_Fire_Queen", naam: "Royal Titans", m: "Looting Branda the Fire Queen", kc: "The Royal Titans", eis: {}, taak: "fire giants (alleen Branda)", plan: false},
+  {id: "jad", img: "TzTok-Jad", naam: "TzTok-Jad", m: "", kc: "TzTok-Jad", eis: {}, taak: "TzHaar"},
+  {id: "zuk", img: "TzKal-Zuk", naam: "TzKal-Zuk", m: "", kc: "TzKal-Zuk", eis: {}, extra: "een ingeleverde fire cape", wanneer: "eenmalig", taak: "TzHaar (na je eerste Zuk-kill)"}
 ];
 
 // Doelen, op volgorde van wat het meeste oplevert. l = levels, q = quest, t = zelf afvinken
@@ -56,7 +70,7 @@ const DOEL = [
 const MIJL = {
   Mining: [[68, "nodig voor Dragon Slayer II, en dus voor Vorkath"]], Magic: [[75, "Mage Arena II en Dragon Slayer II"], [94, "Ice Barrage zonder magic potions"]],
   Farming: [[65, "Hespori en de Farming Guild-patches"], [68, "palm trees planten"], [75, "magic trees planten"], [81, "dragonfruit trees planten"], [85, "fruitboom in de Farming Guild"]],
-  Slayer: [[80, "nechryaels"], [85, "abyssal demons en de Abyssal Sire"], [87, "Kraken"], [91, "Cerberus"], [95, "Alchemical Hydra"]], Cooking: [[70, "Recipe for Disaster"]],
+  Slayer: [[80, "nechryaels"], [85, "abyssal demons en de Abyssal Sire"], [87, "Kraken"], [91, "Cerberus"], [92, "Araxxor"], [93, "Thermonuclear smoke devil"], [95, "Alchemical Hydra"]], Cooking: [[70, "Recipe for Disaster"]],
   Smithing: [[70, "Dragon Slayer II"], [85, "runite bars maken", "Smelting runite bars at Blast Furnace"]], Hunter: [[80, "zwarte chinchompas", "Hunting black chinchompas"]],
   Runecraft: [[77, "blood runes maken", "Crafting blood runes"]], Agility: [[60, "Dragon Slayer II"], [70, "kortere weg in Taverley Dungeon"]], Thieving: [[60, "Dragon Slayer II"], [82, "vyres beroven", "Pickpocketing vyres"]],
   Herblore: [[65, "sanfew serums maken", "Making sanfew serum(4)"]], Prayer: [[70, "Piety"]], Crafting: [[62, "Dragon Slayer II"]], Construction: [[50, "Dragon Slayer II"]]
@@ -104,7 +118,7 @@ function taken() {
   if (ACC && TIJD >= 60 && typeof BOOM !== "undefined" && BOOM.xp) uit.push({id: "tree", img: "Yew_sapling", t: "Tree run", min: 10, gp: -BOOM.kost, xp: BOOM.xp, wacht: 960, sub: short(BOOM.xp) + " Farming-xp", naar: "farming"});
   if (farm >= 65 && typeof HESP !== "undefined" && HESP) uit.push({id: "hesp", img: "Farming_icon", t: "Hespori", min: 5, gp: HESP, wacht: 1920, sub: "als hij volgroeid is, 12,6K xp", naar: "hespori"});
   if (TIJD >= 120 && typeof TASK !== "undefined" && TASK && $("mon-" + TASK)) uit.push({id: "slay", img: "Slayer_icon", t: "Slayer: " + $("mon-" + TASK).querySelector("b").textContent.toLowerCase(), min: 45, gp: null, wacht: null, sub: "je huidige taak", naar: "slayer"});
-  const b = bazen().find(x => x.st === "kan" && x.gp && !x.extra);
+  const b = bazen().find(x => x.st === "kan" && x.gp && !x.extra && x.plan !== false);
   const over = TIJD - uit.filter(t => !wachtTot(t)).reduce((s, t) => s + t.min, 0);
   if (b && over >= 10) uit.push({id: "baas", img: b.img, t: b.naam, min: over, gp: b.gp * over / 60, wacht: null, sub: b.n ? gp(b.n) + " kills" : "past bij je gear", naar: "boss-" + b.id});
   return uit;
@@ -128,7 +142,7 @@ function voortgang() {
   const dag = Object.keys(mijn).sort().find(k => k >= grens); if (!dag) return "";
   const oud = mijn[dag], sinds = dag === dagVan(Date.now()) ? "vandaag" : new Date(dag + "T12:00").toLocaleDateString("nl-NL", {weekday: "long", day: "numeric", month: "long"});
   const xp = Object.entries(ACC.skills).map(([s, v]) => [s, v.xp - (oud.xp[s] ?? v.xp)]).filter(x => x[1] > 0 && x[0] !== "Overall").sort((a, b) => b[1] - a[1]);
-  const kills = BAAS.map(b => [b.naam, kc(b.kc) - (oud.kc[b.kc] || 0)]).filter(x => x[1] > 0);
+  const kills = BAAS.map(b => [b.naam, kc(b.kc) - kcVan(oud.kc, b.kc)]).filter(x => x[1] > 0);
   const tot = ACC.skills.Overall.xp - oud.xp.Overall;
   if (!xp.length && !kills.length) return `<p class="cdim">Ik houd je xp en kills bij sinds ${sinds}. Zodra je hebt gespeeld en uitlogt, zie je hier wat je hebt gewonnen.</p>`;
   return `<p class="cgroot"><b>+${short(tot)} xp</b> sinds ${sinds}</p><ul class="cwinst">${xp.slice(0, 5).map(([s, n]) => `<li>${plaatje(s + "_icon")}<span>${s}</span><b>+${short(n)}</b></li>`).join("")}${kills.map(([s, n]) => `<li><span>${esc(s)}</span><b>+${n} kills</b></li>`).join("")}</ul>`;

@@ -74,7 +74,7 @@ function dropsHtml(id) {
     ${also || note ? `<p class="note">${[also, esc(note)].filter(Boolean).join(" ")}</p>` : ""}</div>`;
 }
 
-// Verwijzing naar de bosspagina die bij deze taak hoort
+// Verwijzing naar een bosspagina die bij deze taak hoort
 const bossLink = ([id, img, naam, tekst]) => `<div class="panel tboss">${pic(img)}<div><h2>${esc(naam)}</h2><p>${esc(tekst)}</p><a href="#boss-${id}">Bekijk gear en uitleg</a></div></div>`;
 
 const bidKpi = m => `<b>${esc(m.p[0])}</b><span>${esc(m.p[1])}</span>`;
@@ -106,7 +106,7 @@ mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, 
     </div>
     ${m.wissel ? `<div class="cseg vol wissel" role="group" aria-label="${m.wissel[0]} of ${m.wissel[1].toLowerCase()}"><button type="button" aria-pressed="true">${m.wissel[0]}</button><button type="button" aria-pressed="false">${m.wissel[1]}</button></div>
     <div>${uitleg(id, m)}</div><div hidden>${uitleg(id, m.wissel[2])}</div>` : uitleg(id, m)}
-    ${m.boss ? bossLink(m.boss) : ""}
+    ${(m.boss || []).map(bossLink).join("")}
     ${dropsHtml(id)}
   </div></details>`;
 }).join(""));
