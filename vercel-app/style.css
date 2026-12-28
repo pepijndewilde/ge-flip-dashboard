@@ -162,7 +162,11 @@ tr.lock td{opacity:.5}
 .pack.one{grid-template-columns:minmax(0,28em)}
 div.pk{cursor:default}
 .outfit{margin-bottom:16px}
-.wissel{margin:16px 0}
+.wissel{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:12px 0;font-weight:700;font-size:17px;cursor:pointer}
+.wissel input{appearance:none;flex:none;position:relative;width:56px;height:32px;margin:0;padding:0;border:0;border-radius:16px;background:var(--blauw);cursor:pointer}
+.wissel input::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:var(--bg);transition:transform .15s}
+.wissel input:checked::after{transform:translateX(24px)}
+.wissel:has(input:checked) span:first-child,.wissel:has(input:not(:checked)) span:last-child{color:var(--dim);font-weight:500}
 .tag.own{border:1px solid var(--win);color:var(--win)}
 .pk small span{display:inline}
 .drops{margin-top:16px}

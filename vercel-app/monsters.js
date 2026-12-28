@@ -93,7 +93,7 @@ mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, 
       <div class="kpi"><b>${esc(m.xp)} xp</b><span>Slayer-xp per kill</span></div>
       <div class="kpi"><b>Max ${esc(m.max)}</b><span>hun hoogste hit</span></div>
     </div>
-    ${m.melee ? `<div class="cseg vol wissel" role="group" aria-label="Magic of melee"><button type="button" data-wissel="0" aria-pressed="true">Magic</button><button type="button" data-wissel="1" aria-pressed="false">Melee</button></div>
+    ${m.melee ? `<label class="wissel"><span>Magic</span><input type="checkbox" role="switch" aria-label="Melee in plaats van magic"><span>Melee</span></label>
     <div>${uitleg(id, m)}</div><div hidden>${uitleg(id, m.melee)}</div>` : uitleg(id, m)}
     ${dropsHtml(id)}
   </div></details>`;
@@ -105,13 +105,11 @@ for (const [id, [mee, why]] of Object.entries(HERB)) {
   if (mee !== "nee") for (const b of card.querySelectorAll(".slreset")) b.closest(".pack-top").nextElementSibling.insertAdjacentHTML("beforeend", packRow(id + "-sack", "Herb_sack", "Herb sack", mee === "ja" ? "meenemen" : "optioneel", mee === "ja" ? "req" : "opt", "zet hem op Open, dan gaan herbs er vanzelf in"));
 }
 // Wisselen tussen magic en melee op één kaart
-for (const w of mbox.querySelectorAll(".wissel")) w.addEventListener("click", e => {
-  const k = e.target.closest("[data-wissel]");
-  if (!k) return;
-  const [magic, melee] = [w.nextElementSibling, w.nextElementSibling.nextElementSibling];
-  magic.hidden = k.dataset.wissel === "1"; melee.hidden = !magic.hidden;
-  for (const b of w.children) b.setAttribute("aria-pressed", b === k);
-});
+for (const w of mbox.querySelectorAll(".wissel")) {
+  const knop = w.querySelector("input"), magic = w.nextElementSibling, melee = magic.nextElementSibling;
+  const wissel = () => { magic.hidden = knop.checked; melee.hidden = !knop.checked; };
+  knop.addEventListener("change", wissel); wissel();
+}
 // De drie kaarten die in de pagina zelf staan krijgen dezelfde outfit en drops
 for (const b of mbox.querySelectorAll("[data-outfit]")) b.innerHTML = outfitHtml(b.dataset.outfit);
 for (const id of Object.keys(MON_FULL)) $("mon-" + id).querySelector(".monbody").insertAdjacentHTML("beforeend", dropsHtml(id));
