@@ -319,6 +319,7 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offs
 .bfeit dt{color:var(--dim);font-size:15px}
 .bfeit dd{margin:0;font-size:18px;font-weight:700;line-height:1.25}
 .bspring{display:flex;flex-wrap:wrap;gap:8px}
+.bfilter{flex-wrap:wrap;margin:0 0 14px}
 #baas>section{margin-top:44px}
 #baas section,#baas .ctwee{scroll-margin-top:80px}
 .ctwee.gelijk{grid-template-columns:repeat(2,minmax(0,1fr))}

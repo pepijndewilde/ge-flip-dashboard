@@ -18,7 +18,7 @@ let TIJD = lees("cotijd", 60);
 const lvl = s => ACC && ACC.skills[s] ? ACC.skills[s].level : null;
 const kcVan = (kills, k) => [].concat(k).reduce((s, x) => s + (kills[x] || 0), 0); // k mag een lijst zijn, zoals bij de Dagannoth Kings
 const kc = k => ACC ? kcVan(ACC.kills, k) : 0;
-const questKlaar = q => ACC && ACC.quests ? ACC.quests[q] === 2 : null;
+const questKlaar = q => ACC && ACC.quests && q in ACC.quests ? ACC.quests[q] === 2 : null; // null = onbekend, ook voor een diary
 const nogXp = (s, l) => Math.max(0, XPL[l] - ACC.skills[s].xp);
 const mist = eis => Object.entries(eis).filter(([s, l]) => (lvl(s) ?? 0) < l);
 const mistTekst = eis => mist(eis).map(([s, l]) => `${l} ${s}`).join(", ");
@@ -41,7 +41,7 @@ const BAAS = [
   {id: "araxxor", img: "Araxxor", naam: "Araxxor", m: "Killing Araxxor", kc: "Araxxor", eis: {Slayer: 92}, quest: "Priest in Peril", extra: "een araxyte-taak", taak: "araxytes"},
   {id: "thermy", img: "Thermonuclear_smoke_devil", naam: "Thermonuclear smoke devil", m: "Killing the Thermonuclear smoke devil", kc: "Thermonuclear Smoke Devil", eis: {Slayer: 93}, extra: "een smoke devil-taak", taak: "smoke devils"},
   {id: "shellbane", img: "Shellbane_gryphon", naam: "Shellbane gryphon", m: "", kc: "Shellbane Gryphon", eis: {Slayer: 51, Construction: 48, Sailing: 45, Hunter: 45, Woodcutting: 40, Crafting: 34}, quest: "Troubled Tortugans", extra: "een gryphon-taak", taak: "gryphons"},
-  {id: "kbd", img: "King_Black_Dragon", naam: "King Black Dragon", m: "Killing the King Black Dragon", kc: "King Black Dragon", eis: {}, taak: "black dragons", plan: false},
+  {id: "kbd", img: "King_Black_Dragon", naam: "King Black Dragon", m: "Killing the King Black Dragon", kc: "King Black Dragon", eis: {}, taak: "black dragons", wild: true, plan: false},
   {id: "kq", img: "Kalphite_Queen", naam: "Kalphite Queen", m: "Killing the Kalphite Queen", kc: "Kalphite Queen", eis: {}, taak: "kalphites", plan: false},
   {id: "dks", img: "Dagannoth_Rex", naam: "Dagannoth Kings", m: "Killing Dagannoth Kings (Rex only)", kc: ["Dagannoth Rex", "Dagannoth Prime", "Dagannoth Supreme"], eis: {}, taak: "dagannoth", plan: false},
   {id: "kree", img: "Kree%27arra", naam: "Kree'arra", m: "Killing Kree'arra", kc: "Kree'Arra", eis: {Ranged: 70}, extra: "40 Armadyl-kills per bezoek", taak: "aviansie"},
@@ -51,7 +51,27 @@ const BAAS = [
   {id: "jad", img: "TzTok-Jad", naam: "TzTok-Jad", m: "", kc: "TzTok-Jad", eis: {}, taak: "TzHaar"},
   {id: "zuk", img: "TzKal-Zuk", naam: "TzKal-Zuk", m: "", kc: "TzKal-Zuk", eis: {}, extra: "een ingeleverde fire cape", wanneer: "eenmalig", taak: "TzHaar (na je eerste Zuk-kill)"},
   // De overige bosses. De uitleg staat in boss-data-meer.js
-  {id: "hespori", img: "Hespori", naam: "Hespori", m: "", kc: "Hespori", eis: {Farming: 65}, extra: "een volgroeide hespori seed"}
+  {id: "hespori", img: "Hespori", naam: "Hespori", m: "", kc: "Hespori", eis: {Farming: 65}, extra: "een volgroeide hespori seed"},
+  {id: "scurrius", img: "Scurrius", naam: "Scurrius", m: "Killing Scurrius", kc: "Scurrius", eis: {}, taak: "rats", plan: false},
+  {id: "mole", img: "Giant_Mole", naam: "Giant Mole", m: "Killing the Giant Mole (Dharok's)", kc: "Giant Mole", eis: {}, plan: false},
+  {id: "deranged", img: "Deranged_archaeologist", naam: "Deranged archaeologist", m: "", kc: "Deranged Archaeologist", eis: {}, quest: "Bone Voyage"},
+  {id: "sarachnis", img: "Sarachnis", naam: "Sarachnis", m: "Killing Sarachnis", kc: "Sarachnis", eis: {}, taak: "spiders", plan: false},
+  {id: "zilyana", img: "Commander_Zilyana", naam: "Commander Zilyana", m: "Killing Commander Zilyana", kc: "Commander Zilyana", eis: {Agility: 70}, extra: "40 Saradomin-kills per bezoek"},
+  {id: "huey", img: "The_Hueycoatl", naam: "The Hueycoatl", m: "Killing Hueycoatl (Solo)", kc: "The Hueycoatl", eis: {}, quest: "Children of the Sun", plan: false},
+  {id: "amoxliatl", img: "Amoxliatl", naam: "Amoxliatl", m: "Killing Amoxliatl", kc: "Amoxliatl", eis: {}, quest: "The Heart of Darkness", plan: false},
+  {id: "zalcano", img: "Zalcano", naam: "Zalcano", m: "Killing Zalcano", kc: "Zalcano", eis: {Mining: 70, Smithing: 70}, quest: "Song of the Elves", plan: false},
+  {id: "brutus", img: "Brutus", naam: "Brutus", m: "", kc: "Brutus", eis: {}, quest: "The Ides of Milk", taak: "cows"},
+  {id: "obor", img: "Obor", naam: "Obor", m: "", kc: "Obor", eis: {}, extra: "een giant key", taak: "hill giants"},
+  {id: "bryophyta", img: "Bryophyta", naam: "Bryophyta", m: "", kc: "Bryophyta", eis: {}, extra: "een mossy key", taak: "moss giants"},
+  {id: "mimic", img: "The_Mimic", naam: "The Mimic", m: "", kc: "Mimic", eis: {}, extra: "een mimic casket"},
+  // Wilderness. wild: true = ook in het filter Wilderness
+  {id: "calvarion", img: "Calvar%27ion", naam: "Calvar'ion en Vet'ion", m: "Killing Calvar'ion", kc: ["Calvar'ion", "Vet'ion"], eis: {}, quest: "Hard Wilderness Diary", taak: "skeletons", wild: true},
+  {id: "spindel", img: "Spindel", naam: "Spindel en Venenatis", m: "Killing Spindel", kc: ["Spindel", "Venenatis"], eis: {}, quest: "Hard Wilderness Diary", taak: "spiders", wild: true},
+  {id: "artio", img: "Artio", naam: "Artio en Callisto", m: "Killing Artio", kc: ["Artio", "Callisto"], eis: {}, quest: "Hard Wilderness Diary", taak: "bears", wild: true},
+  {id: "scorpia", img: "Scorpia", naam: "Scorpia", m: "Killing Scorpia", kc: "Scorpia", eis: {}, taak: "scorpions", wild: true, plan: false},
+  {id: "chaosele", img: "Chaos_Elemental", naam: "Chaos Elemental", m: "Killing Chaos Elemental", kc: "Chaos Elemental", eis: {}, wild: true, plan: false},
+  {id: "fanatic", img: "Chaos_Fanatic", naam: "Chaos Fanatic", m: "Killing the Chaos Fanatic", kc: "Chaos Fanatic", eis: {}, wild: true, plan: false},
+  {id: "crazy", img: "Crazy_archaeologist", naam: "Crazy archaeologist", m: "", kc: "Crazy Archaeologist", eis: {}, wild: true}
 ];
 
 // Doelen, op volgorde van wat het meeste oplevert. l = levels, q = quest, t = zelf afvinken
@@ -194,13 +214,22 @@ function tekenDoel() {
 }
 
 const label = b => `<span class="cst ${b.st}">${esc(b.txt)}</span>`;
+// Filter boven de volledige lijst: [knop, welke bosses]
+const BFILTER = {alle: ["Alle", () => true], kan: ["Kan nu", b => b.st === "kan"], taak: ["Slayer-taak", b => b.taak], wild: ["Wilderness", b => b.wild], spel: ["Raids en minigames", b => b.spel]};
+let BF = "alle";
 function tekenBazen(vol) {
-  const l = bazen(), max = Math.max(1, ...l.map(b => b.gp || 0));
+  const l = bazen().filter(vol ? BFILTER[BF][1] : b => !b.wild), max = Math.max(1, ...l.map(b => b.gp || 0));
   const balk = b => `<span class="cbalk"><span aria-hidden="true"><i style="width:${Math.round((b.gp || 0) / max * 100)}%"></i></span><b>${b.gp ? short(b.gp) : "–"}</b></span>`;
   const rij = b => `${plaatje(b.img, "cbaas")}<span class="cbn"><b>${b.naam}</b> <span class="cmet${GIDS[b.id].met[0] === "Groep" ? " groep" : ""}">${GIDS[b.id].met[0]}</span><small>${b.n ? gp(b.n) + (b.id === "barrows" || b.id === "moons" ? (b.n === 1 ? " kist" : " kisten") : b.n === 1 ? " kill" : " kills") : "nog geen kills op de hiscores"}</small></span>${balk(b)}${label(b)}`;
   const lijst = vol ? l : [...l.filter(b => b.st === "kan"), ...l.filter(b => b.st !== "kan")].slice(0, 6);
-  return `<div class="cbazen">${lijst.map(b => `<a class="cbr" href="#boss-${b.id}">${rij(b)}</a>`).join("")}</div>`;
+  const knop = vol ? `<div class="cseg bfilter" role="group" aria-label="Welke bosses">${Object.entries(BFILTER).filter(([, [, f]]) => BAAS.some(b => f(baasStatus(b)))).map(([k, [t]]) => `<button type="button" data-bf="${k}" aria-pressed="${k === BF}">${t}</button>`).join("")}</div>` : "";
+  return `${knop}<div class="cbazen">${lijst.map(b => `<a class="cbr" href="#boss-${b.id}">${rij(b)}</a>`).join("")}</div>`;
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-bf]"); if (!b) return;
+  BF = b.dataset.bf; $("cbazen").innerHTML = tekenBazen(true);
+  document.querySelector(`[data-bf="${BF}"]`).focus({preventScroll: true});
+});
 
 const skillRij = (s, v) => {
   const l = lvl(s), a = XPL[l], b = v ? XPL[v.l] : a, p = v ? Math.max(2, (ACC.skills[s].xp - a) / (b - a) * 100) : 100;
