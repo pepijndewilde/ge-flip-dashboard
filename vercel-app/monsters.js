@@ -70,6 +70,7 @@ function dropsHtml(id) {
 // Verwijzing naar de bosspagina die bij deze taak hoort
 const bossLink = ([id, img, naam, tekst]) => `<div class="panel tboss">${pic(img)}<div><h2>${esc(naam)}</h2><p>${esc(tekst)}</p><a href="#boss-${id}">Bekijk gear en uitleg</a></div></div>`;
 
+const bidKpi = m => `<b>${esc(m.p[0])}</b><span>${esc(m.p[1])}</span>`;
 // Outfit, route, stappen, spullen en plekken voor één manier van vechten
 const uitleg = (id, m) => `<div class="panel outfit">${outfitHtml(m.o, m.w)}</div>
   <div class="grid">
@@ -92,12 +93,12 @@ mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, 
     <p class="sub">${esc(tip)}</p>
     ${eis ? `<p class="note"><b>Nodig voor deze taak:</b> ${esc(eis)}</p>` : ""}
     <div class="kpis">
-      <div class="kpi"><b>${esc(m.p[0])}</b><span>${esc(m.p[1])}</span></div>
+      <div class="kpi">${bidKpi(m)}</div>
       <div class="kpi"><b>${esc(m.xp)} xp</b><span>Slayer-xp per kill</span></div>
       <div class="kpi"><b>Max ${esc(m.max)}</b><span>hun hoogste hit</span></div>
     </div>
-    ${m.melee ? `<div class="cseg vol wissel" role="group" aria-label="Melee of magic"><button type="button" aria-pressed="true">Melee</button><button type="button" aria-pressed="false">Magic</button></div>
-    <div>${uitleg(id, m.melee)}</div><div hidden>${uitleg(id, m)}</div>` : uitleg(id, m)}
+    ${m.wissel ? `<div class="cseg vol wissel" role="group" aria-label="${m.wissel[0]} of ${m.wissel[1].toLowerCase()}"><button type="button" aria-pressed="true">${m.wissel[0]}</button><button type="button" aria-pressed="false">${m.wissel[1]}</button></div>
+    <div>${uitleg(id, m)}</div><div hidden>${uitleg(id, m.wissel[2])}</div>` : uitleg(id, m)}
     ${m.boss ? bossLink(m.boss) : ""}
     ${dropsHtml(id)}
   </div></details>`;
@@ -108,11 +109,12 @@ for (const [id, [mee, why]] of Object.entries(HERB)) {
   card.querySelector(".kpis").insertAdjacentHTML("beforebegin", `<p class="herb ${mee}">${pic("Herb_sack")}<span><b>Herb sack: ${{ja: "ja, meenemen", mag: "mag, hoeft niet", nee: "nee, thuislaten"}[mee]}</b><br>${esc(why)}</span></p>`);
   if (mee !== "nee") for (const b of card.querySelectorAll(".slreset")) b.closest(".pack-top").nextElementSibling.insertAdjacentHTML("beforeend", packRow(id + "-sack", "Herb_sack", "Herb sack", mee === "ja" ? "meenemen" : "optioneel", mee === "ja" ? "req" : "opt", "zet hem op Open, dan gaan herbs er vanzelf in"));
 }
-// Kiezen tussen melee en magic op één kaart
+// Kiezen tussen twee manieren van vechten op één kaart; de prayer bovenaan gaat mee
 for (const w of mbox.querySelectorAll(".wissel")) {
-  const knoppen = [...w.children], delen = [w.nextElementSibling, w.nextElementSibling.nextElementSibling];
+  const kaart = w.closest(".mon"), m = MORE[kaart.id.slice(4)], knoppen = [...w.children], delen = [w.nextElementSibling, w.nextElementSibling.nextElementSibling];
   knoppen.forEach((k, i) => k.addEventListener("click", () => {
     knoppen.forEach((b, j) => { b.setAttribute("aria-pressed", i === j); delen[j].hidden = i !== j; });
+    kaart.querySelector(".kpi").innerHTML = bidKpi(i ? m.wissel[2] : m);
   }));
 }
 // De drie kaarten die in de pagina zelf staan krijgen dezelfde outfit en drops
