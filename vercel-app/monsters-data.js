@@ -92,6 +92,9 @@ Object.assign(GEAR, {
   xbow: ["r-xbow", "Dragon_crossbow", "Dragon crossbow", "wapen", "req", "eenhandig, dus je shield past erbij. Een rune crossbow is goedkoper", 1],
   dbolt: ["r-dbolt", "Diamond_bolts_%28e%29_5", "Diamond bolts (e)", "bolts", "req", "sterke bolts voor je crossbow, prijs per stuk", 1],
   tort: ["sh-tort", "Tortugan_shield", "Tortugan shield", "nodig", "req", "zit in je cape-slot. Je krijgt hem bij de quest Troubled Tortugans"],
+  grac: ["s-grac", "Graceful_top", "Graceful outfit", "licht", "opt", "je run energy gaat langzamer op"],
+  pick: ["s-pick", "Dragon_pickaxe", "Je beste pickaxe", "nodig", "req", "een dragon of crystal pickaxe is het beste"],
+  salve: ["w-salve", "Salve_amulet_%28e%29", "Salve amulet (e)", "nek", "opt", "20% meer accuracy en damage tegen undead"],
   guth: ["m-guth", "Guthan%27s_armour_set", "Guthan's armour set", "om te healen", "opt", "alle 4 de delen aan: 25% kans dat je klap je evenveel healt. Vraagt 70 Attack en 70 Defence", 1]
 });
 const OUTFITS = {
@@ -106,6 +109,10 @@ const OUTFITS = {
   demon: ["Mijn melee-outfit met Bandos", "Met je bludgeon, of met een Arclight als je die hebt. Heb je geen Bandos, dan is Proselyte een goedkope keuze: minder damage, wel minder prayer potions.", "helm blud arc ddef ags btop bbot glory fcape boots bglov guth", "<b>Guthan's:</b> handig als je prayer potions wilt besparen. Zet dan Protect from Melee uit, doe de hele set aan en heal je terwijl je slaat. Je slayer helmet en je gewone wapen gaan dan af, dus je doodt ze langzamer."],
   schild: ["Mijn melee-outfit met dragonfire shield", "Met je whip en een schild tegen dragonfire. Proselyte is goedkoop, dus je verliest weinig.", "helm whip dfs ptop pbot glory fcape boots bglov", ""],
   gryphon: ["Mijn melee-outfit met tortugan shield", "Met je whip en een zwaar schild.", "helm whip dfs tort btop bbot glory boots bglov", ""],
+  wildr: ["Mijn ranged-outfit voor de Wilderness", "Goedkoop, op je blowpipe na.", "pipe bbody blegs wglory ava", ""],
+  wildm: ["Mijn magic-outfit voor de Wilderness", "Goedkoop, op je trident na.", "tri bbody blegs wglory", ""],
+  wildb: ["Mijn melee-outfit voor de Wilderness", "Goedkoop, op je bludgeon na.", "blud bbody blegs salve", ""],
+  skill: ["Mijn outfit voor skilling-bosses", "Licht, want je loopt veel.", "pick grac", ""],
   rex: ["Mijn outfit voor Dagannoth Rex", "Je trident met melee-armour.", "helmi tri btop bbot fcape glory boots bglov", ""],
   whip: ["Mijn melee-outfit", "Met je whip. Proselyte scheelt veel prayer potions.", "helm whip ags ptop pbot glory fcape boots bglov", ""],
   tankb: ["Mijn melee-outfit met d'hide", "Je slaat met melee, maar draagt d'hide tegen hun magic.", "helm blud ags atop abot glory fcape boots bglov", ""],
@@ -160,7 +167,7 @@ const MORE = {
   cavekraken: {boss: [["kraken", "thumb/Kraken.png/150px-Kraken", "Kraken", "De boss-versie van cave krakens, achterin dezelfde grot. Met je trident een van de makkelijkste bosses."]], o: "trident", xp: "255 (boss)", max: "28 (boss)", p: ["Geen", "prayer werkt niet tegen de boss Kraken"], i: "!food2 !expl duel", r: ["Fairy ring <b>AKQ</b>.", "Loop naar het westen en ga <b>Kraken Cove</b> in.", "De boss zit helemaal achterin."],
     s: ["Doe je <b>Armadyl d'hide</b> aan als je te veel schade krijgt. Hij valt aan met magic.", "Gooi een <b>fishing explosive</b> op de grote draaikolk. Dan begint het gevecht meteen.", "Zet je <b>trident</b> op autocast en blijf hem aanvallen.", "Alleen magic werkt goed. Laat melee en ranged thuis."],
     l: [["Kraken Cove", "De gewone cave krakens. De boss zit achterin.", 19, 2255, 10024]], n: "Dit zijn de drops van de boss Kraken."},
-  chaosele: {o: "wild", xp: "268,75", max: "28", p: ["Magic", "houdt een deel tegen, hij slaat met alles"], i: "!knife !food2 !ppot scb stam", r: ["Zet je dure spullen op de <b>bank</b>.", "Trek aan de <b>lever in Edgeville</b>. Je komt diep in de Wilderness uit.", "Loop naar het noorden en snijd het <b>web</b> door met je knife.", "Loop naar het oosten, voorbij de <b>Resource Area</b>. Hij zit net ten westen van Rogues' Castle."],
+  chaosele: {boss: [["chaosele", "thumb/Chaos_Elemental.png/150px-Chaos_Elemental.png", "Chaos Elemental", "De volledige uitleg: wat hij doet, wat je meeneemt en hoe je hem vanachter een boom verslaat."]], o: "wild", xp: "268,75", max: "28", p: ["Magic", "houdt een deel tegen, hij slaat met alles"], i: "!knife !food2 !ppot scb stam", r: ["Zet je dure spullen op de <b>bank</b>.", "Trek aan de <b>lever in Edgeville</b>. Je komt diep in de Wilderness uit.", "Loop naar het noorden en snijd het <b>web</b> door met je knife.", "Loop naar het oosten, voorbij de <b>Resource Area</b>. Hij zit net ten westen van Rogues' Castle."],
     s: ["Zet <b>Protect from Magic</b> aan.", "Houd je inventory <b>vol</b>. Bij lege plekken trekt hij tot 4 spullen van je uit.", "Sla hem één keer en ga achter een <b>boom</b> staan, zodat hij je niet kan raken.", "Wacht tot zijn <b>HP-balk weg</b> is. Sla dan weer één keer en ga terug. Zo krijg je bijna geen schade.", "Zie je een <b>andere speler</b>? Ga meteen weg. Je glory werkt alleen in level 30 Wilderness of lager, dus ren eerst naar het zuiden."],
     l: [["Ten westen van Rogues' Castle", "Level 51 Wilderness, multi-combat.", 0, 3261, 3927]], n: "Bij elke kill valt ook iets kleins, zoals dragon bones of eten. De pet is 1 op 300."},
   dagannoth: {boss: [["dks", "thumb/Dagannoth_Rex.png/150px-Dagannoth_Rex", "Dagannoth Kings", "Rex, Prime en Supreme tellen mee voor deze taak, en je krijgt een eigen slayer-kamer. Begin met Rex: die kun je veilig doden."]], o: "bandos", xp: "70 tot 120", max: "8", p: PM, i: "!ppot !cannon food scb", r: ["Met cannon: fairy ring <b>ALP</b> naar de <b>Lighthouse</b> en ga naar de kelder.", "Zonder cannon: Xeric's talisman → <b>Xeric's Heart</b>, het standbeeld in en naar het <b>zuiden</b>."],
