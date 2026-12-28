@@ -13,6 +13,7 @@ const ITEMS = {
   cannon: ["Cannon_base", "Dwarf multicannon", "je hebt er een, met cannonballs. Neem alle 4 de delen mee"],
   xeric: ["Xeric%27s_talisman", "Xeric's talisman", "teleport \"Xeric's Heart\""],
   anchor: ["Teleport_anchoring_scroll", "Teleport anchoring scroll", "één keer lezen, daarna teleporteren ze jou nooit meer weg"],
+  digsite: ["Digsite_pendant", "Digsite pendant", "teleport \"Fossil Island\". Die moet je één keer vrijspelen bij de Strange Machine in het House on the Hill"],
   slring: ["Slayer_ring", "Slayer ring", "teleport vlakbij je taak"],
   duel: ["Ring_of_dueling%288%29", "Ring of dueling", "naar de bank en pool in Ferox Enclave"],
   nose: ["Nose_peg", "Nose peg", "alleen nodig als je geen slayer helmet draagt"],
@@ -60,7 +61,7 @@ const GEAR = {
   seers: ["n-ring", "Seers_ring", "Seers ring", "heb je", "own", "ring"],
   bglov: ["n-glov", "Barrows_gloves", "Barrows gloves", "later halen", "opt", "quest Recipe for Disaster afmaken: 175 quest points en 70 Cooking"],
   blud: ["m-blud", "Abyssal_bludgeon", "Abyssal bludgeon", "heb je", "own", "tweehandig, crush"],
-  whip: ["m-whip", "Abyssal_whip", "Abyssal whip", "heb je", "own", "met je shield of een defender"],
+  whip: ["m-whip", "Abyssal_whip", "Abyssal whip", "heb je", "own", "eenhandig, dus er past een shield bij"],
   ags: ["m-ags", "Armadyl_godsword", "Armadyl godsword", "heb je", "own", "in je inventory voor de special"],
   ptop: ["m-ptop", "Proselyte_hauberk", "Proselyte hauberk", "body", "opt", "veel prayer, dus minder potions nodig"],
   pbot: ["m-pbot", "Proselyte_cuisse", "Proselyte cuisse", "benen", "opt", "veel prayer, dus minder potions nodig"],
@@ -84,6 +85,7 @@ Object.assign(GEAR, {
   bbot: ["m-bbot", "Bandos_tassets", "Bandos tassets", "benen", "opt", "+2 strength, dus je slaat harder", 1],
   arc: ["m-arc", "Arclight", "Arclight", "of deze", "opt", "+70% accuracy en damage tegen demons. Vraagt 75 Attack, de quest Shadow of the Storm en 3 ancient shards"],
   ddef: ["m-ddef", "Dragon_defender", "Dragon defender", "shield", "opt", "alleen bij je Arclight of whip, want je bludgeon is tweehandig. Uit de Warriors' Guild"],
+  dhl: ["m-dhl", "Dragon_hunter_lance", "Dragon hunter lance", "of deze", "opt", "het beste wapen hier: extra accuracy en damage tegen draken en wyverns. Vraagt 78 Attack", 1],
   esh: ["sh-ele", "Elemental_shield", "Elemental shield", "schild nodig", "req", "dan doet hun ijsadem hooguit 10. Een mind shield werkt net zo goed", 1],
   dfs: ["sh-dfs", "Dragonfire_shield", "Dragonfire shield", "of deze", "opt", "beter dan de elemental: +7 strength en veel defence. Vraagt 75 Defence", 1],
   dfw: ["sh-dfw", "Dragonfire_ward", "Dragonfire ward", "of deze", "opt", "de beste voor ranged. Vraagt 70 Ranged en 75 Defence", 1],
@@ -98,7 +100,7 @@ const OUTFITS = {
   blud: ["Mijn melee-outfit", "Met je bludgeon. Proselyte scheelt veel prayer potions.", "helm blud ags ptop pbot glory fcape boots bglov", ""],
   bandos: ["Mijn melee-outfit met Bandos", "Met je bludgeon. Bandos geeft meer strength. Heb je geen Bandos, dan is Proselyte een goedkope keuze: minder damage, wel minder prayer potions.", "helm blud ags btop bbot glory fcape boots bglov", ""],
   bandosw: ["Mijn melee-outfit met Bandos", "Met je whip. Bandos geeft meer strength. Heb je geen Bandos, dan is Proselyte een goedkope keuze: minder damage, wel minder prayer potions.", "helm whip ags btop bbot glory fcape boots bglov", ""],
-  wyvern: ["Mijn melee-outfit met Bandos en schild", "Met je whip. Bandos geeft meer strength. Heb je geen Bandos, dan is Proselyte een goedkope keuze: minder damage, wel minder prayer potions.", "helm whip esh dfs btop bbot glory fcape boots bglov", ""],
+  wyvern: ["Mijn melee-outfit met schild", "Met je whip en een schild. Je bludgeon past hier niet, want die is tweehandig. Heb je geen Bandos, dan is Proselyte een goedkope keuze: minder damage, wel minder prayer potions.", "helm whip dhl esh dfs btop bbot glory fcape boots bglov", ""],
   guthan: ["Mijn melee-outfit met Bandos en Guthan's", "Met je bludgeon. Bandos geeft meer strength. Heb je geen Bandos, dan is Proselyte een goedkope keuze: minder damage, wel minder prayer potions.", "helm blud ags btop bbot glory fcape boots bglov guth", "<b>Guthan's:</b> neem de set mee als je langer wilt blijven zonder veel eten. Doe hem alleen aan om te healen. Je slayer helmet en bludgeon gaan dan af, dus je doodt ze langzamer."],
   demon: ["Mijn melee-outfit met Bandos", "Met je bludgeon, of met een Arclight als je die hebt. Heb je geen Bandos, dan is Proselyte een goedkope keuze: minder damage, wel minder prayer potions.", "helm blud arc ddef ags btop bbot glory fcape boots bglov guth", "<b>Guthan's:</b> handig als je prayer potions wilt besparen. Zet dan Protect from Melee uit, doe de hele set aan en heal je terwijl je slaat. Je slayer helmet en je gewone wapen gaan dan af, dus je doodt ze langzamer."],
   whip: ["Mijn melee-outfit", "Met je whip. Proselyte scheelt veel prayer potions.", "helm whip ags ptop pbot glory fcape boots bglov", ""],
@@ -109,6 +111,9 @@ const OUTFITS = {
 };
 const cata = w => ["Xeric's talisman → <b>\"Xeric's Heart\"</b>.", "Klik op het <b>standbeeld van King Rada I</b>.", `Loop in de Catacombs naar het <b>${w}</b>.`];
 const PM = ["Melee", "zet Protect from Melee aan"], PG = ["Magic", "zet Protect from Magic aan"], PR = ["Ranged", "zet Protect from Missiles aan"];
+// Fossil Island wyverns: route en plekken, hetzelfde voor melee en ranged
+const FWR = ["Digsite pendant → <b>Fossil Island</b>.", "Neem daar de <b>Magic Mushtree</b> naar <b>Mushroom Meadow</b>.", "Ren naar het zuiden en ga door het <b>luik</b> in het Mushroom Forest."];
+const FWL = [["Noordelijke grot: alleen met de taak", "4 spitting wyverns. Rustiger. Mijn advies.", 30, 3604, 10266], ["Zuidelijke grot", "Ook 4 spitting wyverns. De ingang ligt ten zuidoosten van de bank bij het Museum Camp.", 30, 3623, 10189]];
 // Per monster: o outfit, xp, max hit, p prayer, i spullen (! = nodig), r route, s stappen, l plekken [naam, uitleg, kaart, x, y, verdieping], n opmerking bij drops,
 // wissel [naam, tweede naam, tweede uitleg] voor twee manieren van vechten
 const MORE = {
@@ -169,12 +174,12 @@ const MORE = {
   firegiant: {o: "bandos", xp: "111 tot 153,5", max: "13", p: PM, i: "!ppot food xeric cannon scb", r: cata("westen"),
     s: ["Zet <b>Protect from Melee</b> aan en blijf slaan.", "Wil je sneller klaar zijn? Neem je <b>cannon</b> mee naar de Stronghold Slayer Cave."],
     l: [["Catacombs of Kourend", "12 stuks met betere drops.", 32, 1629, 10056], ["Stronghold Slayer Cave", "12 stuks, cannon mag, met safespots.", 19, 2400, 9777]]},
-  fossilwyvern: {o: "wyvern", xp: "205", max: "9, ijsadem 50+", p: PM, i: "!ppot !food scb", r: ["Ga naar <b>Fossil Island</b>.", "Loop naar het <b>Mushroom Forest</b> en ga daar de grot in."],
-    s: ["Draag altijd je <b>elemental</b> of <b>dragonfire shield</b>. Daarom doe je je whip en niet je bludgeon. Antifire en het anti-dragon shield werken hier niet.", "Zet <b>Protect from Melee</b> aan en ga er vlakbij staan.", "Kies de <b>spitting wyverns</b>: die gaan het snelst. Laat taloned en ancient wyverns staan."],
-    l: [["Wyvern Cave: alleen met de taak", "4 van elke soort. Rustiger.", 30, 3602, 10193], ["Wyvern Cave", "Ook 4 van elke soort.", 30, 3609, 10251]],
-    wissel: ["Melee", "Ranged", {o: "xbow", p: PR, i: "!ppot !food rpot", r: ["Ga naar <b>Fossil Island</b>.", "Loop naar het <b>Mushroom Forest</b> en ga daar de grot in."],
+  fossilwyvern: {o: "wyvern", xp: "205", max: "9, ijsadem 50+", p: PM, i: "!ppot !food2 scb digsite", r: FWR,
+    s: ["Draag altijd je <b>elemental</b> of <b>dragonfire shield</b>. Antifire en het anti-dragon shield werken hier niet.", "Zet <b>Protect from Melee</b> aan en ga er vlakbij staan.", "Kies de <b>spitting wyverns</b>: die gaan het snelst. Laat taloned en ancient wyverns staan.", "Je kunt soms even vastvriezen door hun ijsadem. Eet dan gewoon door. Een cannon mag hier niet."],
+    l: FWL,
+    wissel: ["Melee", "Ranged", {o: "xbow", p: PR, i: "!ppot !food2 rpot digsite", r: FWR,
       s: ["Kies alleen de <b>spitting wyverns</b>. Bij de andere soorten gaat hun ranged-aanval door je prayer heen.", "Zet <b>Protect from Missiles</b> aan en blijf een paar vakjes weg. Dan raakt alleen hun ijsadem je nog.", "Draag altijd je <b>elemental shield</b> of <b>dragonfire ward</b>. Die houdt het meeste van de ijsadem tegen.", "Dit gaat langzamer dan melee, maar je krijgt minder schade."],
-      l: [["Wyvern Cave: alleen met de taak", "4 spitting wyverns. Rustiger.", 30, 3604, 10266], ["Wyvern Cave", "Ook 4 spitting wyverns.", 30, 3623, 10189]]}]},
+      l: FWL}]},
   frostdragon: {o: "bandos", xp: "235,5", max: "16, dragonfire 50", p: PM, i: "!saf !ppot food scb", r: ["Vaar de eerste keer met je boot naar <b>Grimstone</b>.", "Daarna kan het ook met fairy ring <b>DLP</b>."],
     s: ["Drink <b>super antifire</b>. Dan kun je je bludgeon gebruiken, want crush werkt hier het best.", "Heb je dat niet? Doe dan je whip, anti-dragon shield en gewone antifire.", "Zet <b>Protect from Melee</b> aan.", "Neem alle <b>bones</b> mee. Die zijn veel waard."],
     l: [["Grimstone Dungeon", "Je cannon werkt hier niet op ze.", -1, 2862, 10458]]},
