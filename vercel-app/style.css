@@ -162,6 +162,7 @@ tr.lock td{opacity:.5}
 .pack.one{grid-template-columns:minmax(0,28em)}
 div.pk{cursor:default}
 .outfit{margin-bottom:16px}
+.wissel{margin:16px 0}
 .tag.own{border:1px solid var(--win);color:var(--win)}
 .pk small span{display:inline}
 .drops{margin-top:16px}

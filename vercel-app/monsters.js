@@ -67,6 +67,18 @@ function dropsHtml(id) {
     ${also || note ? `<p class="note">${[also, esc(note)].filter(Boolean).join(" ")}</p>` : ""}</div>`;
 }
 
+// Outfit, route, stappen, spullen en plekken voor één manier van vechten
+const uitleg = (id, m) => `<div class="panel outfit">${outfitHtml(m.o, m.w)}</div>
+  <div class="grid">
+    <div class="panel"><h2>Zo kom je er</h2>${ol(m.r)}<h2 style="margin-top:18px">Tijdens de taak</h2>${ol(m.s)}</div>
+    <div class="panel">
+      <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" class="slreset">Vinkjes wissen</button></div>
+      <div class="pack" style="margin-top:12px">${m.i.split(" ").map(c => { const need = c[0] === "!", k = need ? c.slice(1) : c, [f, n, d] = ITEMS[k]; return packRow(id + "-" + k, f, n, need ? "nodig" : "optioneel", need ? "req" : "opt", esc(d)); }).join("")}</div>
+      <h2 style="margin-top:18px">Waar ze zitten</h2>
+      <div class="pack">${m.l.map(place).join("")}</div>
+    </div>
+  </div>`;
+
 mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, mee, tip, plek]) => {
   const m = MORE[id];
   return `<details class="mon" id="mon-${id}">
@@ -81,16 +93,8 @@ mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, 
       <div class="kpi"><b>${esc(m.xp)} xp</b><span>Slayer-xp per kill</span></div>
       <div class="kpi"><b>Max ${esc(m.max)}</b><span>hun hoogste hit</span></div>
     </div>
-    <div class="panel outfit">${outfitHtml(m.o, m.w)}</div>
-    <div class="grid">
-      <div class="panel"><h2>Zo kom je er</h2>${ol(m.r)}<h2 style="margin-top:18px">Tijdens de taak</h2>${ol(m.s)}</div>
-      <div class="panel">
-        <div class="pack-top"><h2 style="margin:0">Meenemen</h2><button type="button" class="slreset">Vinkjes wissen</button></div>
-        <div class="pack" style="margin-top:12px">${m.i.split(" ").map(c => { const need = c[0] === "!", k = need ? c.slice(1) : c, [f, n, d] = ITEMS[k]; return packRow(id + "-" + k, f, n, need ? "nodig" : "optioneel", need ? "req" : "opt", esc(d)); }).join("")}</div>
-        <h2 style="margin-top:18px">Waar ze zitten</h2>
-        <div class="pack">${m.l.map(place).join("")}</div>
-      </div>
-    </div>
+    ${m.melee ? `<div class="cseg vol wissel" role="group" aria-label="Magic of melee"><button type="button" data-wissel="0" aria-pressed="true">Magic</button><button type="button" data-wissel="1" aria-pressed="false">Melee</button></div>
+    <div>${uitleg(id, m)}</div><div hidden>${uitleg(id, m.melee)}</div>` : uitleg(id, m)}
     ${dropsHtml(id)}
   </div></details>`;
 }).join(""));
@@ -98,8 +102,16 @@ mbox.insertAdjacentHTML("beforeend", MONS.map(([id, naam, img, lvl, kills, eis, 
 for (const [id, [mee, why]] of Object.entries(HERB)) {
   const card = $("mon-" + id);
   card.querySelector(".kpis").insertAdjacentHTML("beforebegin", `<p class="herb ${mee}">${pic("Herb_sack")}<span><b>Herb sack: ${{ja: "ja, meenemen", mag: "mag, hoeft niet", nee: "nee, thuislaten"}[mee]}</b><br>${esc(why)}</span></p>`);
-  if (mee !== "nee") card.querySelector(".slreset").closest(".pack-top").nextElementSibling.insertAdjacentHTML("beforeend", packRow(id + "-sack", "Herb_sack", "Herb sack", mee === "ja" ? "meenemen" : "optioneel", mee === "ja" ? "req" : "opt", "zet hem op Open, dan gaan herbs er vanzelf in"));
+  if (mee !== "nee") for (const b of card.querySelectorAll(".slreset")) b.closest(".pack-top").nextElementSibling.insertAdjacentHTML("beforeend", packRow(id + "-sack", "Herb_sack", "Herb sack", mee === "ja" ? "meenemen" : "optioneel", mee === "ja" ? "req" : "opt", "zet hem op Open, dan gaan herbs er vanzelf in"));
 }
+// Wisselen tussen magic en melee op één kaart
+for (const w of mbox.querySelectorAll(".wissel")) w.addEventListener("click", e => {
+  const k = e.target.closest("[data-wissel]");
+  if (!k) return;
+  const [magic, melee] = [w.nextElementSibling, w.nextElementSibling.nextElementSibling];
+  magic.hidden = k.dataset.wissel === "1"; melee.hidden = !magic.hidden;
+  for (const b of w.children) b.setAttribute("aria-pressed", b === k);
+});
 // De drie kaarten die in de pagina zelf staan krijgen dezelfde outfit en drops
 for (const b of mbox.querySelectorAll("[data-outfit]")) b.innerHTML = outfitHtml(b.dataset.outfit);
 for (const id of Object.keys(MON_FULL)) $("mon-" + id).querySelector(".monbody").insertAdjacentHTML("beforeend", dropsHtml(id));

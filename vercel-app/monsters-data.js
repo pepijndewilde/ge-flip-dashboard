@@ -12,6 +12,7 @@ const ITEMS = {
   dart: ["Adamant_dart", "Adamant darts", "om ze naar je toe te lokken"],
   cannon: ["Cannon_base", "Dwarf multicannon", "je hebt er een, met cannonballs. Neem alle 4 de delen mee"],
   xeric: ["Xeric%27s_talisman", "Xeric's talisman", "teleport \"Xeric's Heart\""],
+  anchor: ["Teleport_anchoring_scroll", "Teleport anchoring scroll", "één keer lezen, daarna teleporteren ze jou nooit meer weg"],
   slring: ["Slayer_ring", "Slayer ring", "teleport vlakbij je taak"],
   duel: ["Ring_of_dueling%288%29", "Ring of dueling", "naar de bank en pool in Ferox Enclave"],
   nose: ["Nose_peg", "Nose peg", "alleen nodig als je geen slayer helmet draagt"],
@@ -82,6 +83,8 @@ Object.assign(GEAR, {
 Object.assign(GEAR, {
   btop: ["m-btop", "Bandos_chestplate", "Bandos chestplate", "body", "opt", "+4 strength, dus je slaat harder", 1],
   bbot: ["m-bbot", "Bandos_tassets", "Bandos tassets", "benen", "opt", "+2 strength, dus je slaat harder", 1],
+  arc: ["m-arc", "Arclight", "Arclight", "of deze", "opt", "+70% accuracy en damage tegen demons. Vraagt 75 Attack, de quest Shadow of the Storm en 3 ancient shards"],
+  ddef: ["m-ddef", "Dragon_defender", "Dragon defender", "shield", "opt", "alleen bij je Arclight of whip, want je bludgeon is tweehandig. Uit de Warriors' Guild"],
   guth: ["m-guth", "Guthan%27s_armour_set", "Guthan's armour set", "om te healen", "opt", "alle 4 de delen aan: 25% kans dat je klap je evenveel healt. Vraagt 70 Attack en 70 Defence", 1]
 });
 const OUTFITS = {
@@ -92,6 +95,7 @@ const OUTFITS = {
   bandos: ["Mijn melee-outfit met Bandos", "Met je bludgeon. Bandos geeft meer strength. Heb je geen Bandos, dan is Proselyte een goedkope keuze: minder damage, wel minder prayer potions.", "helm blud ags btop bbot glory fcape boots bglov", ""],
   bandosw: ["Mijn melee-outfit met Bandos", "Met je whip. Bandos geeft meer strength. Heb je geen Bandos, dan is Proselyte een goedkope keuze: minder damage, wel minder prayer potions.", "helm whip ags btop bbot glory fcape boots bglov", ""],
   guthan: ["Mijn melee-outfit met Bandos en Guthan's", "Met je bludgeon. Bandos geeft meer strength. Heb je geen Bandos, dan is Proselyte een goedkope keuze: minder damage, wel minder prayer potions.", "helm blud ags btop bbot glory fcape boots bglov guth", "<b>Guthan's:</b> neem de set mee als je langer wilt blijven zonder veel eten. Doe hem alleen aan om te healen. Je slayer helmet en bludgeon gaan dan af, dus je doodt ze langzamer."],
+  demon: ["Mijn melee-outfit met Bandos", "Met je bludgeon, of met een Arclight als je die hebt. Heb je geen Bandos, dan is Proselyte een goedkope keuze: minder damage, wel minder prayer potions.", "helm blud arc ddef ags btop bbot glory fcape boots bglov", ""],
   whip: ["Mijn melee-outfit", "Met je whip. Proselyte scheelt veel prayer potions.", "helm whip ags ptop pbot glory fcape boots bglov", ""],
   tankb: ["Mijn melee-outfit met d'hide", "Je slaat met melee, maar draagt d'hide tegen hun magic.", "helm blud ags atop abot glory fcape boots bglov", ""],
   tankw: ["Mijn melee-outfit met d'hide", "Je slaat met melee, maar draagt d'hide tegen hun magic.", "helm whip ags atop abot glory fcape boots bglov", ""],
@@ -105,8 +109,11 @@ const MORE = {
     s: ["Zet <b>Protect from Magic</b> aan. Dan doen ze geen schade.", "Zet je <b>cannon</b> in het midden neer. Dat mag in de Stronghold Slayer Cave.", "Wil je meer xp per kill? Doe dan de deviant spectres in de Catacombs. Daar mag geen cannon."],
     l: [["Stronghold Slayer Cave", "13 stuks, cannon mag. Mijn advies.", 19, 2458, 9780], ["Catacombs: deviant spectres", "12 stuks, 194,5 xp per kill.", 32, 1609, 10011], ["Slayer Tower: 1e verdieping", "14 stuks, geen cannon.", 0, 3428, 3543, 1]]},
   abyssal: {o: "magic", xp: "150", max: "8", p: PM, i: "!ppot !runes mpot !dart food xeric duel", r: cata("noorden"),
-    s: ["Zet <b>Protect from Melee</b> aan.", "Lok ze met darts naar je toe en cast <b>Barrage of Burst</b> op de middelste.", "Ze teleporteren soms naar je toe of zetten jou ergens anders neer. Loop dan gewoon terug.", "Liever melee? Ga met je whip of bludgeon naar de kelder van de Slayer Tower."],
-    l: [["Catacombs of Kourend", "13 stuks, veel tegelijk raken. Mijn advies.", 32, 1675, 10091], ["Slayer Tower: kelder", "14 stuks, alleen met de taak. Goed voor melee.", 14, 3436, 9964]]},
+    s: ["Zet <b>Protect from Melee</b> aan.", "Lok ze met darts naar je toe en cast <b>Barrage of Burst</b> op de middelste.", "Ze teleporteren soms naar je toe of zetten jou ergens anders neer. Loop dan gewoon terug.", "Liever melee? Kies dan hierboven <b>Melee</b>."],
+    l: [["Catacombs of Kourend", "13 stuks, veel tegelijk raken. Mijn advies.", 32, 1675, 10091], ["Slayer Tower: kelder", "14 stuks, alleen met de taak. Goed voor melee.", 14, 3436, 9964]],
+    melee: {o: "demon", i: "!ppot food slring scb anchor", r: ["Slayer ring → <b>Slayer Tower</b>.", "Ga binnen de ladder af naar de <b>kelder</b>."],
+      s: ["Zet <b>Protect from Melee</b> aan. Dan doen ze geen schade.", "Zet <b>Auto Retaliate</b> aan. Teleporteren ze jou weg, dan vecht je vanzelf door.", "Je slaat ze één voor één. Dat geeft minder xp per uur dan magic, maar je hebt geen runes nodig."],
+      l: [["Slayer Tower: kelder", "14 stuks, alleen met de taak. Mijn advies.", 14, 3436, 9964], ["Slayer Tower: bovenste verdieping", "14 stuks. Zonder 71 Agility is het ver lopen.", 0, 3417, 3567, 2]]}},
   ankou: {o: "bandos", xp: "60 tot 100", max: "10", p: PM, i: "!ppot food scb xeric cannon", r: cata("zuiden"),
     s: ["Zet <b>Protect from Melee</b> aan en sla ze één voor één.", "Begraaf de bones: in de Catacombs krijg je daar een beetje prayer van terug.", "Sneller met je cannon? Ga dan naar de Stronghold Slayer Cave."],
     l: [["Catacombs of Kourend", "10 stuks. Mijn advies.", 32, 1643, 9996], ["Stronghold Slayer Cave", "8 stuks, cannon mag. Kan druk zijn.", 19, 2475, 9798]]},
